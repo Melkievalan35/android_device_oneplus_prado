@@ -23,7 +23,6 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 # API levels — vendor is frozen at Android 14 (GRF: ro.board.api_level=34),
 # the device launched with Android 16 (odm ro.product.first_api_level=36).
 BOARD_SHIPPING_API_LEVEL := 34
-BOARD_API_LEVEL := 34
 PRODUCT_SHIPPING_API_LEVEL := 36
 
 # A/B

@@ -1,4 +1,4 @@
-# Unpinned blobs from qssi_64-user 17 CP2A.260605.016 1793607778370 release-keys
+# Unpinned blobs from CPH2805IN 17 CP2A.260605.016 B.R4T2.189c344_e31395_e1e419 release-keys (CPH2805_17.0.0.101(EX01))
 
 # ACDB
 odm/etc/acdbdata/FTM/acdb_cal.acdb
@@ -381,12 +381,6 @@ vendor/lib64/vendor.qti.hardware.bluetooth_sar@1.0.so
 vendor/lib64/vendor.qti.hardware.bluetooth_sar@1.1.so
 vendor/lib64/vendor.qti.hardware.btconfigstore@1.0.so
 vendor/lib64/vendor.qti.hardware.btconfigstore@2.0.so
-
-# Boot
-vendor/bin/hw/android.hardware.boot-service.qti
-vendor/etc/init/android.hardware.boot-service.qti.rc
-vendor/lib64/libboot_control_qti.so
-vendor/lib64/librecovery_updater.so
 
 # Camera
 lib64/vendor.oplus.hardware.cammidasservice-V1-ndk.so
@@ -1956,9 +1950,6 @@ odm/lib64/vendor.oplus.hardware.stability.oplus_project-V3-ndk.so
 system_ext/lib64/vendor.oplus.hardware.charger-V1-ndk.so
 system_ext/lib64/vendor.oplus.hardware.charger-V12-ndk.so
 system_ext/lib64/vendor.oplus.hardware.charger@1.0.so
-vendor/bin/hw/android.hardware.health-service.qti
-vendor/etc/init/android.hardware.health-service.qti.rc
-vendor/etc/vintf/manifest/android.hardware.health-service.qti.xml
 
 # Health firmware
 odm/firmware/fastchg/25861/graphite_s24_1_charging_hyper_mode_config.txt
@@ -5412,7 +5403,6 @@ vendor/etc/ssg/tz_whitelist.json
 vendor/etc/vintf/manifest/ImsRtpService-aidl.xml
 vendor/etc/vintf/manifest/atfwd-saidl.xml
 vendor/etc/vintf/manifest/bluetooth_audio.xml
-vendor/etc/vintf/manifest/boot-service.qti.xml
 vendor/etc/vintf/manifest/bttpi-saidl.xml
 vendor/etc/vintf/manifest/c2_manifest_vendor_audio.xml
 vendor/etc/vintf/manifest/datafactoryservice-saidl.xml
@@ -5455,7 +5445,6 @@ vendor/etc/cgroups.json
 vendor/etc/charger_fw_fstab.qti
 vendor/etc/clstc_config_library.xml
 vendor/etc/excluded-input-devices.xml
-vendor/etc/fstab.qcom
 vendor/etc/ftm_test_config
 vendor/etc/ftm_test_config_volcano-cdp-wsa883x_wcd939x-snd-card
 vendor/etc/ftm_test_config_volcano-cdp-wsa883x_wcd939x_sku1-snd-card
@@ -5482,7 +5471,6 @@ vendor/etc/sec_config
 vendor/etc/smomo_setting.xml
 vendor/etc/snapdragon_color_libs_config.xml
 vendor/etc/telephony_packages.xml
-vendor/etc/ueventd.rc
 vendor/etc/usecaseKvManager.xml
 vendor/etc/vmmgr.conf
 vendor/firmware/dpAP_full.mbn

@@ -4,9 +4,9 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_OP6505L1.mk
+    $(LOCAL_DIR)/lineage_prado.mk
 
 COMMON_LUNCH_CHOICES := \
-    lineage_OP6505L1-user \
-    lineage_OP6505L1-userdebug \
-    lineage_OP6505L1-eng
+    lineage_prado-user \
+    lineage_prado-userdebug \
+    lineage_prado-eng

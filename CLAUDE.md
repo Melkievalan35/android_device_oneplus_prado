@@ -1,4 +1,6 @@
-# CLAUDE.md — OnePlus Nord CE6 (OP6505L1) device tree
+# CLAUDE.md — OnePlus Nord CE6 (prado) device tree
+
+Codename: **prado** (OnePlus project name; tree, kernel and vendor paths, lunch target `lineage_prado`). The phone itself reports `ro.product.device=OP6505L1`, so `DeviceName` stays `OP6505L1` and `TARGET_OTA_ASSERT_DEVICE := OP6505L1,prado`. The master plan still says `OP6505L1` for paths: use `prado`.
 
 Base firmware: **CPH2805_17.0.0.101(EX01)** (India, ColorOS 17 / Android 17, vendor frozen at Android 14).
 Full plan: `oneplus_nord_ce6_device_tree_master_plan.md` (this folder).
@@ -28,7 +30,7 @@ Read `arb_avb_report.txt` before touching any `BOARD_AVB_*` line. Rollback indic
 
 ## Layout
 
-* Prebuilt kernel: `kernel/oneplus/OP6505L1/` — stock `Image`, `dtbs/00-07.dtb` (concatenate byte-for-byte to the stock vendor_boot DTB), `dtbo.img`, modules for `vendor_ramdisk/`, `vendor_dlkm/` and `system_dlkm/` with their stock load lists.
+* Prebuilt kernel: `kernel/oneplus/prado/` — stock `Image`, `dtbs/00-07.dtb` (concatenate byte-for-byte to the stock vendor_boot DTB), `dtbo.img`, modules for `vendor_ramdisk/`, `vendor_dlkm/` and `system_dlkm/` with their stock load lists.
 * Boot image header v4. `boot` = kernel only (GKI 6.1.157-android14-11). Ramdisk is in `init_boot`. DTB and cmdline are in `vendor_boot`. `recovery` is a separate, ramdisk-only partition.
 * 64-bit only.
 

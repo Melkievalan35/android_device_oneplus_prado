@@ -2,13 +2,13 @@
 # SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
 #
-# OnePlus Nord CE6 (OP6505L1) — base: CPH2805_17.0.0.101(EX01)
+# OnePlus Nord CE6 (prado, ro.product.device OP6505L1) — base: CPH2805_17.0.0.101(EX01)
 # Every value here was read from ~/android/firmware_dump (see inventory.md and
 # arb_avb_report.txt). Read CLAUDE.md before editing.
 #
 
-DEVICE_PATH := device/oneplus/OP6505L1
-KERNEL_PREBUILT_DIR := kernel/oneplus/OP6505L1
+DEVICE_PATH := device/oneplus/prado
+KERNEL_PREBUILT_DIR := kernel/oneplus/prado
 
 # ---------------------------------------------------------------------------
 # A/B — ANTI-ROLLBACK SAFETY
@@ -43,6 +43,9 @@ TARGET_CPU_VARIANT_RUNTIME := cortex-a76
 
 TARGET_SUPPORTS_64_BIT_APPS := true
 TARGET_SUPPORTS_32_BIT_APPS := false
+
+# OTA assert: the phone reports ro.product.device=OP6505L1; prado is the project name
+TARGET_OTA_ASSERT_DEVICE := OP6505L1,prado
 
 # Bootloader
 TARGET_BOOTLOADER_BOARD_NAME := volcano
@@ -225,4 +228,4 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/manifest.xml
 
 # Proprietary files
-include vendor/oneplus/OP6505L1/BoardConfigVendor.mk
+include vendor/oneplus/prado/BoardConfigVendor.mk

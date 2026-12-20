@@ -10,11 +10,11 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
-    'device/oneplus/OP6505L1',
+    'device/oneplus/prado',
 ]
 
 module = ExtractUtilsModule(
-    'OP6505L1',
+    'prado',
     'oneplus',
     namespace_imports=namespace_imports,
 )

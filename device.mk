@@ -2,10 +2,10 @@
 # SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
 #
-# OnePlus Nord CE6 (OP6505L1)
+# OnePlus Nord CE6 (prado)
 #
 
-LOCAL_PATH := device/oneplus/OP6505L1
+LOCAL_PATH := device/oneplus/prado
 
 # 64-bit only (stock: ro.zygote=zygote64)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
@@ -134,4 +134,4 @@ PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
 
 # Proprietary files
-$(call inherit-product, vendor/oneplus/OP6505L1/OP6505L1-vendor.mk)
+$(call inherit-product, vendor/oneplus/prado/prado-vendor.mk)

@@ -30,7 +30,7 @@ Read `arb_avb_report.txt` before touching any `BOARD_AVB_*` line. Rollback indic
 
 ## Layout
 
-* Prebuilt kernel: `kernel/oneplus/prado/` — stock `Image`, `dtbs/00-07.dtb` (concatenate byte-for-byte to the stock vendor_boot DTB), `dtbo.img`, modules for `vendor_ramdisk/`, `vendor_dlkm/` and `system_dlkm/` with their stock load lists.
+* Prebuilt kernel: `device/oneplus/prado-kernel/` (Lineage convention, so kernel.mk never mistakes it for source; GitHub repo android_kernel_oneplus_prado) — stock `Image`, `dtbs/00-07.dtb` (concatenate byte-for-byte to the stock vendor_boot DTB), `dtbo.img`, modules for `vendor_ramdisk/`, `vendor_dlkm/` and `system_dlkm/` with their stock load lists.
 * Boot image header v4. `boot` = kernel only (GKI 6.1.157-android14-11). Ramdisk is in `init_boot`. DTB and cmdline are in `vendor_boot`. `recovery` is a separate, ramdisk-only partition.
 * 64-bit only.
 

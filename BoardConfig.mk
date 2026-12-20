@@ -8,7 +8,7 @@
 #
 
 DEVICE_PATH := device/oneplus/prado
-KERNEL_PREBUILT_DIR := kernel/oneplus/prado
+KERNEL_PREBUILT_DIR := device/oneplus/prado-kernel
 
 # ---------------------------------------------------------------------------
 # A/B — ANTI-ROLLBACK SAFETY
@@ -82,7 +82,11 @@ BOARD_BOOTCONFIG += androidboot.selinux=permissive
 
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 
-TARGET_FORCE_PREBUILT_KERNEL := true
+# init_boot holds the generic ramdisk; stock uses header v4 too.
+BOARD_INIT_BOOT_HEADER_VERSION := 4
+BOARD_MKBOOTIMG_INIT_ARGS += --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
+
+TARGET_KERNEL_VERSION := 6.1
 TARGET_PREBUILT_KERNEL := $(KERNEL_PREBUILT_DIR)/Image
 
 # DTB: header v4 puts it in vendor_boot (never in the GKI boot.img).
@@ -223,6 +227,18 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 # VINTF — stock vendor fragments come from the blobs (Phase 3)
 # ---------------------------------------------------------------------------
 DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/manifest.xml
+
+# Stock VINTF fragments whose file names match AOSP/CAF module names. They are
+# EXTRACT_ONLY in proprietary-files.txt and merged into the vendor manifest here
+# (the build refuses VINTF files in PRODUCT_COPY_FILES).
+DEVICE_MANIFEST_FILE += \
+    vendor/oneplus/prado/proprietary/vendor/etc/vintf/manifest/android.hardware.cas-service.xml \
+    vendor/oneplus/prado/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.display.composer-service.xml \
+    vendor/oneplus/prado/proprietary/vendor/etc/vintf/manifest/android.hardware.drm-service.clearkey.xml \
+    vendor/oneplus/prado/proprietary/vendor/etc/vintf/manifest/android.hardware.sensors-multihal.xml \
+    vendor/oneplus/prado/proprietary/vendor/etc/vintf/manifest/android.hardware.wifi-service.xml \
+    vendor/oneplus/prado/proprietary/vendor/etc/vintf/manifest/android.hardware.wifi.hostapd.xml \
+    vendor/oneplus/prado/proprietary/vendor/etc/vintf/manifest/android.hardware.wifi.supplicant.xml
 
 # Proprietary files
 include vendor/oneplus/prado/BoardConfigVendor.mk

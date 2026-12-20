@@ -1,0 +1,911 @@
+{
+ "android.hardware.audio.effect@2.0-impl": {
+  "odm": "android.hardware.audio.effect@2.0-impl_vendor",
+  "vendor": "android.hardware.audio.effect@2.0-impl_vendor"
+ },
+ "android.hardware.audio.effect@4.0-impl": {
+  "odm": "android.hardware.audio.effect@4.0-impl_vendor",
+  "vendor": "android.hardware.audio.effect@4.0-impl_vendor"
+ },
+ "android.hardware.audio.effect@5.0-impl": {
+  "odm": "android.hardware.audio.effect@5.0-impl_vendor",
+  "vendor": "android.hardware.audio.effect@5.0-impl_vendor"
+ },
+ "android.hardware.audio.effect@6.0-impl": {
+  "odm": "android.hardware.audio.effect@6.0-impl_vendor",
+  "vendor": "android.hardware.audio.effect@6.0-impl_vendor"
+ },
+ "android.hardware.audio.effect@7.0-impl": {
+  "odm": "android.hardware.audio.effect@7.0-impl_vendor",
+  "vendor": "android.hardware.audio.effect@7.0-impl_vendor"
+ },
+ "android.hardware.audio@2.0-impl": {
+  "odm": "android.hardware.audio@2.0-impl_vendor",
+  "vendor": "android.hardware.audio@2.0-impl_vendor"
+ },
+ "android.hardware.audio@4.0-impl": {
+  "odm": "android.hardware.audio@4.0-impl_vendor",
+  "vendor": "android.hardware.audio@4.0-impl_vendor"
+ },
+ "android.hardware.audio@5.0-impl": {
+  "odm": "android.hardware.audio@5.0-impl_vendor",
+  "vendor": "android.hardware.audio@5.0-impl_vendor"
+ },
+ "android.hardware.audio@6.0-impl": {
+  "odm": "android.hardware.audio@6.0-impl_vendor",
+  "vendor": "android.hardware.audio@6.0-impl_vendor"
+ },
+ "android.hardware.audio@7.0-impl": {
+  "odm": "android.hardware.audio@7.0-impl_vendor",
+  "vendor": "android.hardware.audio@7.0-impl_vendor"
+ },
+ "android.hardware.audio@7.1-impl": {
+  "odm": "android.hardware.audio@7.1-impl_vendor",
+  "vendor": "android.hardware.audio@7.1-impl_vendor"
+ },
+ "android.hardware.bluetooth.audio@2.0-impl": {
+  "odm": "android.hardware.bluetooth.audio@2.0-impl_vendor",
+  "vendor": "android.hardware.bluetooth.audio@2.0-impl_vendor"
+ },
+ "android.hardware.graphics.allocator-V1-ndk": {
+  "odm": "android.hardware.graphics.allocator-V1-ndk_vendor",
+  "vendor": "android.hardware.graphics.allocator-V1-ndk_vendor"
+ },
+ "android.hardware.renderscript@1.0-impl": {
+  "odm": "android.hardware.renderscript@1.0-impl_vendor",
+  "vendor": "android.hardware.renderscript@1.0-impl_vendor"
+ },
+ "android.hardware.sensors-V2-ndk": {
+  "odm": "android.hardware.sensors-V2-ndk_vendor",
+  "vendor": "android.hardware.sensors-V2-ndk_vendor"
+ },
+ "android.hardware.soundtrigger@2.2-impl": {
+  "odm": "android.hardware.soundtrigger@2.2-impl_vendor",
+  "vendor": "android.hardware.soundtrigger@2.2-impl_vendor"
+ },
+ "android.hardware.soundtrigger@2.3-impl": {
+  "odm": "android.hardware.soundtrigger@2.3-impl_vendor",
+  "vendor": "android.hardware.soundtrigger@2.3-impl_vendor"
+ },
+ "audio.bluetooth.default": {
+  "odm": "audio.bluetooth.default_vendor",
+  "vendor": "audio.bluetooth.default_vendor"
+ },
+ "audio.primary.volcano": {
+  "odm": "audio.primary.volcano_vendor",
+  "vendor": "audio.primary.volcano_vendor"
+ },
+ "audio.r_submix.default": {
+  "odm": "audio.r_submix.default_vendor",
+  "vendor": "audio.r_submix.default_vendor"
+ },
+ "audio.usb.default": {
+  "odm": "audio.usb.default_vendor",
+  "vendor": "audio.usb.default_vendor"
+ },
+ "camera.device@3.2-impl": {
+  "odm": "camera.device@3.2-impl_odm"
+ },
+ "camera.device@3.3-impl": {
+  "odm": "camera.device@3.3-impl_odm"
+ },
+ "com.qualcomm.qti.dpm.api@1.0": {
+  "system_ext": "com.qualcomm.qti.dpm.api@1.0_system_ext"
+ },
+ "com.qualcomm.qti.imscmservice@2.0": {
+  "system_ext": "com.qualcomm.qti.imscmservice@2.0_system_ext"
+ },
+ "com.qualcomm.qti.imscmservice@2.1": {
+  "system_ext": "com.qualcomm.qti.imscmservice@2.1_system_ext"
+ },
+ "com.qualcomm.qti.imscmservice@2.2": {
+  "system_ext": "com.qualcomm.qti.imscmservice@2.2_system_ext"
+ },
+ "com.qualcomm.qti.uceservice@2.0": {
+  "system_ext": "com.qualcomm.qti.uceservice@2.0_system_ext"
+ },
+ "com.qualcomm.qti.uceservice@2.1": {
+  "system_ext": "com.qualcomm.qti.uceservice@2.1_system_ext"
+ },
+ "com.qualcomm.qti.uceservice@2.2": {
+  "system_ext": "com.qualcomm.qti.uceservice@2.2_system_ext"
+ },
+ "com.qualcomm.qti.uceservice@2.3": {
+  "system_ext": "com.qualcomm.qti.uceservice@2.3_system_ext"
+ },
+ "libPanelChaplin": {
+  "odm": "libPanelChaplin_odm"
+ },
+ "libSonyIMX471RmscLibrary": {
+  "odm": "libSonyIMX471RmscLibrary_odm"
+ },
+ "lib_bt_aptx": {
+  "odm": "lib_bt_aptx_vendor",
+  "vendor": "lib_bt_aptx_vendor"
+ },
+ "lib_bt_ble": {
+  "odm": "lib_bt_ble_vendor",
+  "vendor": "lib_bt_ble_vendor"
+ },
+ "lib_bt_bundle": {
+  "odm": "lib_bt_bundle_vendor",
+  "vendor": "lib_bt_bundle_vendor"
+ },
+ "libagm": {
+  "odm": "libagm_vendor",
+  "vendor": "libagm_vendor"
+ },
+ "libagm_compress_plugin": {
+  "odm": "libagm_compress_plugin_vendor",
+  "vendor": "libagm_compress_plugin_vendor"
+ },
+ "libagm_mixer_plugin": {
+  "odm": "libagm_mixer_plugin_vendor",
+  "vendor": "libagm_mixer_plugin_vendor"
+ },
+ "libagm_pcm_plugin": {
+  "odm": "libagm_pcm_plugin_vendor",
+  "vendor": "libagm_pcm_plugin_vendor"
+ },
+ "libagmclient": {
+  "odm": "libagmclient_vendor",
+  "vendor": "libagmclient_vendor"
+ },
+ "libar-acdb": {
+  "odm": "libar-acdb_vendor",
+  "vendor": "libar-acdb_vendor"
+ },
+ "libar-gpr": {
+  "odm": "libar-gpr_vendor",
+  "vendor": "libar-gpr_vendor"
+ },
+ "libar-gsl": {
+  "odm": "libar-gsl_vendor",
+  "vendor": "libar-gsl_vendor"
+ },
+ "libar-pal": {
+  "odm": "libar-pal_vendor",
+  "vendor": "libar-pal_vendor"
+ },
+ "libats": {
+  "odm": "libats_vendor",
+  "vendor": "libats_vendor"
+ },
+ "libaudiochargerlistener": {
+  "odm": "libaudiochargerlistener_vendor",
+  "vendor": "libaudiochargerlistener_vendor"
+ },
+ "libbatterylistener": {
+  "odm": "libbatterylistener_vendor",
+  "vendor": "libbatterylistener_vendor"
+ },
+ "libbluetooth_audio_session": {
+  "odm": "libbluetooth_audio_session_vendor",
+  "vendor": "libbluetooth_audio_session_vendor"
+ },
+ "libbluetooth_audio_session_aidl": {
+  "odm": "libbluetooth_audio_session_aidl_vendor",
+  "vendor": "libbluetooth_audio_session_aidl_vendor"
+ },
+ "libcamera2ndk_vendor": {
+  "odm": "libcamera2ndk_vendor_vendor",
+  "vendor": "libcamera2ndk_vendor_vendor"
+ },
+ "libcld80211": {
+  "odm": "libcld80211_vendor",
+  "vendor": "libcld80211_vendor"
+ },
+ "libcustomva_intf": {
+  "odm": "libcustomva_intf_vendor",
+  "vendor": "libcustomva_intf_vendor"
+ },
+ "libdisplayconfig.qti": {
+  "odm": "libdisplayconfig.qti_vendor",
+  "vendor": "libdisplayconfig.qti_vendor"
+ },
+ "libdisplayconfig.system.qti": {
+  "product": "libdisplayconfig.system.qti_system_ext",
+  "system_ext": "libdisplayconfig.system.qti_system_ext"
+ },
+ "libdisplaydebug": {
+  "odm": "libdisplaydebug_vendor",
+  "vendor": "libdisplaydebug_vendor"
+ },
+ "libdrmutils": {
+  "odm": "libdrmutils_vendor",
+  "vendor": "libdrmutils_vendor"
+ },
+ "libfilefinder": {
+  "odm": "libfilefinder_vendor",
+  "vendor": "libfilefinder_vendor"
+ },
+ "libfmpal": {
+  "odm": "libfmpal_vendor",
+  "vendor": "libfmpal_vendor"
+ },
+ "libgpu_tonemapper": {
+  "odm": "libgpu_tonemapper_vendor",
+  "vendor": "libgpu_tonemapper_vendor"
+ },
+ "libgralloc.qti": {
+  "odm": "libgralloc.qti_vendor",
+  "vendor": "libgralloc.qti_vendor"
+ },
+ "libgralloccore": {
+  "odm": "libgralloccore_vendor",
+  "vendor": "libgralloccore_vendor"
+ },
+ "libgrallocutils": {
+  "odm": "libgrallocutils_vendor",
+  "vendor": "libgrallocutils_vendor"
+ },
+ "libhfp_pal": {
+  "odm": "libhfp_pal_vendor",
+  "vendor": "libhfp_pal_vendor"
+ },
+ "libhidparser": {
+  "odm": "libhidparser_vendor",
+  "vendor": "libhidparser_vendor"
+ },
+ "libhistogram": {
+  "odm": "libhistogram_vendor",
+  "vendor": "libhistogram_vendor"
+ },
+ "libhotword_intf": {
+  "odm": "libhotword_intf_vendor",
+  "vendor": "libhotword_intf_vendor"
+ },
+ "libhwconfigurationutil": {
+  "odm": "libhwconfigurationutil_odm"
+ },
+ "libipanat": {
+  "odm": "libipanat_vendor",
+  "vendor": "libipanat_vendor"
+ },
+ "libjson": {
+  "odm": "libjson_vendor",
+  "vendor": "libjson_vendor"
+ },
+ "libkeymaster_messages": {
+  "odm": "libkeymaster_messages_vendor",
+  "vendor": "libkeymaster_messages_vendor"
+ },
+ "libkeystore-engine-wifi-hidl": {
+  "odm": "libkeystore-engine-wifi-hidl_vendor",
+  "vendor": "libkeystore-engine-wifi-hidl_vendor"
+ },
+ "libkeystore-wifi-hidl": {
+  "odm": "libkeystore-wifi-hidl_vendor",
+  "vendor": "libkeystore-wifi-hidl_vendor"
+ },
+ "liblx-ar_util": {
+  "odm": "liblx-ar_util_vendor",
+  "vendor": "liblx-ar_util_vendor"
+ },
+ "liblx-osal": {
+  "odm": "liblx-osal_vendor",
+  "vendor": "liblx-osal_vendor"
+ },
+ "libnetfilter_conntrack": {
+  "odm": "libnetfilter_conntrack_vendor",
+  "vendor": "libnetfilter_conntrack_vendor"
+ },
+ "libnfnetlink": {
+  "odm": "libnfnetlink_vendor",
+  "vendor": "libnfnetlink_vendor"
+ },
+ "liboffloadhal": {
+  "odm": "liboffloadhal_vendor",
+  "vendor": "liboffloadhal_vendor"
+ },
+ "libolc_vnd": {
+  "odm": "libolc_vnd_odm"
+ },
+ "libosensenativeproxy_client": {
+  "odm": "libosensenativeproxy_client_odm"
+ },
+ "libpalclient": {
+  "odm": "libpalclient_vendor",
+  "vendor": "libpalclient_vendor"
+ },
+ "libpasn": {
+  "odm": "libpasn_vendor",
+  "vendor": "libpasn_vendor"
+ },
+ "libpwirisfeature": {
+  "odm": "libpwirisfeature_odm"
+ },
+ "libpwirishalwrapper": {
+  "odm": "libpwirishalwrapper_odm"
+ },
+ "libqcompostprocbundle": {
+  "odm": "libqcompostprocbundle_vendor",
+  "vendor": "libqcompostprocbundle_vendor"
+ },
+ "libqcomvisualizer": {
+  "odm": "libqcomvisualizer_vendor",
+  "vendor": "libqcomvisualizer_vendor"
+ },
+ "libqcomvoiceprocessing": {
+  "odm": "libqcomvoiceprocessing_vendor",
+  "vendor": "libqcomvoiceprocessing_vendor"
+ },
+ "libqdMetaData": {
+  "odm": "libqdMetaData_vendor",
+  "vendor": "libqdMetaData_vendor"
+ },
+ "libqdutils": {
+  "odm": "libqdutils_vendor",
+  "vendor": "libqdutils_vendor"
+ },
+ "libqservice": {
+  "odm": "libqservice_vendor",
+  "vendor": "libqservice_vendor"
+ },
+ "libqti_vndfwk_detect_vendor": {
+  "odm": "libqti_vndfwk_detect_vendor_vendor",
+  "vendor": "libqti_vndfwk_detect_vendor_vendor"
+ },
+ "librmnetctl": {
+  "odm": "librmnetctl_vendor",
+  "vendor": "librmnetctl_vendor"
+ },
+ "libsdedrm": {
+  "odm": "libsdedrm_vendor",
+  "vendor": "libsdedrm_vendor"
+ },
+ "libsdmcore": {
+  "odm": "libsdmcore_vendor",
+  "vendor": "libsdmcore_vendor"
+ },
+ "libsdmdal": {
+  "odm": "libsdmdal_vendor",
+  "vendor": "libsdmdal_vendor"
+ },
+ "libsdmutils": {
+  "odm": "libsdmutils_vendor",
+  "vendor": "libsdmutils_vendor"
+ },
+ "libsensorndkbridge": {
+  "odm": "libsensorndkbridge_vendor",
+  "vendor": "libsensorndkbridge_vendor"
+ },
+ "libsfplugin_ccodec_utils": {
+  "odm": "libsfplugin_ccodec_utils_odm"
+ },
+ "libsgutils2": {
+  "odm": "libsgutils2_vendor",
+  "vendor": "libsgutils2_vendor"
+ },
+ "libsndcardparser": {
+  "odm": "libsndcardparser_vendor",
+  "vendor": "libsndcardparser_vendor"
+ },
+ "libstdc++": {
+  "odm": "libstdc++_odm"
+ },
+ "libvmmem": {
+  "odm": "libvmmem_vendor",
+  "vendor": "libvmmem_vendor"
+ },
+ "libvndfwk_detect_jni.qti_vendor": {
+  "odm": "libvndfwk_detect_jni.qti_vendor_vendor",
+  "vendor": "libvndfwk_detect_jni.qti_vendor_vendor"
+ },
+ "libvolumelistener": {
+  "odm": "libvolumelistener_vendor",
+  "vendor": "libvolumelistener_vendor"
+ },
+ "libvui_intf": {
+  "odm": "libvui_intf_vendor",
+  "vendor": "libvui_intf_vendor"
+ },
+ "libwfdaac_vendor": {
+  "odm": "libwfdaac_vendor_vendor",
+  "vendor": "libwfdaac_vendor_vendor"
+ },
+ "libwifi-hal": {
+  "odm": "libwifi-hal_vendor",
+  "vendor": "libwifi-hal_vendor"
+ },
+ "libwifi-hal-ctrl": {
+  "odm": "libwifi-hal-ctrl_vendor",
+  "vendor": "libwifi-hal-ctrl_vendor"
+ },
+ "libwifi-hal-qcom": {
+  "odm": "libwifi-hal-qcom_vendor",
+  "vendor": "libwifi-hal-qcom_vendor"
+ },
+ "libwpa_client": {
+  "odm": "libwpa_client_vendor",
+  "vendor": "libwpa_client_vendor"
+ },
+ "sensors.dynamic_sensor_hal": {
+  "odm": "sensors.dynamic_sensor_hal_vendor",
+  "vendor": "sensors.dynamic_sensor_hal_vendor"
+ },
+ "vendor.display.color@1.0": {
+  "system_ext": "vendor.display.color@1.0_system_ext"
+ },
+ "vendor.display.color@1.1": {
+  "system_ext": "vendor.display.color@1.1_system_ext"
+ },
+ "vendor.display.color@1.2": {
+  "system_ext": "vendor.display.color@1.2_system_ext"
+ },
+ "vendor.display.color@1.3": {
+  "system_ext": "vendor.display.color@1.3_system_ext"
+ },
+ "vendor.display.config@1.0": {
+  "system_ext": "vendor.display.config@1.0_system_ext"
+ },
+ "vendor.display.config@1.1": {
+  "system_ext": "vendor.display.config@1.1_system_ext"
+ },
+ "vendor.display.config@1.2": {
+  "system_ext": "vendor.display.config@1.2_system_ext"
+ },
+ "vendor.display.config@1.3": {
+  "system_ext": "vendor.display.config@1.3_system_ext"
+ },
+ "vendor.display.config@1.4": {
+  "system_ext": "vendor.display.config@1.4_system_ext"
+ },
+ "vendor.display.config@1.5": {
+  "system_ext": "vendor.display.config@1.5_system_ext"
+ },
+ "vendor.display.config@2.0": {
+  "system_ext": "vendor.display.config@2.0_system_ext"
+ },
+ "vendor.display.postproc@1.0": {
+  "system_ext": "vendor.display.postproc@1.0_system_ext"
+ },
+ "vendor.nxp.nxpnfc_aidl-V1-ndk": {
+  "odm": "vendor.nxp.nxpnfc_aidl-V1-ndk_odm"
+ },
+ "vendor.oplus.hardware.biometrics.fingerprintpay-V1-ndk": {
+  "system_ext": "vendor.oplus.hardware.biometrics.fingerprintpay-V1-ndk_system_ext"
+ },
+ "vendor.oplus.hardware.camera_rfi-V1-ndk": {
+  "odm": "vendor.oplus.hardware.camera_rfi-V1-ndk_odm"
+ },
+ "vendor.oplus.hardware.cammidasservice-V1-ndk": {
+  "odm": "vendor.oplus.hardware.cammidasservice-V1-ndk_odm",
+  "system": "vendor.oplus.hardware.cammidasservice-V1-ndk_system"
+ },
+ "vendor.oplus.hardware.cammidasservice@1.0": {
+  "system": "vendor.oplus.hardware.cammidasservice@1.0_system"
+ },
+ "vendor.oplus.hardware.charger-V12-ndk": {
+  "system_ext": "vendor.oplus.hardware.charger-V12-ndk_system_ext"
+ },
+ "vendor.oplus.hardware.charger@1.0": {
+  "system_ext": "vendor.oplus.hardware.charger@1.0_system_ext"
+ },
+ "vendor.oplus.hardware.communicationcenter-V2-ndk": {
+  "odm": "vendor.oplus.hardware.communicationcenter-V2-ndk_odm"
+ },
+ "vendor.oplus.hardware.displaycolorfeature-V1-ndk": {
+  "system": "vendor.oplus.hardware.displaycolorfeature-V1-ndk_system"
+ },
+ "vendor.oplus.hardware.displaypanelfeature-V1-ndk": {
+  "odm": "vendor.oplus.hardware.displaypanelfeature-V1-ndk_odm",
+  "system": "vendor.oplus.hardware.displaypanelfeature-V1-ndk_system"
+ },
+ "vendor.oplus.hardware.fido.fido2ca-V1-ndk": {
+  "system_ext": "vendor.oplus.hardware.fido.fido2ca-V1-ndk_system_ext"
+ },
+ "vendor.oplus.hardware.fido.fidoca-V1-ndk": {
+  "system_ext": "vendor.oplus.hardware.fido.fidoca-V1-ndk_system_ext"
+ },
+ "vendor.oplus.hardware.nfcExtns-V1-ndk": {
+  "system": "vendor.oplus.hardware.nfcExtns-V1-ndk_system"
+ },
+ "vendor.oplus.hardware.olc2-V3-ndk": {
+  "odm": "vendor.oplus.hardware.olc2-V3-ndk_odm"
+ },
+ "vendor.oplus.hardware.osense.client-V1-ndk": {
+  "odm": "vendor.oplus.hardware.osense.client-V1-ndk_odm"
+ },
+ "vendor.oplus.hardware.virtual_device.audio-V1-ndk": {
+  "system": "vendor.oplus.hardware.virtual_device.audio-V1-ndk_system"
+ },
+ "vendor.oplus.hardware.virtual_device.camera.manager@1.0": {
+  "system_ext": "vendor.oplus.hardware.virtual_device.camera.manager@1.0_system_ext"
+ },
+ "vendor.pixelworks.hardware.display@1.0": {
+  "odm": "vendor.pixelworks.hardware.display@1.0_odm",
+  "system_ext": "vendor.pixelworks.hardware.display@1.0_system_ext"
+ },
+ "vendor.pixelworks.hardware.display@1.1": {
+  "odm": "vendor.pixelworks.hardware.display@1.1_odm",
+  "system_ext": "vendor.pixelworks.hardware.display@1.1_system_ext"
+ },
+ "vendor.pixelworks.hardware.display@1.2": {
+  "odm": "vendor.pixelworks.hardware.display@1.2_odm",
+  "system": "vendor.pixelworks.hardware.display@1.2_system"
+ },
+ "vendor.pixelworks.hardware.feature-V1-ndk": {
+  "system": "vendor.pixelworks.hardware.feature-V1-ndk_system"
+ },
+ "vendor.pixelworks.hardware.feature@1.0": {
+  "odm": "vendor.pixelworks.hardware.feature@1.0_odm",
+  "system_ext": "vendor.pixelworks.hardware.feature@1.0_system_ext"
+ },
+ "vendor.pixelworks.hardware.feature@1.1": {
+  "odm": "vendor.pixelworks.hardware.feature@1.1_odm",
+  "system": "vendor.pixelworks.hardware.feature@1.1_system"
+ },
+ "vendor.qti.data.mwqem@1.0": {
+  "system_ext": "vendor.qti.data.mwqem@1.0_system_ext"
+ },
+ "vendor.qti.data.slm@1.0": {
+  "system_ext": "vendor.qti.data.slm@1.0_system_ext"
+ },
+ "vendor.qti.diaghal@1.0": {
+  "system_ext": "vendor.qti.diaghal@1.0_system_ext"
+ },
+ "vendor.qti.hardware.AGMIPC@1.0": {
+  "odm": "vendor.qti.hardware.AGMIPC@1.0_vendor",
+  "vendor": "vendor.qti.hardware.AGMIPC@1.0_vendor"
+ },
+ "vendor.qti.hardware.AGMIPC@1.0-impl": {
+  "odm": "vendor.qti.hardware.AGMIPC@1.0-impl_vendor",
+  "vendor": "vendor.qti.hardware.AGMIPC@1.0-impl_vendor"
+ },
+ "vendor.qti.hardware.bluetooth.audio-V1-ndk": {
+  "system": "vendor.qti.hardware.bluetooth.audio-V1-ndk_system"
+ },
+ "vendor.qti.hardware.btconfigstore@1.0": {
+  "system_ext": "vendor.qti.hardware.btconfigstore@1.0_system_ext"
+ },
+ "vendor.qti.hardware.btconfigstore@2.0": {
+  "system_ext": "vendor.qti.hardware.btconfigstore@2.0_system_ext"
+ },
+ "vendor.qti.hardware.capabilityconfigstore@1.0": {
+  "system_ext": "vendor.qti.hardware.capabilityconfigstore@1.0_system_ext"
+ },
+ "vendor.qti.hardware.data.connectionaidl-V1-ndk": {
+  "system": "vendor.qti.hardware.data.connectionaidl-V1-ndk_system"
+ },
+ "vendor.qti.hardware.data.connectionfactory-V1-ndk": {
+  "system_ext": "vendor.qti.hardware.data.connectionfactory-V1-ndk_system_ext"
+ },
+ "vendor.qti.hardware.data.dataactivity-V1-ndk": {
+  "system_ext": "vendor.qti.hardware.data.dataactivity-V1-ndk_system_ext"
+ },
+ "vendor.qti.hardware.data.dynamicdds@1.0": {
+  "system_ext": "vendor.qti.hardware.data.dynamicdds@1.0_system_ext"
+ },
+ "vendor.qti.hardware.data.dynamicdds@1.1": {
+  "system_ext": "vendor.qti.hardware.data.dynamicdds@1.1_system_ext"
+ },
+ "vendor.qti.hardware.data.flow@1.0": {
+  "system_ext": "vendor.qti.hardware.data.flow@1.0_system_ext"
+ },
+ "vendor.qti.hardware.data.flow@1.1": {
+  "system_ext": "vendor.qti.hardware.data.flow@1.1_system_ext"
+ },
+ "vendor.qti.hardware.data.iwlandata-V1-ndk": {
+  "system_ext": "vendor.qti.hardware.data.iwlandata-V1-ndk_system_ext"
+ },
+ "vendor.qti.hardware.data.ka-V1-ndk": {
+  "system_ext": "vendor.qti.hardware.data.ka-V1-ndk_system_ext"
+ },
+ "vendor.qti.hardware.data.lce@1.0": {
+  "system_ext": "vendor.qti.hardware.data.lce@1.0_system_ext"
+ },
+ "vendor.qti.hardware.display.color-V1-ndk": {
+  "odm": "vendor.qti.hardware.display.color-V1-ndk_vendor",
+  "vendor": "vendor.qti.hardware.display.color-V1-ndk_vendor"
+ },
+ "vendor.qti.hardware.display.composer3-V1-ndk": {
+  "odm": "vendor.qti.hardware.display.composer3-V1-ndk_vendor",
+  "vendor": "vendor.qti.hardware.display.composer3-V1-ndk_vendor"
+ },
+ "vendor.qti.hardware.display.composer@3.0": {
+  "product": "vendor.qti.hardware.display.composer@3.0_system_ext",
+  "system_ext": "vendor.qti.hardware.display.composer@3.0_system_ext"
+ },
+ "vendor.qti.hardware.display.composer@3.1": {
+  "product": "vendor.qti.hardware.display.composer@3.1_system_ext",
+  "system_ext": "vendor.qti.hardware.display.composer@3.1_system_ext"
+ },
+ "vendor.qti.hardware.display.config-V1-ndk": {
+  "odm": "vendor.qti.hardware.display.config-V1-ndk_vendor",
+  "system_ext": "vendor.qti.hardware.display.config-V1-ndk_system_ext",
+  "vendor": "vendor.qti.hardware.display.config-V1-ndk_vendor"
+ },
+ "vendor.qti.hardware.display.config-V10-ndk": {
+  "odm": "vendor.qti.hardware.display.config-V10-ndk_vendor",
+  "system_ext": "vendor.qti.hardware.display.config-V10-ndk_system_ext",
+  "vendor": "vendor.qti.hardware.display.config-V10-ndk_vendor"
+ },
+ "vendor.qti.hardware.display.config-V11-ndk": {
+  "odm": "vendor.qti.hardware.display.config-V11-ndk_vendor",
+  "system_ext": "vendor.qti.hardware.display.config-V11-ndk_system_ext",
+  "vendor": "vendor.qti.hardware.display.config-V11-ndk_vendor"
+ },
+ "vendor.qti.hardware.display.config-V12-ndk": {
+  "product": "vendor.qti.hardware.display.config-V12-ndk_system_ext",
+  "system_ext": "vendor.qti.hardware.display.config-V12-ndk_system_ext"
+ },
+ "vendor.qti.hardware.display.config-V13-ndk": {
+  "product": "vendor.qti.hardware.display.config-V13-ndk_system_ext",
+  "system_ext": "vendor.qti.hardware.display.config-V13-ndk_system_ext"
+ },
+ "vendor.qti.hardware.display.config-V14-ndk": {
+  "product": "vendor.qti.hardware.display.config-V14-ndk_system_ext",
+  "system_ext": "vendor.qti.hardware.display.config-V14-ndk_system_ext"
+ },
+ "vendor.qti.hardware.display.config-V15-ndk": {
+  "product": "vendor.qti.hardware.display.config-V15-ndk_system_ext",
+  "system_ext": "vendor.qti.hardware.display.config-V15-ndk_system_ext"
+ },
+ "vendor.qti.hardware.display.config-V16-ndk": {
+  "product": "vendor.qti.hardware.display.config-V16-ndk_system_ext",
+  "system_ext": "vendor.qti.hardware.display.config-V16-ndk_system_ext"
+ },
+ "vendor.qti.hardware.display.config-V17-ndk": {
+  "product": "vendor.qti.hardware.display.config-V17-ndk_system_ext",
+  "system_ext": "vendor.qti.hardware.display.config-V17-ndk_system_ext"
+ },
+ "vendor.qti.hardware.display.config-V18-ndk": {
+  "product": "vendor.qti.hardware.display.config-V18-ndk_system_ext",
+  "system_ext": "vendor.qti.hardware.display.config-V18-ndk_system_ext"
+ },
+ "vendor.qti.hardware.display.config-V2-ndk": {
+  "odm": "vendor.qti.hardware.display.config-V2-ndk_vendor",
+  "system_ext": "vendor.qti.hardware.display.config-V2-ndk_system_ext",
+  "vendor": "vendor.qti.hardware.display.config-V2-ndk_vendor"
+ },
+ "vendor.qti.hardware.display.config-V3-ndk": {
+  "odm": "vendor.qti.hardware.display.config-V3-ndk_vendor",
+  "system_ext": "vendor.qti.hardware.display.config-V3-ndk_system_ext",
+  "vendor": "vendor.qti.hardware.display.config-V3-ndk_vendor"
+ },
+ "vendor.qti.hardware.display.config-V4-ndk": {
+  "odm": "vendor.qti.hardware.display.config-V4-ndk_vendor",
+  "system_ext": "vendor.qti.hardware.display.config-V4-ndk_system_ext",
+  "vendor": "vendor.qti.hardware.display.config-V4-ndk_vendor"
+ },
+ "vendor.qti.hardware.display.config-V5-ndk": {
+  "odm": "vendor.qti.hardware.display.config-V5-ndk_vendor",
+  "system_ext": "vendor.qti.hardware.display.config-V5-ndk_system_ext",
+  "vendor": "vendor.qti.hardware.display.config-V5-ndk_vendor"
+ },
+ "vendor.qti.hardware.display.config-V6-ndk": {
+  "odm": "vendor.qti.hardware.display.config-V6-ndk_vendor",
+  "system_ext": "vendor.qti.hardware.display.config-V6-ndk_system_ext",
+  "vendor": "vendor.qti.hardware.display.config-V6-ndk_vendor"
+ },
+ "vendor.qti.hardware.display.config-V7-ndk": {
+  "odm": "vendor.qti.hardware.display.config-V7-ndk_vendor",
+  "system_ext": "vendor.qti.hardware.display.config-V7-ndk_system_ext",
+  "vendor": "vendor.qti.hardware.display.config-V7-ndk_vendor"
+ },
+ "vendor.qti.hardware.display.config-V8-ndk": {
+  "odm": "vendor.qti.hardware.display.config-V8-ndk_vendor",
+  "system_ext": "vendor.qti.hardware.display.config-V8-ndk_system_ext",
+  "vendor": "vendor.qti.hardware.display.config-V8-ndk_vendor"
+ },
+ "vendor.qti.hardware.display.config-V9-ndk": {
+  "odm": "vendor.qti.hardware.display.config-V9-ndk_vendor",
+  "system_ext": "vendor.qti.hardware.display.config-V9-ndk_system_ext",
+  "vendor": "vendor.qti.hardware.display.config-V9-ndk_vendor"
+ },
+ "vendor.qti.hardware.display.demura-V1-ndk": {
+  "odm": "vendor.qti.hardware.display.demura-V1-ndk_vendor",
+  "vendor": "vendor.qti.hardware.display.demura-V1-ndk_vendor"
+ },
+ "vendor.qti.hardware.display.postproc-V1-ndk": {
+  "odm": "vendor.qti.hardware.display.postproc-V1-ndk_vendor",
+  "vendor": "vendor.qti.hardware.display.postproc-V1-ndk_vendor"
+ },
+ "vendor.qti.hardware.dpmaidlservice-V1-ndk": {
+  "system_ext": "vendor.qti.hardware.dpmaidlservice-V1-ndk_system_ext"
+ },
+ "vendor.qti.hardware.dpmservice@1.0": {
+  "system_ext": "vendor.qti.hardware.dpmservice@1.0_system_ext"
+ },
+ "vendor.qti.hardware.dpmservice@1.1": {
+  "system_ext": "vendor.qti.hardware.dpmservice@1.1_system_ext"
+ },
+ "vendor.qti.hardware.embmssl@1.0": {
+  "system_ext": "vendor.qti.hardware.embmssl@1.0_system_ext"
+ },
+ "vendor.qti.hardware.embmssl@1.1": {
+  "system_ext": "vendor.qti.hardware.embmssl@1.1_system_ext"
+ },
+ "vendor.qti.hardware.fingerprint@1.0": {
+  "system_ext": "vendor.qti.hardware.fingerprint@1.0_system_ext"
+ },
+ "vendor.qti.hardware.fm@1.0": {
+  "system_ext": "vendor.qti.hardware.fm@1.0_system_ext"
+ },
+ "vendor.qti.hardware.iop@2.0": {
+  "system_ext": "vendor.qti.hardware.iop@2.0_system_ext"
+ },
+ "vendor.qti.hardware.limits@1.0": {
+  "system_ext": "vendor.qti.hardware.limits@1.0_system_ext"
+ },
+ "vendor.qti.hardware.limits@1.1": {
+  "system_ext": "vendor.qti.hardware.limits@1.1_system_ext"
+ },
+ "vendor.qti.hardware.mwqemadapter@1.0": {
+  "system_ext": "vendor.qti.hardware.mwqemadapter@1.0_system_ext"
+ },
+ "vendor.qti.hardware.pal@1.0": {
+  "odm": "vendor.qti.hardware.pal@1.0_vendor",
+  "vendor": "vendor.qti.hardware.pal@1.0_vendor"
+ },
+ "vendor.qti.hardware.pal@1.0-impl": {
+  "odm": "vendor.qti.hardware.pal@1.0-impl_vendor",
+  "vendor": "vendor.qti.hardware.pal@1.0-impl_vendor"
+ },
+ "vendor.qti.hardware.perf@2.0": {
+  "system_ext": "vendor.qti.hardware.perf@2.0_system_ext"
+ },
+ "vendor.qti.hardware.perf@2.1": {
+  "system_ext": "vendor.qti.hardware.perf@2.1_system_ext"
+ },
+ "vendor.qti.hardware.perf@2.2": {
+  "system_ext": "vendor.qti.hardware.perf@2.2_system_ext"
+ },
+ "vendor.qti.hardware.perf@2.3": {
+  "system_ext": "vendor.qti.hardware.perf@2.3_system_ext"
+ },
+ "vendor.qti.hardware.qccsyshal@1.0": {
+  "system_ext": "vendor.qti.hardware.qccsyshal@1.0_system_ext"
+ },
+ "vendor.qti.hardware.qccsyshal@1.1": {
+  "system_ext": "vendor.qti.hardware.qccsyshal@1.1_system_ext"
+ },
+ "vendor.qti.hardware.qccsyshal@1.2": {
+  "system_ext": "vendor.qti.hardware.qccsyshal@1.2_system_ext"
+ },
+ "vendor.qti.hardware.qdutils_disp@1.0": {
+  "system_ext": "vendor.qti.hardware.qdutils_disp@1.0_system_ext"
+ },
+ "vendor.qti.hardware.qseecom-V1-ndk": {
+  "system_ext": "vendor.qti.hardware.qseecom-V1-ndk_system_ext"
+ },
+ "vendor.qti.hardware.qseecom@1.0": {
+  "system_ext": "vendor.qti.hardware.qseecom@1.0_system_ext"
+ },
+ "vendor.qti.hardware.qteeconnector@1.0": {
+  "system_ext": "vendor.qti.hardware.qteeconnector@1.0_system_ext"
+ },
+ "vendor.qti.hardware.radio.am@1.0": {
+  "system_ext": "vendor.qti.hardware.radio.am@1.0_system_ext"
+ },
+ "vendor.qti.hardware.radio.ims@1.0": {
+  "system_ext": "vendor.qti.hardware.radio.ims@1.0_system_ext"
+ },
+ "vendor.qti.hardware.radio.ims@1.1": {
+  "system_ext": "vendor.qti.hardware.radio.ims@1.1_system_ext"
+ },
+ "vendor.qti.hardware.radio.ims@1.2": {
+  "system_ext": "vendor.qti.hardware.radio.ims@1.2_system_ext"
+ },
+ "vendor.qti.hardware.radio.ims@1.3": {
+  "system_ext": "vendor.qti.hardware.radio.ims@1.3_system_ext"
+ },
+ "vendor.qti.hardware.radio.ims@1.4": {
+  "system_ext": "vendor.qti.hardware.radio.ims@1.4_system_ext"
+ },
+ "vendor.qti.hardware.radio.ims@1.5": {
+  "system_ext": "vendor.qti.hardware.radio.ims@1.5_system_ext"
+ },
+ "vendor.qti.hardware.radio.ims@1.6": {
+  "system_ext": "vendor.qti.hardware.radio.ims@1.6_system_ext"
+ },
+ "vendor.qti.hardware.radio.ims@1.7": {
+  "system_ext": "vendor.qti.hardware.radio.ims@1.7_system_ext"
+ },
+ "vendor.qti.hardware.radio.ims@1.8": {
+  "system_ext": "vendor.qti.hardware.radio.ims@1.8_system_ext"
+ },
+ "vendor.qti.hardware.radio.qcrilhook@1.0": {
+  "product": "vendor.qti.hardware.radio.qcrilhook@1.0_product"
+ },
+ "vendor.qti.hardware.radio.qtiradio@1.0": {
+  "system_ext": "vendor.qti.hardware.radio.qtiradio@1.0_system_ext"
+ },
+ "vendor.qti.hardware.radio.qtiradio@2.0": {
+  "system_ext": "vendor.qti.hardware.radio.qtiradio@2.0_system_ext"
+ },
+ "vendor.qti.hardware.radio.qtiradio@2.1": {
+  "system_ext": "vendor.qti.hardware.radio.qtiradio@2.1_system_ext"
+ },
+ "vendor.qti.hardware.radio.qtiradio@2.2": {
+  "system_ext": "vendor.qti.hardware.radio.qtiradio@2.2_system_ext"
+ },
+ "vendor.qti.hardware.radio.qtiradio@2.3": {
+  "system_ext": "vendor.qti.hardware.radio.qtiradio@2.3_system_ext"
+ },
+ "vendor.qti.hardware.radio.qtiradio@2.4": {
+  "system_ext": "vendor.qti.hardware.radio.qtiradio@2.4_system_ext"
+ },
+ "vendor.qti.hardware.radio.qtiradio@2.5": {
+  "system_ext": "vendor.qti.hardware.radio.qtiradio@2.5_system_ext"
+ },
+ "vendor.qti.hardware.radio.qtiradio@2.6": {
+  "system_ext": "vendor.qti.hardware.radio.qtiradio@2.6_system_ext"
+ },
+ "vendor.qti.hardware.sigma_miracast@1.0": {
+  "system_ext": "vendor.qti.hardware.sigma_miracast@1.0_system_ext"
+ },
+ "vendor.qti.hardware.slmadapter@1.0": {
+  "system_ext": "vendor.qti.hardware.slmadapter@1.0_system_ext"
+ },
+ "vendor.qti.hardware.vpp@1.1": {
+  "system_ext": "vendor.qti.hardware.vpp@1.1_system_ext"
+ },
+ "vendor.qti.hardware.wifidisplaysession@1.0": {
+  "system_ext": "vendor.qti.hardware.wifidisplaysession@1.0_system_ext"
+ },
+ "vendor.qti.hardware.wigig.netperftuner@1.0": {
+  "system_ext": "vendor.qti.hardware.wigig.netperftuner@1.0_system_ext"
+ },
+ "vendor.qti.ims.callcapability@1.0": {
+  "system_ext": "vendor.qti.ims.callcapability@1.0_system_ext"
+ },
+ "vendor.qti.ims.callinfo@1.0": {
+  "system_ext": "vendor.qti.ims.callinfo@1.0_system_ext"
+ },
+ "vendor.qti.ims.factory@1.0": {
+  "system_ext": "vendor.qti.ims.factory@1.0_system_ext"
+ },
+ "vendor.qti.ims.factory@1.1": {
+  "system_ext": "vendor.qti.ims.factory@1.1_system_ext"
+ },
+ "vendor.qti.ims.rcsconfig@1.0": {
+  "system_ext": "vendor.qti.ims.rcsconfig@1.0_system_ext"
+ },
+ "vendor.qti.ims.rcsconfig@1.1": {
+  "system_ext": "vendor.qti.ims.rcsconfig@1.1_system_ext"
+ },
+ "vendor.qti.ims.rcsconfig@2.0": {
+  "system_ext": "vendor.qti.ims.rcsconfig@2.0_system_ext"
+ },
+ "vendor.qti.ims.rcsconfig@2.1": {
+  "system_ext": "vendor.qti.ims.rcsconfig@2.1_system_ext"
+ },
+ "vendor.qti.imsrtpservice@3.0": {
+  "system_ext": "vendor.qti.imsrtpservice@3.0_system_ext"
+ },
+ "vendor.qti.imsrtpservice@3.1": {
+  "system_ext": "vendor.qti.imsrtpservice@3.1_system_ext"
+ },
+ "vendor.qti.latency@2.0": {
+  "system_ext": "vendor.qti.latency@2.0_system_ext"
+ },
+ "vendor.qti.latency@2.1": {
+  "system_ext": "vendor.qti.latency@2.1_system_ext"
+ },
+ "vendor.qti.latency@2.2": {
+  "system_ext": "vendor.qti.latency@2.2_system_ext"
+ },
+ "vendor.qti.qccvndhal_aidl-V1-ndk": {
+  "system_ext": "vendor.qti.qccvndhal_aidl-V1-ndk_system_ext"
+ },
+ "vendor.qti.qegahal-V1-ndk_platform": {
+  "odm": "vendor.qti.qegahal-V1-ndk_platform_odm"
+ },
+ "vendor.qti.qesdhal@1.0": {
+  "system_ext": "vendor.qti.qesdhal@1.0_system_ext"
+ },
+ "vendor.qti.qesdhal@1.1": {
+  "system_ext": "vendor.qti.qesdhal@1.1_system_ext"
+ },
+ "vendor.qti.qesdhal@1.2": {
+  "system_ext": "vendor.qti.qesdhal@1.2_system_ext"
+ },
+ "vendor.qti.qspmhal-V1-ndk": {
+  "system_ext": "vendor.qti.qspmhal-V1-ndk_system_ext"
+ },
+ "vendor.qti.qspmhal@1.0": {
+  "system_ext": "vendor.qti.qspmhal@1.0_system_ext"
+ }
+}

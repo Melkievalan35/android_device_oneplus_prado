@@ -60,6 +60,10 @@ PRODUCT_PACKAGES += \
     android.hardware.health-service.qti \
     android.hardware.health-service.qti_recovery
 
+# Wi-Fi Display: stock libmiracastsystem needs libmdnssd on /system
+PRODUCT_PACKAGES += \
+    libmdnssd
+
 # Display
 TARGET_SCREEN_HEIGHT := 2772
 TARGET_SCREEN_WIDTH := 1272
@@ -99,7 +103,7 @@ PRODUCT_PACKAGES += \
     init.qcom.sensors.sh \
     init.qcom.sh \
     init.qcom.usb.sh \
-    init.qti.display_boot.sh \
+    init.qti.display_boot.prado.sh \
     init.qti.kernel.debug-ftrace.sh \
     init.qti.kernel.debug-volcano.sh \
     init.qti.kernel.debug.sh \
@@ -131,6 +135,10 @@ PRODUCT_COPY_FILES += \
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
+
+# Stock vendor blobs replaced by their source builds (the source module and the
+# blob would install the same /vendor file). Listed in vendor-from-source.txt.
+PRODUCT_PACKAGES += $(strip $(shell cat $(LOCAL_PATH)/vendor-from-source.txt))
 
 # Proprietary files
 $(call inherit-product, vendor/oneplus/prado/prado-vendor.mk)

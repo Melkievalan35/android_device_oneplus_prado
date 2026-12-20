@@ -53,7 +53,7 @@ vendor/bin/adsprpcd
 vendor/etc/init/vendor.qti.adsprpc-guestos-service.rc
 vendor/lib64/libadsp_default_listener.so
 vendor/lib64/libadsprpc.so
-vendor/lib64/libvmmem.so
+vendor/lib64/libvmmem.so;MODULE_SUFFIX=_vendor
 
 # ADSP modules
 odm/lib/rfsa/adsp/libCalculator_skel.so
@@ -92,7 +92,6 @@ vendor/lib64/vendor.qti.hardware.alarm-V1-ndk.so
 # ANT
 system_ext/lib64/com.qualcomm.qti.ant@1.0.so
 vendor/lib64/hw/com.dsi.ant@1.0-impl.so
-vendor/lib64/com.dsi.ant@1.0.so
 
 # ANT firmware
 odm/vendor/firmware/antdtx.b00
@@ -108,54 +107,49 @@ odm/vendor/firmware/antdtx.mdt
 
 # Audio
 system/lib64/vendor.oplus.hardware.binaural_record-V1-ndk.so
-system/lib64/vendor.oplus.hardware.virtual_device.audio-V1-ndk.so
+system/lib64/vendor.oplus.hardware.virtual_device.audio-V1-ndk.so;MODULE_SUFFIX=_system
 odm/lib64/hw/audio.virtual.default.so
 odm/lib64/vendor.oplus.hardware.virtual_device.audio-V1-ndk.so
 odm/lib64/vendor.oplus.hardware.virtual_device.audio-impl.so
 system_ext/lib64/vendor.oplus.hardware.virtual_device.audio@1.0.so
 vendor/bin/hw/android.hardware.audio.service_64
 vendor/etc/init/android.hardware.audio.service_64.rc
-vendor/lib64/hw/android.hardware.audio.effect@2.0-impl.so
-vendor/lib64/hw/android.hardware.audio.effect@4.0-impl.so
-vendor/lib64/hw/android.hardware.audio.effect@5.0-impl.so
-vendor/lib64/hw/android.hardware.audio.effect@6.0-impl.so
-vendor/lib64/hw/android.hardware.audio.effect@7.0-impl.so
-vendor/lib64/hw/android.hardware.audio@2.0-impl.so
-vendor/lib64/hw/android.hardware.audio@4.0-impl.so
-vendor/lib64/hw/android.hardware.audio@5.0-impl.so
-vendor/lib64/hw/android.hardware.audio@6.0-impl.so
-vendor/lib64/hw/android.hardware.audio@7.0-impl.so
-vendor/lib64/hw/android.hardware.audio@7.1-impl.so
-vendor/lib64/hw/audio.primary.default.so
-vendor/lib64/hw/audio.primary.volcano.so
-vendor/lib64/hw/audio.r_submix.default.so
-vendor/lib64/hw/audio.usb.default.so
-vendor/lib64/libagm.so
-vendor/lib64/libagmclient.so
-vendor/lib64/libalsautils.so
-vendor/lib64/libar-acdb.so
-vendor/lib64/libar-gpr.so
-vendor/lib64/libar-gsl.so
-vendor/lib64/libar-pal.so
+vendor/lib64/hw/android.hardware.audio.effect@2.0-impl.so;MODULE_SUFFIX=_vendor
+vendor/lib64/hw/android.hardware.audio.effect@4.0-impl.so;MODULE_SUFFIX=_vendor
+vendor/lib64/hw/android.hardware.audio.effect@5.0-impl.so;MODULE_SUFFIX=_vendor
+vendor/lib64/hw/android.hardware.audio.effect@6.0-impl.so;MODULE_SUFFIX=_vendor
+vendor/lib64/hw/android.hardware.audio.effect@7.0-impl.so;MODULE_SUFFIX=_vendor
+vendor/lib64/hw/android.hardware.audio@2.0-impl.so;MODULE_SUFFIX=_vendor
+vendor/lib64/hw/android.hardware.audio@4.0-impl.so;MODULE_SUFFIX=_vendor
+vendor/lib64/hw/android.hardware.audio@5.0-impl.so;MODULE_SUFFIX=_vendor
+vendor/lib64/hw/android.hardware.audio@6.0-impl.so;MODULE_SUFFIX=_vendor
+vendor/lib64/hw/android.hardware.audio@7.0-impl.so;MODULE_SUFFIX=_vendor
+vendor/lib64/hw/android.hardware.audio@7.1-impl.so;MODULE_SUFFIX=_vendor
+vendor/lib64/hw/audio.primary.volcano.so;MODULE_SUFFIX=_vendor
+vendor/lib64/hw/audio.r_submix.default.so;MODULE_SUFFIX=_vendor
+vendor/lib64/hw/audio.usb.default.so;MODULE_SUFFIX=_vendor
+vendor/lib64/libagm.so;MODULE_SUFFIX=_vendor
+vendor/lib64/libagmclient.so;MODULE_SUFFIX=_vendor
+vendor/lib64/libar-acdb.so;MODULE_SUFFIX=_vendor
+vendor/lib64/libar-gpr.so;MODULE_SUFFIX=_vendor
+vendor/lib64/libar-gsl.so;MODULE_SUFFIX=_vendor
+vendor/lib64/libar-pal.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libarmemlog.so
-vendor/lib64/libats.so
+vendor/lib64/libats.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libaudio_log_utils.so
 vendor/lib64/libdiag.so
-vendor/lib64/libjson.so
-vendor/lib64/liblx-ar_util.so
-vendor/lib64/liblx-osal.so
-vendor/lib64/libmediautils_vendor.so
+vendor/lib64/libjson.so;MODULE_SUFFIX=_vendor
+vendor/lib64/liblx-ar_util.so;MODULE_SUFFIX=_vendor
+vendor/lib64/liblx-osal.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libosensenativeproxy_client.so
 vendor/lib64/libpdmapper.so
 vendor/lib64/libpdnotifier.so
 vendor/lib64/libqmi_cci.so
 vendor/lib64/libqmi_common_so.so
 vendor/lib64/libqmi_encdec.so
-vendor/lib64/libvui_intf.so
-vendor/lib64/vendor.qti.hardware.AGMIPC@1.0-impl.so
-vendor/lib64/vendor.qti.hardware.AGMIPC@1.0.so
-vendor/lib64/vendor.qti.hardware.pal@1.0-impl.so
-vendor/lib64/vendor.qti.hardware.pal@1.0.so
+vendor/lib64/libvui_intf.so;MODULE_SUFFIX=_vendor
+vendor/lib64/vendor.qti.hardware.AGMIPC@1.0-impl.so;MODULE_SUFFIX=_vendor
+vendor/lib64/vendor.qti.hardware.pal@1.0-impl.so;MODULE_SUFFIX=_vendor
 
 # Audio (FX modules)
 odm/lib64/soundfx/liboplus_spatializer.so
@@ -164,15 +158,12 @@ odm/lib64/soundfx/liboppo_audiox_sw_effects.so
 odm/lib64/libMNN.so
 odm/lib64/liboplus_audiox.so
 vendor/lib64/soundfx/libasphere.so
-vendor/lib64/soundfx/libdynproc.so
-vendor/lib64/soundfx/libhapticgenerator.so
-vendor/lib64/soundfx/libqcompostprocbundle.so
-vendor/lib64/soundfx/libqcomvisualizer.so
-vendor/lib64/soundfx/libqcomvoiceprocessing.so
+vendor/lib64/soundfx/libqcompostprocbundle.so;MODULE_SUFFIX=_vendor
+vendor/lib64/soundfx/libqcomvisualizer.so;MODULE_SUFFIX=_vendor
+vendor/lib64/soundfx/libqcomvoiceprocessing.so;MODULE_SUFFIX=_vendor
 vendor/lib64/soundfx/libquasar.so
 vendor/lib64/soundfx/libshoebox.so
-vendor/lib64/soundfx/libvolumelistener.so
-vendor/lib64/libvibratorutils.so
+vendor/lib64/soundfx/libvolumelistener.so;MODULE_SUFFIX=_vendor
 
 # Audio configs
 system/etc/audio_effects.xml
@@ -352,39 +343,33 @@ vendor/lib64/vendor.qti.hardware.automotive.vehicle@1.0.so
 vendor/bin/hw/android.hardware.bluetooth@1.1-service-qti
 vendor/etc/init/android.hardware.bluetooth@1.1-service-qti.rc
 vendor/lib64/hw/vendor.qti.hardware.bttpi-impl.so
-vendor/lib64/libqti_vndfwk_detect_vendor.so
+vendor/lib64/libqti_vndfwk_detect_vendor.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libsoc_helper.so
 vendor/lib64/vendor.qti.hardware.bttpi-V3-ndk.so
 
 # Bluetooth (A2DP)
-system/lib64/vendor.qti.hardware.bluetooth.audio-V1-ndk.so
+system/lib64/vendor.qti.hardware.bluetooth.audio-V1-ndk.so;MODULE_SUFFIX=_system
 system_ext/lib64/com.qualcomm.qti.bluetooth_audio@1.0.so
-system_ext/lib64/vendor.qti.hardware.btconfigstore@1.0.so
-system_ext/lib64/vendor.qti.hardware.btconfigstore@2.0.so
-vendor/lib64/hw/android.hardware.bluetooth.audio@2.0-impl.so
-vendor/lib64/hw/audio.bluetooth.default.so
+system_ext/lib64/vendor.qti.hardware.btconfigstore@1.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.btconfigstore@2.0.so;MODULE_SUFFIX=_system_ext
+vendor/lib64/hw/android.hardware.bluetooth.audio@2.0-impl.so;MODULE_SUFFIX=_vendor
+vendor/lib64/hw/audio.bluetooth.default.so;MODULE_SUFFIX=_vendor
 vendor/lib64/hw/audio.bluetooth_qti.default.so
 vendor/lib64/hw/vendor.qti.hardware.bluetooth_audio@2.0-impl.so
 vendor/lib64/hw/vendor.qti.hardware.bluetooth_audio@2.1-impl.so
 vendor/lib64/hw/vendor.qti.hardware.bluetooth_sar@1.1-impl.so
 vendor/lib64/hw/vendor.qti.hardware.btconfigstore@1.0-impl.so
 vendor/lib64/hw/vendor.qti.hardware.btconfigstore@2.0-impl.so
-vendor/lib64/libbluetooth_audio_session.so
-vendor/lib64/libbluetooth_audio_session_aidl.so
+vendor/lib64/libbluetooth_audio_session.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libbluetooth_audio_session_aidl_qti.so
 vendor/lib64/libbluetooth_audio_session_qti.so
 vendor/lib64/libbluetooth_audio_session_qti_2_1.so
-vendor/lib64/vendor.qti.hardware.bluetooth.audio-V1-ndk.so
-vendor/lib64/vendor.qti.hardware.bluetooth_audio@2.0.so
-vendor/lib64/vendor.qti.hardware.bluetooth_audio@2.1.so
 vendor/lib64/vendor.qti.hardware.bluetooth_sar@1.0.so
 vendor/lib64/vendor.qti.hardware.bluetooth_sar@1.1.so
-vendor/lib64/vendor.qti.hardware.btconfigstore@1.0.so
-vendor/lib64/vendor.qti.hardware.btconfigstore@2.0.so
 
 # Camera
-system/lib64/vendor.oplus.hardware.cammidasservice-V1-ndk.so
-system/lib64/vendor.oplus.hardware.cammidasservice@1.0.so
+system/lib64/vendor.oplus.hardware.cammidasservice-V1-ndk.so;MODULE_SUFFIX=_system
+system/lib64/vendor.oplus.hardware.cammidasservice@1.0.so;MODULE_SUFFIX=_system
 system/lib64/vendor.oplus.hardware.virtual_device.camera.manager-V1-ndk.so
 odm/bin/hw/vendor.oplus.hardware.cammidasservice-V1-service
 odm/bin/hw/virtualcameraprovider
@@ -428,8 +413,8 @@ odm/lib64/camera/libpdCustomParam_Cam0.bin
 odm/lib64/camera/libpdCustomParam_Cam1.bin
 odm/lib64/camera/revision.txt
 odm/lib64/hw/camera.oemlayer.so
-odm/lib64/camera.device@3.2-impl.so
-odm/lib64/camera.device@3.3-impl.so
+odm/lib64/camera.device@3.2-impl.so;MODULE_SUFFIX=_odm
+odm/lib64/camera.device@3.3-impl.so;MODULE_SUFFIX=_odm
 odm/lib64/lib_rectify.so
 odm/lib64/libarc.ion.so
 odm/lib64/libarc_eis.so
@@ -470,20 +455,20 @@ odm/lib64/libarcsoft_turbo_raw.so
 odm/lib64/libarcsoft_ultra_high_dynamic_range.so
 odm/lib64/libarcsoft_videoautozoom.so
 odm/lib64/libextensionlayer.so
-odm/lib64/libhwconfigurationutil.so
+odm/lib64/libhwconfigurationutil.so;MODULE_SUFFIX=_odm
 odm/lib64/libmpbase.so
 odm/lib64/libmvgcommon.so
 odm/lib64/liboemconfigurationutil.so
 odm/lib64/libosenseaidlhalclient.so
-odm/lib64/libosensenativeproxy_client.so
+odm/lib64/libosensenativeproxy_client.so;MODULE_SUFFIX=_odm
 odm/lib64/libsharebuffer.so
 odm/lib64/libthirdcapability.so
 odm/lib64/libtrace.so
-odm/lib64/vendor.oplus.hardware.camera_rfi-V1-ndk.so
+odm/lib64/vendor.oplus.hardware.camera_rfi-V1-ndk.so;MODULE_SUFFIX=_odm
 odm/lib64/vendor.oplus.hardware.camera_rfi-V1-service-impl.so
-odm/lib64/vendor.oplus.hardware.cammidasservice-V1-ndk.so
+odm/lib64/vendor.oplus.hardware.cammidasservice-V1-ndk.so;MODULE_SUFFIX=_odm
 odm/lib64/vendor.oplus.hardware.extcamera@1.0.so
-odm/lib64/vendor.oplus.hardware.osense.client-V1-ndk.so
+odm/lib64/vendor.oplus.hardware.osense.client-V1-ndk.so;MODULE_SUFFIX=_odm
 odm/lib64/vendor.oplus.hardware.sendextcamcmd-V1-service-impl.so
 odm/lib64/vendor.oplus.hardware.sendextcamcmd-V2-ndk.so
 odm/lib64/vendor.oplus.hardware.virtual_device.camera.hal@3.3.so
@@ -493,7 +478,7 @@ odm/lib64/vendor.oplus.hardware.virtual_device.camera.provider@2.4-impl.so
 odm/lib64/vendor.oplus.hardware.virtual_device.camera.provider@2.5-impl.so
 odm/lib64/vendor.oplus.hardware.virtual_device.camera.provider@2.6-impl.so
 odm/lib64/vendor.oplus.hardware.virtual_device.camera.provider@2.7-impl.so
-system_ext/lib64/vendor.oplus.hardware.virtual_device.camera.manager@1.0.so
+system_ext/lib64/vendor.oplus.hardware.virtual_device.camera.manager@1.0.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/vendor.qti.hardware.seccam@1.0.so
 vendor/bin/hw/vendor.qti.camera.provider-service_64
 vendor/etc/init/vendor.qti.camera.provider-service_64.rc
@@ -699,8 +684,8 @@ vendor/lib64/libchilog.so
 vendor/lib64/libcom.qti.chinodeutils.so
 vendor/lib64/libcommonchiutils.so
 vendor/lib64/libdepthcomputation.so
-vendor/lib64/libdisplayconfig.qti.so
-vendor/lib64/libgralloc.qti.so
+vendor/lib64/libdisplayconfig.qti.so;MODULE_SUFFIX=_vendor
+vendor/lib64/libgralloc.qti.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libhdr10plus.so
 vendor/lib64/libhwconfigurationutil.so
 vendor/lib64/libisphwsetting.so
@@ -716,13 +701,11 @@ vendor/lib64/libopencv.so
 vendor/lib64/libopencv3a.so
 vendor/lib64/libos.so
 vendor/lib64/libqshcamera.so
-vendor/lib64/libqti_vndfwk_detect.so
 vendor/lib64/libscveCommon.so
 vendor/lib64/libscveCommon_stub.so
 vendor/lib64/libscveObjectSegmentation.so
 vendor/lib64/libscveObjectTracker.so
 vendor/lib64/libscveObjectTracker_stub.so
-vendor/lib64/libsensorndkbridge.so
 vendor/lib64/libsns_direct_channel_stub.so
 vendor/lib64/libsnsapi.so
 vendor/lib64/libspectre.so
@@ -739,11 +722,8 @@ vendor/lib64/vendor.oplus.hardware.commondcs-V1-ndk_platform.so
 vendor/lib64/vendor.oplus.hardware.olc2-V3-ndk.so
 vendor/lib64/vendor.oplus.hardware.osense.client-V1-ndk.so
 vendor/lib64/vendor.qti.hardware.camera.aon-service-impl.so
-vendor/lib64/vendor.qti.hardware.camera.offlinecamera-V1-ndk.so
-vendor/lib64/vendor.qti.hardware.camera.offlinecamera-V2-ndk.so
 vendor/lib64/vendor.qti.hardware.camera.offlinecamera-service-impl.so
 vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so
-vendor/lib64/vendor.qti.hardware.camera.postproc@1.0.so
 
 # Camera configs
 odm/etc/camera/CaliData/stereoParams_golden.bin
@@ -1396,8 +1376,8 @@ vendor/firmware/CAMERA_ICP.mdt
 vendor/firmware/CAMERA_ICP_170.elf
 
 # CAS
-vendor/bin/hw/android.hardware.cas-service.example
-vendor/etc/vintf/manifest/android.hardware.cas-service.xml
+vendor/bin/hw/android.hardware.cas-service.example;MODULE_SUFFIX=_vendor
+vendor/etc/vintf/manifest/android.hardware.cas-service.xml;EXTRACT_ONLY
 
 # CDSP
 vendor/bin/cdsprpcd
@@ -1408,7 +1388,7 @@ vendor/lib64/libfastcvdsp_stub.so
 vendor/lib64/libfastcvopt.so
 
 # CNE
-system/lib64/vendor.qti.hardware.data.connectionaidl-V1-ndk.so
+system/lib64/vendor.qti.hardware.data.connectionaidl-V1-ndk.so;MODULE_SUFFIX=_system
 system_ext/lib64/com.quicinc.cne.api@1.0.so
 system_ext/lib64/com.quicinc.cne.api@1.1.so
 system_ext/lib64/com.quicinc.cne.constants@1.0.so
@@ -1428,31 +1408,31 @@ system_ext/lib64/vendor.qti.data.factory@2.5.so
 system_ext/lib64/vendor.qti.data.factory@2.6.so
 system_ext/lib64/vendor.qti.data.factory@2.7.so
 system_ext/lib64/vendor.qti.data.factory@2.8.so
-system_ext/lib64/vendor.qti.data.mwqem@1.0.so
-system_ext/lib64/vendor.qti.data.slm@1.0.so
+system_ext/lib64/vendor.qti.data.mwqem@1.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.data.slm@1.0.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/vendor.qti.hardware.data.cne.internal.api@1.0.so
 system_ext/lib64/vendor.qti.hardware.data.cne.internal.constants@1.0.so
 system_ext/lib64/vendor.qti.hardware.data.cne.internal.server@1.0.so
 system_ext/lib64/vendor.qti.hardware.data.cne.internal.server@1.1.so
 system_ext/lib64/vendor.qti.hardware.data.cne.internal.server@1.2.so
 system_ext/lib64/vendor.qti.hardware.data.cne.internal.server@1.3.so
-system_ext/lib64/vendor.qti.hardware.data.connectionfactory-V1-ndk.so
-system_ext/lib64/vendor.qti.hardware.data.dataactivity-V1-ndk.so
-system_ext/lib64/vendor.qti.hardware.data.dynamicdds@1.0.so
-system_ext/lib64/vendor.qti.hardware.data.dynamicdds@1.1.so
-system_ext/lib64/vendor.qti.hardware.data.flow@1.0.so
-system_ext/lib64/vendor.qti.hardware.data.flow@1.1.so
+system_ext/lib64/vendor.qti.hardware.data.connectionfactory-V1-ndk.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.data.dataactivity-V1-ndk.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.data.dynamicdds@1.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.data.dynamicdds@1.1.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.data.flow@1.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.data.flow@1.1.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/vendor.qti.hardware.data.iwlan@1.0.so
 system_ext/lib64/vendor.qti.hardware.data.iwlan@1.1.so
-system_ext/lib64/vendor.qti.hardware.data.iwlandata-V1-ndk.so
-system_ext/lib64/vendor.qti.hardware.data.ka-V1-ndk.so
-system_ext/lib64/vendor.qti.hardware.data.lce@1.0.so
+system_ext/lib64/vendor.qti.hardware.data.iwlandata-V1-ndk.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.data.ka-V1-ndk.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.data.lce@1.0.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/vendor.qti.hardware.data.qmi@1.0.so
-system_ext/lib64/vendor.qti.hardware.mwqemadapter@1.0.so
-system_ext/lib64/vendor.qti.hardware.slmadapter@1.0.so
-system_ext/lib64/vendor.qti.latency@2.0.so
-system_ext/lib64/vendor.qti.latency@2.1.so
-system_ext/lib64/vendor.qti.latency@2.2.so
+system_ext/lib64/vendor.qti.hardware.mwqemadapter@1.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.slmadapter@1.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.latency@2.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.latency@2.1.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.latency@2.2.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/vendor.qti.latency@2.3.so
 vendor/app/CneApp/CneApp.apk
 vendor/bin/hw/vendor.qti.hardware.factory-service
@@ -1500,7 +1480,7 @@ vendor/lib64/libidl.so
 vendor/lib64/libmdmdetect.so
 vendor/lib64/libqmiservices.so
 vendor/lib64/libshsc.so
-vendor/lib64/libwpa_client.so
+vendor/lib64/libwpa_client.so;MODULE_SUFFIX=_vendor
 vendor/lib64/vendor.qti.data.factoryservice-V1-ndk.so
 vendor/lib64/vendor.qti.data.mwqem@1.0.so
 vendor/lib64/vendor.qti.data.mwqemaidlservice-V1-ndk.so
@@ -1538,88 +1518,85 @@ vendor/lib64/vendor.qti.latency@2.2.so
 vendor/lib64/vendor.qti.latencyaidlservice-V1-ndk.so
 
 # Configstore
-system_ext/lib64/vendor.qti.hardware.capabilityconfigstore@1.0.so
+system_ext/lib64/vendor.qti.hardware.capabilityconfigstore@1.0.so;MODULE_SUFFIX=_system_ext
 vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service
 vendor/etc/configstore/wigig.xml
 vendor/etc/init/vendor.qti.hardware.capabilityconfigstore@1.0-service.rc
 vendor/lib64/hw/vendor.qti.hardware.capabilityconfigstore@1.0-impl.so
-vendor/lib64/vendor.qti.hardware.capabilityconfigstore@1.0.so
 
 # CVP
 system_ext/lib64/vendor.qti.hardware.cvp@1.0.so
 
 # Display
-system/lib64/vendor.oplus.hardware.displaycolorfeature-V1-ndk.so
-system/lib64/vendor.oplus.hardware.displaypanelfeature-V1-ndk.so
+system/lib64/vendor.oplus.hardware.displaycolorfeature-V1-ndk.so;MODULE_SUFFIX=_system
+system/lib64/vendor.oplus.hardware.displaypanelfeature-V1-ndk.so;MODULE_SUFFIX=_system
 odm/bin/hw/vendor.oplus.hardware.displaypanelfeature-service
 odm/etc/init/vendor.oplus.hardware.displaypanelfeature-service.rc
 odm/lib64/libdpaservice.so
-odm/lib64/vendor.oplus.hardware.displaypanelfeature-V1-ndk.so
-system_ext/lib64/vendor.display.color@1.0.so
-system_ext/lib64/vendor.display.color@1.1.so
-system_ext/lib64/vendor.display.color@1.2.so
-system_ext/lib64/vendor.display.color@1.3.so
-system_ext/lib64/vendor.display.config@1.0.so
-system_ext/lib64/vendor.display.config@1.1.so
-system_ext/lib64/vendor.display.config@1.2.so
-system_ext/lib64/vendor.display.config@1.3.so
-system_ext/lib64/vendor.display.config@1.4.so
-system_ext/lib64/vendor.display.config@1.5.so
-system_ext/lib64/vendor.display.config@2.0.so
-system_ext/lib64/vendor.display.postproc@1.0.so
+odm/lib64/vendor.oplus.hardware.displaypanelfeature-V1-ndk.so;MODULE_SUFFIX=_odm
+system_ext/lib64/vendor.display.color@1.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.display.color@1.1.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.display.color@1.2.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.display.color@1.3.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.display.config@1.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.display.config@1.1.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.display.config@1.2.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.display.config@1.3.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.display.config@1.4.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.display.config@1.5.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.display.config@2.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.display.postproc@1.0.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/vendor.oplus.hardware.displaypanelfeature@1.0.so
-system_ext/lib64/vendor.qti.hardware.display.composer@3.0.so
-system_ext/lib64/vendor.qti.hardware.display.composer@3.1.so
-system_ext/lib64/vendor.qti.hardware.display.config-V1-ndk.so
-system_ext/lib64/vendor.qti.hardware.display.config-V10-ndk.so
-system_ext/lib64/vendor.qti.hardware.display.config-V11-ndk.so
-system_ext/lib64/vendor.qti.hardware.display.config-V12-ndk.so
-system_ext/lib64/vendor.qti.hardware.display.config-V13-ndk.so
-system_ext/lib64/vendor.qti.hardware.display.config-V14-ndk.so
-system_ext/lib64/vendor.qti.hardware.display.config-V15-ndk.so
-system_ext/lib64/vendor.qti.hardware.display.config-V16-ndk.so
-system_ext/lib64/vendor.qti.hardware.display.config-V17-ndk.so
-system_ext/lib64/vendor.qti.hardware.display.config-V18-ndk.so
-system_ext/lib64/vendor.qti.hardware.display.config-V2-ndk.so
-system_ext/lib64/vendor.qti.hardware.display.config-V3-ndk.so
-system_ext/lib64/vendor.qti.hardware.display.config-V4-ndk.so
-system_ext/lib64/vendor.qti.hardware.display.config-V5-ndk.so
-system_ext/lib64/vendor.qti.hardware.display.config-V6-ndk.so
-system_ext/lib64/vendor.qti.hardware.display.config-V7-ndk.so
-system_ext/lib64/vendor.qti.hardware.display.config-V8-ndk.so
-system_ext/lib64/vendor.qti.hardware.display.config-V9-ndk.so
-system_ext/lib64/vendor.qti.hardware.qdutils_disp@1.0.so
-vendor/bin/hw/vendor.qti.hardware.display.allocator-service
+system_ext/lib64/vendor.qti.hardware.display.composer@3.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.display.composer@3.1.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.display.config-V1-ndk.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.display.config-V10-ndk.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.display.config-V11-ndk.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.display.config-V12-ndk.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.display.config-V13-ndk.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.display.config-V14-ndk.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.display.config-V15-ndk.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.display.config-V16-ndk.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.display.config-V17-ndk.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.display.config-V18-ndk.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.display.config-V2-ndk.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.display.config-V3-ndk.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.display.config-V4-ndk.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.display.config-V5-ndk.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.display.config-V6-ndk.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.display.config-V7-ndk.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.display.config-V8-ndk.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.display.config-V9-ndk.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.qdutils_disp@1.0.so;MODULE_SUFFIX=_system_ext
+vendor/bin/hw/vendor.qti.hardware.display.allocator-service;MODULE_SUFFIX=_vendor
 vendor/bin/hw/vendor.qti.hardware.display.color-service
-vendor/bin/hw/vendor.qti.hardware.display.composer-service
+vendor/bin/hw/vendor.qti.hardware.display.composer-service;MODULE_SUFFIX=_vendor
 vendor/etc/init/vendor.qti.hardware.display.allocator-service.rc
 vendor/etc/init/vendor.qti.hardware.display.color-service.rc
 vendor/etc/init/vendor.qti.hardware.display.composer-service.rc
 vendor/etc/vintf/manifest/android.hardware.graphics.mapper-impl-qti-display.xml
 vendor/etc/vintf/manifest/vendor.qti.hardware.display.allocator-service.xml
-vendor/etc/vintf/manifest/vendor.qti.hardware.display.composer-service.xml
+vendor/etc/vintf/manifest/vendor.qti.hardware.display.composer-service.xml;EXTRACT_ONLY
 vendor/lib64/egl/eglSubDriverAndroid.so
-vendor/lib64/egl/libEGL_adreno.so
+vendor/lib64/egl/libEGL_adreno.so;SYMLINK=vendor/lib64/libEGL_adreno.so
 vendor/lib64/egl/libGLESv1_CM_adreno.so
-vendor/lib64/egl/libGLESv2_adreno.so
+vendor/lib64/egl/libGLESv2_adreno.so;SYMLINK=vendor/lib64/libGLESv2_adreno.so
 vendor/lib64/egl/libVkLayer_ADRENO_qprofiler.so
-vendor/lib64/egl/libq3dtools_adreno.so
+vendor/lib64/egl/libq3dtools_adreno.so;SYMLINK=vendor/lib64/libq3dtools_adreno.so
 vendor/lib64/egl/libq3dtools_esx.so
-vendor/lib64/hw/gralloc.default.so
 vendor/lib64/hw/vulkan.adreno.so
-vendor/lib64/libEGL_adreno.so
 vendor/lib64/libadreno_utils.so
 vendor/lib64/libcwb_qcom_aidl.so
-vendor/lib64/libdisplaydebug.so
+vendor/lib64/libdisplaydebug.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libdisplayqos.so
 vendor/lib64/libdisplayskuutils.so
-vendor/lib64/libdrmutils.so
+vendor/lib64/libdrmutils.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libdtlm.so
-vendor/lib64/libgpu_tonemapper.so
-vendor/lib64/libgralloccore.so
-vendor/lib64/libgrallocutils.so
+vendor/lib64/libgpu_tonemapper.so;MODULE_SUFFIX=_vendor
+vendor/lib64/libgralloccore.so;MODULE_SUFFIX=_vendor
+vendor/lib64/libgrallocutils.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libgsl.so
-vendor/lib64/libhistogram.so
+vendor/lib64/libhistogram.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libhwcsensor.so
 vendor/lib64/libintervmipc.so
 vendor/lib64/libllvm-glnext.so
@@ -1628,16 +1605,16 @@ vendor/lib64/libminksocket_vendor.so
 vendor/lib64/libpwirisfeature.so
 vendor/lib64/libpwirishal.so
 vendor/lib64/libpwirishalwrapper.so
-vendor/lib64/libqdMetaData.so
+vendor/lib64/libqdMetaData.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libqrtr.so
-vendor/lib64/libqservice.so
-vendor/lib64/libsdedrm.so
+vendor/lib64/libqservice.so;MODULE_SUFFIX=_vendor
+vendor/lib64/libsdedrm.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libsdm-color.so
 vendor/lib64/libsdm-disp-vndapis.so
-vendor/lib64/libsdmcore.so
-vendor/lib64/libsdmdal.so
+vendor/lib64/libsdmcore.so;MODULE_SUFFIX=_vendor
+vendor/lib64/libsdmdal.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libsdmextension.so
-vendor/lib64/libsdmutils.so
+vendor/lib64/libsdmutils.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libtestutils.so
 vendor/lib64/libtinyxml2_1.so
 vendor/lib64/libvmfilexfer.so
@@ -1647,67 +1624,25 @@ vendor/lib64/vendor.display.color@1.2.so
 vendor/lib64/vendor.display.color@1.3.so
 vendor/lib64/vendor.display.color@1.4.so
 vendor/lib64/vendor.display.color@1.5.so
-vendor/lib64/vendor.display.config@1.0.so
-vendor/lib64/vendor.display.config@1.1.so
-vendor/lib64/vendor.display.config@1.10.so
-vendor/lib64/vendor.display.config@1.11.so
-vendor/lib64/vendor.display.config@1.2.so
-vendor/lib64/vendor.display.config@1.3.so
-vendor/lib64/vendor.display.config@1.4.so
-vendor/lib64/vendor.display.config@1.5.so
-vendor/lib64/vendor.display.config@1.6.so
-vendor/lib64/vendor.display.config@1.7.so
-vendor/lib64/vendor.display.config@1.8.so
-vendor/lib64/vendor.display.config@1.9.so
-vendor/lib64/vendor.display.config@2.0.so
 vendor/lib64/vendor.display.postproc@1.0.so
 vendor/lib64/vendor.oplus.hardware.cwb-V1-ndk.so
 vendor/lib64/vendor.oplus.hardware.displaycolorfeature-V1-ndk.so
 vendor/lib64/vendor.oplus.hardware.displaypanelfeature-V1-ndk.so
-vendor/lib64/vendor.qti.hardware.display.allocator@1.0.so
-vendor/lib64/vendor.qti.hardware.display.allocator@3.0.so
-vendor/lib64/vendor.qti.hardware.display.allocator@4.0.so
-vendor/lib64/vendor.qti.hardware.display.color-V1-ndk.so
-vendor/lib64/vendor.qti.hardware.display.composer3-V1-ndk.so
-vendor/lib64/vendor.qti.hardware.display.composer@1.0.so
-vendor/lib64/vendor.qti.hardware.display.composer@2.0.so
-vendor/lib64/vendor.qti.hardware.display.config-V1-ndk.so
-vendor/lib64/vendor.qti.hardware.display.config-V10-ndk.so
-vendor/lib64/vendor.qti.hardware.display.config-V11-ndk.so
-vendor/lib64/vendor.qti.hardware.display.config-V2-ndk.so
-vendor/lib64/vendor.qti.hardware.display.config-V3-ndk.so
-vendor/lib64/vendor.qti.hardware.display.config-V4-ndk.so
-vendor/lib64/vendor.qti.hardware.display.config-V5-ndk.so
-vendor/lib64/vendor.qti.hardware.display.config-V6-ndk.so
-vendor/lib64/vendor.qti.hardware.display.config-V7-ndk.so
-vendor/lib64/vendor.qti.hardware.display.config-V8-ndk.so
-vendor/lib64/vendor.qti.hardware.display.config-V9-ndk.so
-vendor/lib64/vendor.qti.hardware.display.demura-V1-ndk.so
-vendor/lib64/vendor.qti.hardware.display.mapper@1.0.so
-vendor/lib64/vendor.qti.hardware.display.mapper@1.1.so
-vendor/lib64/vendor.qti.hardware.display.mapper@2.0.so
-vendor/lib64/vendor.qti.hardware.display.mapper@3.0.so
-vendor/lib64/vendor.qti.hardware.display.mapper@4.0.so
-vendor/lib64/vendor.qti.hardware.display.mapperextensions@1.0.so
-vendor/lib64/vendor.qti.hardware.display.mapperextensions@1.1.so
-vendor/lib64/vendor.qti.hardware.display.mapperextensions@1.2.so
-vendor/lib64/vendor.qti.hardware.display.mapperextensions@1.3.so
-vendor/lib64/vendor.qti.hardware.display.postproc-V1-ndk.so
 vendor/lib64/vendor.qti.hardware.qdutils_disp@1.0.so
 
 # Display (Pixelworks)
 system/lib64/vendor.pixelworks.hardware.display-V1-ndk.so
-system/lib64/vendor.pixelworks.hardware.display@1.2.so
-system/lib64/vendor.pixelworks.hardware.feature-V1-ndk.so
-system/lib64/vendor.pixelworks.hardware.feature@1.1.so
-odm/lib64/vendor.pixelworks.hardware.display@1.0.so
-odm/lib64/vendor.pixelworks.hardware.display@1.1.so
-odm/lib64/vendor.pixelworks.hardware.display@1.2.so
-odm/lib64/vendor.pixelworks.hardware.feature@1.0.so
-odm/lib64/vendor.pixelworks.hardware.feature@1.1.so
-system_ext/lib64/vendor.pixelworks.hardware.display@1.0.so
-system_ext/lib64/vendor.pixelworks.hardware.display@1.1.so
-system_ext/lib64/vendor.pixelworks.hardware.feature@1.0.so
+system/lib64/vendor.pixelworks.hardware.display@1.2.so;MODULE_SUFFIX=_system
+system/lib64/vendor.pixelworks.hardware.feature-V1-ndk.so;MODULE_SUFFIX=_system
+system/lib64/vendor.pixelworks.hardware.feature@1.1.so;MODULE_SUFFIX=_system
+odm/lib64/vendor.pixelworks.hardware.display@1.0.so;MODULE_SUFFIX=_odm
+odm/lib64/vendor.pixelworks.hardware.display@1.1.so;MODULE_SUFFIX=_odm
+odm/lib64/vendor.pixelworks.hardware.display@1.2.so;MODULE_SUFFIX=_odm
+odm/lib64/vendor.pixelworks.hardware.feature@1.0.so;MODULE_SUFFIX=_odm
+odm/lib64/vendor.pixelworks.hardware.feature@1.1.so;MODULE_SUFFIX=_odm
+system_ext/lib64/vendor.pixelworks.hardware.display@1.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.pixelworks.hardware.display@1.1.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.pixelworks.hardware.feature@1.0.so;MODULE_SUFFIX=_system_ext
 vendor/lib64/vendor.pixelworks.hardware.display-V2-ndk.so
 vendor/lib64/vendor.pixelworks.hardware.display@1.0.so
 vendor/lib64/vendor.pixelworks.hardware.display@1.1.so
@@ -1793,13 +1728,13 @@ system/lib64/vendor.qti.diaghal-V1-ndk.so
 system_ext/bin/dpmd
 system_ext/etc/dpm/dpm.conf
 system_ext/etc/init/dpmd.rc
-system_ext/lib64/com.qualcomm.qti.dpm.api@1.0.so
+system_ext/lib64/com.qualcomm.qti.dpm.api@1.0.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/libdiag_system.so
 system_ext/lib64/libdpmframework.so
-system_ext/lib64/vendor.qti.diaghal@1.0.so
-system_ext/lib64/vendor.qti.hardware.dpmaidlservice-V1-ndk.so
-system_ext/lib64/vendor.qti.hardware.dpmservice@1.0.so
-system_ext/lib64/vendor.qti.hardware.dpmservice@1.1.so
+system_ext/lib64/vendor.qti.diaghal@1.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.dpmaidlservice-V1-ndk.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.dpmservice@1.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.dpmservice@1.1.so;MODULE_SUFFIX=_system_ext
 vendor/bin/dpmQmiMgr
 vendor/etc/init/dpmQmiMgr.rc
 vendor/lib64/com.qualcomm.qti.dpm.api@1.0.so
@@ -1814,17 +1749,15 @@ vendor/lib64/vendor.qti.hardware.dpmservice@1.1.so
 # DRM
 odm/lib64/liboemcrypto.so
 vendor/apex/com.google.android.widevine.nonupdatable.apex
-vendor/bin/hw/android.hardware.drm-service.clearkey
+vendor/bin/hw/android.hardware.drm-service.clearkey;MODULE_SUFFIX=_vendor
 vendor/etc/init/android.hardware.drm-service.clearkey.rc
 vendor/etc/init/android.hardware.drm@1.1-service.wfdhdcp.rc
-vendor/etc/vintf/manifest/android.hardware.drm-service.clearkey.xml
+vendor/etc/vintf/manifest/android.hardware.drm-service.clearkey.xml;EXTRACT_ONLY
 vendor/etc/vintf/manifest/android.hardware.drm-service.xml
-vendor/lib64/mediacas/libclearkeycasplugin.so
-vendor/lib64/mediadrm/libdrmclearkeyplugin.so
 
 # DRM (Qualcomm Secure Execution Environment)
-system_ext/lib64/vendor.qti.hardware.qseecom-V1-ndk.so
-system_ext/lib64/vendor.qti.hardware.qseecom@1.0.so
+system_ext/lib64/vendor.qti.hardware.qseecom-V1-ndk.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.qseecom@1.0.so;MODULE_SUFFIX=_system_ext
 vendor/bin/hw/vendor.qti.hardware.qseecom@1.0-service
 vendor/bin/qseecomd
 vendor/etc/init/qseecomd.rc
@@ -1840,7 +1773,7 @@ vendor/lib64/vendor.qti.hardware.qseecom@1.0.so
 
 # DRM (Qualcomm Trusted Execution Environment)
 system_ext/lib64/vendor.qti.hardware.qteeconnector-V1-ndk.so
-system_ext/lib64/vendor.qti.hardware.qteeconnector@1.0.so
+system_ext/lib64/vendor.qti.hardware.qteeconnector@1.0.so;MODULE_SUFFIX=_system_ext
 vendor/lib64/libGPTEE_vendor.so
 vendor/lib64/vendor.qti.hardware.qteeconnector@1.0.so
 
@@ -1853,11 +1786,11 @@ vendor/lib64/vendor.qti.hardware.dsp@1.0.so
 # Face
 odm/bin/hw/vendor.oplus.hardware.biometrics.face@1.0-service_uff
 odm/etc/init/vendor.oplus.hardware.biometrics.face@1.0-service.rc
-odm/lib64/libolc_vnd.so
+odm/lib64/libolc_vnd.so;MODULE_SUFFIX=_odm
 odm/lib64/liboplus-uah-client.so
 odm/lib64/libstfaceunlockocl_uff.so
 odm/lib64/vendor.oplus.hardware.commondcs-V1-ndk.so
-odm/lib64/vendor.oplus.hardware.olc2-V3-ndk.so
+odm/lib64/vendor.oplus.hardware.olc2-V3-ndk.so;MODULE_SUFFIX=_odm
 odm/lib64/vendor.oplus.hardware.performance-V1-ndk.so
 odm/lib64/vendor.oplus.hardware.urcc-V1-ndk.so
 
@@ -1871,12 +1804,12 @@ odm/lib64/librpmbengclient.so
 odm/lib64/libsecurity_event_dcs_vnd.so
 odm/lib64/vendor.oplus.hardware.biometrics.fingerprint@2.1.so
 odm/lib64/vendor.oplus.hardware.touch-V1-ndk.so
-system_ext/lib64/vendor.qti.hardware.fingerprint@1.0.so
+system_ext/lib64/vendor.qti.hardware.fingerprint@1.0.so;MODULE_SUFFIX=_system_ext
 vendor/lib64/vendor.qti.hardware.fingerprint@1.0.so
 
 # FM
 system/lib64/vendor.qti.hardware.fm-V1-ndk.so
-system_ext/lib64/vendor.qti.hardware.fm@1.0.so
+system_ext/lib64/vendor.qti.hardware.fm@1.0.so;MODULE_SUFFIX=_system_ext
 vendor/lib64/hw/vendor.qti.hardware.fm@1.0-impl.so
 vendor/lib64/libqmi.so
 vendor/lib64/vendor.qti.hardware.fm@1.0.so
@@ -1947,8 +1880,8 @@ odm/lib64/vendor.oplus.hardware.charger-V9-ndk.so
 odm/lib64/vendor.oplus.hardware.charger@1.0.so
 odm/lib64/vendor.oplus.hardware.stability.oplus_project-V3-ndk.so
 system_ext/lib64/vendor.oplus.hardware.charger-V1-ndk.so
-system_ext/lib64/vendor.oplus.hardware.charger-V12-ndk.so
-system_ext/lib64/vendor.oplus.hardware.charger@1.0.so
+system_ext/lib64/vendor.oplus.hardware.charger-V12-ndk.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.oplus.hardware.charger@1.0.so;MODULE_SUFFIX=_system_ext
 
 # Health firmware
 odm/firmware/fastchg/25861/graphite_s24_1_charging_hyper_mode_config.txt
@@ -1964,15 +1897,15 @@ vendor/etc/init/android.hardware.identity-service-qti.rc
 vendor/lib64/libqtiidentitycredential.so
 
 # IPA
-vendor/bin/ipacm
+vendor/bin/ipacm;MODULE_SUFFIX=_vendor
 vendor/bin/ipacm-diag
 vendor/etc/init/ipacm-diag.rc
 vendor/etc/init/ipacm.rc
 vendor/etc/IPACM_cfg.xml
-vendor/lib64/libipanat.so
-vendor/lib64/libnetfilter_conntrack.so
-vendor/lib64/libnfnetlink.so
-vendor/lib64/liboffloadhal.so
+vendor/lib64/libipanat.so;MODULE_SUFFIX=_vendor
+vendor/lib64/libnetfilter_conntrack.so;MODULE_SUFFIX=_vendor
+vendor/lib64/libnfnetlink.so;MODULE_SUFFIX=_vendor
+vendor/lib64/liboffloadhal.so;MODULE_SUFFIX=_vendor
 
 # IR
 odm/bin/hw/android.hardware.ir-service
@@ -1985,31 +1918,17 @@ vendor/lib64/libkeymasterutils.so
 vendor/lib64/libqtikeymaster4.so
 
 # Local time
-vendor/lib64/hw/local_time.default.so
 
 # Media
-system/etc/seccomp_policy/mediacodec.policy
 system/lib64/graphicbuffersource-aidl-ndk.so
-system/lib64/libaconfig_storage_read_api_cc.so
-system/lib64/libmedia_codeclist.so
-system/lib64/libmedia_codeclist_capabilities.so
-system/lib64/libstagefright_aidl_bufferpool2.so
-system/lib64/libstagefright_bufferpool@2.0.1.so
-system/lib64/libstagefright_codecbase.so
-system/lib64/libstagefright_framecapture_utils.so
-system/lib64/libstagefright_graphicbuffersource_aidl.so
-system/lib64/libstagefright_surface_utils.so
 system_ext/lib64/vendor.qti.hardware.vpp-V1-ndk.so
-system_ext/lib64/vendor.qti.hardware.vpp@1.1.so
+system_ext/lib64/vendor.qti.hardware.vpp@1.1.so;MODULE_SUFFIX=_system_ext
 vendor/bin/hw/vendor.qti.media.c2@1.0-service
 vendor/bin/hw/vendor.qti.media.c2audio@1.0-service
 vendor/etc/init/vendor.qti.media.c2@1.0-service.rc
 vendor/etc/init/vendor.qti.media.c2audio@1.0-service.rc
 vendor/etc/vintf/manifest/c2_manifest_vendor.xml
 vendor/lib64/libOmxCore.so
-vendor/lib64/libcodec2_hidl@1.1.so
-vendor/lib64/libcodec2_hidl@1.2.so
-vendor/lib64/libcodec2_hidl_plugin.so
 vendor/lib64/libplatformconfig.so
 vendor/lib64/libqc2audio_base.so
 vendor/lib64/libqc2audio_basecodec.so
@@ -2017,8 +1936,6 @@ vendor/lib64/libqc2audio_core.so
 vendor/lib64/libqc2audio_hooks.so
 vendor/lib64/libqc2audio_platform.so
 vendor/lib64/libqc2audio_utils.so
-vendor/lib64/libstagefright_aidl_bufferpool2.so
-vendor/lib64/libstagefright_bufferpool@2.0.1.so
 vendor/lib64/libstagefrighthw.so
 vendor/lib64/vendor.qti.hardware.vpp@1.1.so
 vendor/lib64/vendor.qti.hardware.vpp@1.2.so
@@ -2055,8 +1972,8 @@ vendor/etc/media_profiles_volcano_v0.xml
 vendor/etc/media_profiles_volcano_v1.xml
 
 # NFC
-system/lib64/vendor.oplus.hardware.nfcExtns-V1-ndk.so
-odm/bin/hw/android.hardware.nfc-service.nxp
+system/lib64/vendor.oplus.hardware.nfcExtns-V1-ndk.so;MODULE_SUFFIX=_system
+odm/bin/hw/android.hardware.nfc-service.nxp;MODULE_SUFFIX=_odm
 odm/bin/hw/vendor.oplus.hardware.nfcExtns-service
 odm/bin/hw/vendor.oplus.hardware.nfc_aidl-service
 odm/etc/init/vendor.oplus.hardware.nfcExtns-service.rc
@@ -2066,12 +1983,11 @@ odm/lib64/nfc_nci.nqx.default.hw.so
 odm/lib64/vendor.nxp.hardware.nfc@1.0.so
 odm/lib64/vendor.nxp.hardware.nfc@1.1.so
 odm/lib64/vendor.nxp.hardware.nfc@2.0.so
-odm/lib64/vendor.nxp.nxpnfc_aidl-V1-ndk.so
+odm/lib64/vendor.nxp.nxpnfc_aidl-V1-ndk.so;MODULE_SUFFIX=_odm
 odm/lib64/vendor.oplus.hardware.nfcExtns-V1-ndk.so
 odm/lib64/vendor.oplus.hardware.nfc_aidl-V2-ndk.so
 
 # NFC configs
-system/etc/libnfc-nci.conf
 odm/etc/nfc/pnscr/libnfc-nxp-pnscr.conf
 odm/etc/nfc/pnscr/sn100u_bootup.pnscr
 odm/etc/nfc/pnscr/sn100u_ese_disableIso.pnscr
@@ -2439,9 +2355,9 @@ odm/lib64/libfido_factory.so
 odm/lib64/vendor.oplus.hardware.biometrics.fingerprintpay-V1-ndk.so
 odm/lib64/vendor.oplus.hardware.fido.fido2ca-V1-ndk.so
 odm/lib64/vendor.oplus.hardware.fido.fidoca-V1-ndk.so
-system_ext/lib64/vendor.oplus.hardware.biometrics.fingerprintpay-V1-ndk.so
-system_ext/lib64/vendor.oplus.hardware.fido.fido2ca-V1-ndk.so
-system_ext/lib64/vendor.oplus.hardware.fido.fidoca-V1-ndk.so
+system_ext/lib64/vendor.oplus.hardware.biometrics.fingerprintpay-V1-ndk.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.oplus.hardware.fido.fido2ca-V1-ndk.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.oplus.hardware.fido.fidoca-V1-ndk.so;MODULE_SUFFIX=_system_ext
 
 # Payment firmware
 odm/vendor/firmware/alipay.b00
@@ -2478,10 +2394,10 @@ odm/vendor/firmware/fidotap.mdt
 # Perf
 system_ext/etc/perf/scaler_params.pb
 system_ext/etc/perf/wlc_model.tflite
-system_ext/lib64/vendor.qti.hardware.perf@2.0.so
-system_ext/lib64/vendor.qti.hardware.perf@2.1.so
-system_ext/lib64/vendor.qti.hardware.perf@2.2.so
-system_ext/lib64/vendor.qti.hardware.perf@2.3.so
+system_ext/lib64/vendor.qti.hardware.perf@2.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.perf@2.1.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.perf@2.2.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.perf@2.3.so;MODULE_SUFFIX=_system_ext
 vendor/bin/hw/vendor.qti.hardware.perf2-hal-service
 vendor/etc/init/vendor.qti.hardware.perf2-hal-service.rc
 vendor/etc/perf/avcsysnodesconfigs.xml
@@ -2503,13 +2419,9 @@ vendor/lib64/libq-perflog.so
 vendor/lib64/libqti-perfd-client.so
 vendor/lib64/libqti-util.so
 vendor/lib64/vendor.qti.hardware.perf2-V1-ndk.so
-vendor/lib64/vendor.qti.hardware.perf@2.0.so
-vendor/lib64/vendor.qti.hardware.perf@2.1.so
-vendor/lib64/vendor.qti.hardware.perf@2.2.so
-vendor/lib64/vendor.qti.hardware.perf@2.3.so
 
 # Perf IOP
-system_ext/lib64/vendor.qti.hardware.iop@2.0.so
+system_ext/lib64/vendor.qti.hardware.iop@2.0.so;MODULE_SUFFIX=_system_ext
 vendor/bin/hw/vendor.qti.hardware.iop@2.0-service
 vendor/etc/init/vendor.qti.hardware.iop@2.0-service.rc
 vendor/lib64/libqti-iopd-client.so
@@ -2529,7 +2441,6 @@ odm/lib64/vendor.oplus.hardware.rpmh-V1-ndk.so
 vendor/bin/hw/android.hardware.power-service
 vendor/etc/init/android.hardware.power-service.rc
 vendor/etc/vintf/manifest/vendor.qti.hardware.power.powermodule.xml
-vendor/lib64/hw/power.default.so
 vendor/lib64/vendor.qti.hardware.power.powermodule-V1-ndk.so
 
 # Power configs
@@ -2541,12 +2452,12 @@ vendor/etc/pwr/VideoPowerOptFeature.xml
 # QCC
 system_ext/etc/init/vendor.qti.hardware.qccsyshal@1.2-service.rc
 system_ext/lib64/libqcc_file_agent_sys.so
-system_ext/lib64/vendor.qti.hardware.qccsyshal@1.0.so
-system_ext/lib64/vendor.qti.hardware.qccsyshal@1.1.so
+system_ext/lib64/vendor.qti.hardware.qccsyshal@1.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.qccsyshal@1.1.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2-halimpl.so
-system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2.so
+system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/vendor.qti.hardware.qccvndhal@1.0.so
-system_ext/lib64/vendor.qti.qccvndhal_aidl-V1-ndk.so
+system_ext/lib64/vendor.qti.qccvndhal_aidl-V1-ndk.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/vendor.qti.qccvndhal_aidl-V2-ndk.so
 vendor/bin/qcc-vendor
 vendor/etc/vintf/manifest/vendor.qti.qccvndhal_aidl-service.xml
@@ -2558,9 +2469,9 @@ vendor/lib64/vendor.qti.qccvndhal_aidl-halimpl.so
 
 # QESD
 system_ext/etc/vintf/manifest/vendor.qti.qesdsys.service.xml
-system_ext/lib64/vendor.qti.qesdhal@1.0.so
-system_ext/lib64/vendor.qti.qesdhal@1.1.so
-system_ext/lib64/vendor.qti.qesdhal@1.2.so
+system_ext/lib64/vendor.qti.qesdhal@1.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.qesdhal@1.1.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.qesdhal@1.2.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/vendor.qti.qesdhalaidl-V3-ndk.so
 vendor/lib64/vendor.qti.qesdhal-impl.so
 vendor/lib64/vendor.qti.qesdhal@1.0.so
@@ -2572,8 +2483,8 @@ vendor/lib64/vendor.qti.qesdsys-V3-ndk.so
 vendor/lib64/vendor.qti.qesdsys-V4-ndk.so
 
 # QSPM
-system_ext/lib64/vendor.qti.qspmhal-V1-ndk.so
-system_ext/lib64/vendor.qti.qspmhal@1.0.so
+system_ext/lib64/vendor.qti.qspmhal-V1-ndk.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.qspmhal@1.0.so;MODULE_SUFFIX=_system_ext
 vendor/bin/vendor.qti.qspmhal-service
 vendor/etc/init/vendor.qti.qspmhal-service.rc
 vendor/etc/seccomp_policy/qspm.policy
@@ -2590,21 +2501,21 @@ system_ext/lib64/vendor.qti.hardware.qxr-V1-ndk.so
 odm/bin/hw/vendor.oplus.hardware.esim@1.0-service
 odm/lib64/vendor.oplus.hardware.esim-V1-ndk.so
 odm/lib64/vendor.oplus.hardware.radio@1.0.so
-product/lib64/vendor.qti.hardware.radio.qcrilhook@1.0.so
+product/lib64/vendor.qti.hardware.radio.qcrilhook@1.0.so;MODULE_SUFFIX=_product
 system_ext/app/QtiTelephonyService/QtiTelephonyService.apk
 system_ext/etc/init/datafree.rc
-system_ext/lib64/vendor.qti.hardware.embmssl@1.0.so
-system_ext/lib64/vendor.qti.hardware.embmssl@1.1.so
+system_ext/lib64/vendor.qti.hardware.embmssl@1.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.embmssl@1.1.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/vendor.qti.hardware.embmsslaidl-V2-ndk.so
-system_ext/lib64/vendor.qti.hardware.radio.am@1.0.so
-system_ext/lib64/vendor.qti.hardware.radio.qtiradio@1.0.so
-system_ext/lib64/vendor.qti.hardware.radio.qtiradio@2.0.so
-system_ext/lib64/vendor.qti.hardware.radio.qtiradio@2.1.so
-system_ext/lib64/vendor.qti.hardware.radio.qtiradio@2.2.so
-system_ext/lib64/vendor.qti.hardware.radio.qtiradio@2.3.so
-system_ext/lib64/vendor.qti.hardware.radio.qtiradio@2.4.so
-system_ext/lib64/vendor.qti.hardware.radio.qtiradio@2.5.so
-system_ext/lib64/vendor.qti.hardware.radio.qtiradio@2.6.so
+system_ext/lib64/vendor.qti.hardware.radio.am@1.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.radio.qtiradio@1.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.radio.qtiradio@2.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.radio.qtiradio@2.1.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.radio.qtiradio@2.2.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.radio.qtiradio@2.3.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.radio.qtiradio@2.4.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.radio.qtiradio@2.5.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.radio.qtiradio@2.6.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/vendor.qti.hardware.radio.qtiradio@2.7.so
 system_ext/priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk
 vendor/app/IWlanService/IWlanService.apk
@@ -2677,7 +2588,7 @@ vendor/lib64/libqsocket.so
 vendor/lib64/libril-db.so
 vendor/lib64/libril-legacy.so
 vendor/lib64/librilqmimiscservices.so
-vendor/lib64/librmnetctl.so
+vendor/lib64/librmnetctl.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libsystem_health_mon.so
 vendor/lib64/libxml.so
 vendor/lib64/qcrilInterfaces.so
@@ -2745,50 +2656,50 @@ vendor/lib64/vendor.qti.hardware.radio.uim_remote_server@1.0.so
 
 # Radio (IMS)
 odm/lib64/vendor.oplus.hardware.ims@1.0.so
-system_ext/lib64/com.qualcomm.qti.imscmservice@2.0.so
-system_ext/lib64/com.qualcomm.qti.imscmservice@2.1.so
-system_ext/lib64/com.qualcomm.qti.imscmservice@2.2.so
-system_ext/lib64/com.qualcomm.qti.uceservice@2.0.so
-system_ext/lib64/com.qualcomm.qti.uceservice@2.1.so
-system_ext/lib64/com.qualcomm.qti.uceservice@2.2.so
-system_ext/lib64/com.qualcomm.qti.uceservice@2.3.so
+system_ext/lib64/com.qualcomm.qti.imscmservice@2.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/com.qualcomm.qti.imscmservice@2.1.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/com.qualcomm.qti.imscmservice@2.2.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/com.qualcomm.qti.uceservice@2.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/com.qualcomm.qti.uceservice@2.1.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/com.qualcomm.qti.uceservice@2.2.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/com.qualcomm.qti.uceservice@2.3.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/lib-imsvideocodec.so
 system_ext/lib64/lib-imsvt.so
 system_ext/lib64/lib-imsvtextutils.so
 system_ext/lib64/lib-imsvtutils.so
 system_ext/lib64/vendor.qti.ImsRtpService-V2-ndk.so
-system_ext/lib64/vendor.qti.hardware.radio.ims@1.0.so
-system_ext/lib64/vendor.qti.hardware.radio.ims@1.1.so
-system_ext/lib64/vendor.qti.hardware.radio.ims@1.2.so
-system_ext/lib64/vendor.qti.hardware.radio.ims@1.3.so
-system_ext/lib64/vendor.qti.hardware.radio.ims@1.4.so
-system_ext/lib64/vendor.qti.hardware.radio.ims@1.5.so
-system_ext/lib64/vendor.qti.hardware.radio.ims@1.6.so
-system_ext/lib64/vendor.qti.hardware.radio.ims@1.7.so
-system_ext/lib64/vendor.qti.hardware.radio.ims@1.8.so
+system_ext/lib64/vendor.qti.hardware.radio.ims@1.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.radio.ims@1.1.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.radio.ims@1.2.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.radio.ims@1.3.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.radio.ims@1.4.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.radio.ims@1.5.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.radio.ims@1.6.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.radio.ims@1.7.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.radio.ims@1.8.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/vendor.qti.hardware.radio.ims@1.9.so
-system_ext/lib64/vendor.qti.ims.callcapability@1.0.so
-system_ext/lib64/vendor.qti.ims.callinfo@1.0.so
+system_ext/lib64/vendor.qti.ims.callcapability@1.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.ims.callinfo@1.0.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/vendor.qti.ims.configservice@1.0.so
 system_ext/lib64/vendor.qti.ims.configservice@1.1.so
 system_ext/lib64/vendor.qti.ims.connection@1.0.so
-system_ext/lib64/vendor.qti.ims.factory@1.0.so
-system_ext/lib64/vendor.qti.ims.factory@1.1.so
+system_ext/lib64/vendor.qti.ims.factory@1.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.ims.factory@1.1.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/vendor.qti.ims.factory@2.0.so
 system_ext/lib64/vendor.qti.ims.factory@2.1.so
 system_ext/lib64/vendor.qti.ims.factory@2.2.so
-system_ext/lib64/vendor.qti.ims.rcsconfig@1.0.so
-system_ext/lib64/vendor.qti.ims.rcsconfig@1.1.so
-system_ext/lib64/vendor.qti.ims.rcsconfig@2.0.so
-system_ext/lib64/vendor.qti.ims.rcsconfig@2.1.so
+system_ext/lib64/vendor.qti.ims.rcsconfig@1.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.ims.rcsconfig@1.1.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.ims.rcsconfig@2.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.ims.rcsconfig@2.1.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/vendor.qti.ims.rcssip@1.0.so
 system_ext/lib64/vendor.qti.ims.rcssip@1.1.so
 system_ext/lib64/vendor.qti.ims.rcssip@1.2.so
 system_ext/lib64/vendor.qti.ims.rcsuce@1.0.so
 system_ext/lib64/vendor.qti.ims.rcsuce@1.1.so
 system_ext/lib64/vendor.qti.ims.rcsuce@1.2.so
-system_ext/lib64/vendor.qti.imsrtpservice@3.0.so
-system_ext/lib64/vendor.qti.imsrtpservice@3.1.so
+system_ext/lib64/vendor.qti.imsrtpservice@3.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.imsrtpservice@3.1.so;MODULE_SUFFIX=_system_ext
 system_ext/priv-app/ims/ims.apk
 vendor/bin/ims_rtp_daemon
 vendor/etc/init/ims_rtp_daemon.rc
@@ -2845,7 +2756,7 @@ vendor/lib64/vendor.qti.imsrtpservice@3.0.so
 vendor/lib64/vendor.qti.imsrtpservice@3.1.so
 
 # RenderScript
-vendor/lib64/hw/android.hardware.renderscript@1.0-impl.so
+vendor/lib64/hw/android.hardware.renderscript@1.0-impl.so;MODULE_SUFFIX=_vendor
 
 # Secure element
 vendor/etc/vintf/manifest/android.hardware.secure_element.xml
@@ -2863,17 +2774,17 @@ vendor/lib64/libqtikeymint.so
 odm/bin/hw/vendor-oplus-hardware-oplusSensor-V1-service
 odm/etc/init/vendor-oplus-hardware-oplusSensor-V1-service.rc
 odm/lib64/vendor.oplus.hardware.oplusSensor-V1-ndk.so
-vendor/bin/hw/android.hardware.sensors-service.multihal
+vendor/bin/hw/android.hardware.sensors-service.multihal;MODULE_SUFFIX=_vendor
 vendor/bin/hw/vendor.qti.hardware.sensorscalibrate-service
 vendor/bin/sensors.qti
 vendor/bin/sscrpcd
 vendor/etc/init/android.hardware.sensors-service-multihal.rc
 vendor/etc/init/vendor.qti.hardware.sensorscalibrate-service.rc
-vendor/etc/vintf/manifest/android.hardware.sensors-multihal.xml
+vendor/etc/vintf/manifest/android.hardware.sensors-multihal.xml;EXTRACT_ONLY
 vendor/etc/vintf/manifest/vendor.qti.hardware.sensorscalibrate.xml
-vendor/lib64/hw/sensors.dynamic_sensor_hal.so
+vendor/lib64/hw/sensors.dynamic_sensor_hal.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libcwb_client_vendor.so
-vendor/lib64/libhidparser.so
+vendor/lib64/libhidparser.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libqsh.so
 vendor/lib64/libsensorcal.so
 vendor/lib64/libsensorslog.so
@@ -2976,9 +2887,6 @@ vendor/bin/hw/vendor.qti.hardware.servicetrackeraidl-service
 vendor/etc/init/vendor.qti.hardware.servicetrackeraidl-service.rc
 vendor/etc/vintf/manifest/vendor.qti.hardware.servicetrackeraidl-service.xml
 vendor/lib64/hw/vendor.qti.hardware.servicetrackeraidl-impl.so
-vendor/lib64/vendor.qti.hardware.servicetracker@1.0.so
-vendor/lib64/vendor.qti.hardware.servicetracker@1.1.so
-vendor/lib64/vendor.qti.hardware.servicetrackeraidl-V1-ndk.so
 
 # Soter
 system_ext/app/SoterService/SoterService.apk
@@ -2990,12 +2898,11 @@ vendor/lib64/hw/vendor.qti.hardware.soter-impl.so
 vendor/lib64/vendor.qti.hardware.soter-V1-ndk.so
 
 # Soundtrigger
-vendor/lib64/hw/android.hardware.soundtrigger@2.2-impl.so
-vendor/lib64/hw/android.hardware.soundtrigger@2.3-impl.so
+vendor/lib64/hw/android.hardware.soundtrigger@2.2-impl.so;MODULE_SUFFIX=_vendor
+vendor/lib64/hw/android.hardware.soundtrigger@2.3-impl.so;MODULE_SUFFIX=_vendor
 vendor/lib64/hw/sound_trigger.primary.volcano.so
 vendor/lib64/libVoiceSdk.so
 vendor/lib64/liblistensoundmodel2vendor.so
-vendor/lib64/libtensorflowlite_c.so
 vendor/lib64/vendor.qti.hardware.ListenSoundModel@1.0-impl.so
 vendor/lib64/vendor.qti.hardware.ListenSoundModel@1.0.so
 vendor/lib64/vendor.qti.voiceprint@1.0.so
@@ -3012,13 +2919,13 @@ odm/firmware/ufs/move_target_ufs_fw_to_oplusreserve1.sh
 odm/firmware/ufs/ufs_version_config.xml
 
 # Thermal
-vendor/bin/hw/android.hardware.thermal-service.qti
+vendor/bin/hw/android.hardware.thermal-service.qti;MODULE_SUFFIX=_vendor
 vendor/etc/init/android.hardware.thermal-service.qti.rc
 vendor/etc/vintf/manifest/android.hardware.thermal-service.qti.xml
 
 # Thermal (Qualcomm)
-system_ext/lib64/vendor.qti.hardware.limits@1.0.so
-system_ext/lib64/vendor.qti.hardware.limits@1.1.so
+system_ext/lib64/vendor.qti.hardware.limits@1.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.limits@1.1.so;MODULE_SUFFIX=_system_ext
 vendor/bin/hw/vendor.qti.hardware.limits@1.2-service
 vendor/etc/init/vendor.qti.hardware.limits-service.rc
 vendor/etc/vintf/manifest/vendor.qti.hardware.limits-service.xml
@@ -3069,9 +2976,6 @@ vendor/lib64/libtrustedapploader.so
 vendor/lib64/vendor.qti.hardware.trustedui-V1-ndk.so
 
 # USB
-vendor/bin/hw/android.hardware.usb-service.qti
-vendor/etc/init/android.hardware.usb-service.qti.rc
-vendor/etc/vintf/manifest/android.hardware.usb-service.qti.xml
 
 # Vibrator
 odm/bin/hw/vendor.oplus.hardware.vibrator-service
@@ -3082,7 +2986,6 @@ odm/lib64/libtfavib.so
 odm/lib64/vendor.aac.hardware.richtap.vibrator-V2-ndk.so
 odm/lib64/vendor.oplus.hardware.oplusvibrator-V2-ndk.so
 odm/lib64/vendor.oplus.hardware.vibrator-V1-ndk.so
-vendor/lib64/hw/vibrator.default.so
 
 # Vibrator firmware
 odm/firmware/aw8697_ALCloudscape_94.bin
@@ -4060,30 +3963,29 @@ odm/firmware/aw8697_weather_wind_RTP_333_178Hz.bin
 odm/bin/hw/vendor.oplus.hardware.wifi-aidl-service
 odm/etc/init/vendor.oplus.hardware.wifi-aidl-service-qcom.rc
 system_ext/lib64/vendor.qti.hardware.wifi.keystore@1.0.so
-system_ext/lib64/vendor.qti.hardware.wigig.netperftuner@1.0.so
+system_ext/lib64/vendor.qti.hardware.wigig.netperftuner@1.0.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/vendor.qti.hardware.wigig.supptunnel@1.0.so
-vendor/bin/hw/android.hardware.wifi-service
-vendor/bin/hw/hostapd
-vendor/bin/hw/wpa_supplicant
+vendor/bin/hw/android.hardware.wifi-service;MODULE_SUFFIX=_vendor
+vendor/bin/hw/hostapd;MODULE_SUFFIX=_vendor
+vendor/bin/hw/wpa_supplicant;MODULE_SUFFIX=_vendor
 vendor/bin/cnss-daemon
-vendor/bin/hostapd_cli
-vendor/bin/wpa_cli
+vendor/bin/hostapd_cli;MODULE_SUFFIX=_vendor
+vendor/bin/wpa_cli;MODULE_SUFFIX=_vendor
 vendor/etc/init/android.hardware.wifi-service.rc
 vendor/etc/init/android.hardware.wifi.supplicant-service.rc
 vendor/etc/init/vendor.qti.hardware.wifi.wifilearner@1.0-service.rc
-vendor/etc/vintf/manifest/android.hardware.wifi-service.xml
-vendor/etc/vintf/manifest/android.hardware.wifi.hostapd.xml
-vendor/etc/vintf/manifest/android.hardware.wifi.supplicant.xml
+vendor/etc/vintf/manifest/android.hardware.wifi-service.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/android.hardware.wifi.hostapd.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/android.hardware.wifi.supplicant.xml;EXTRACT_ONLY
 vendor/etc/vintf/manifest/vendor.oplus.hardware.wifi.supplicant.xml
 vendor/lib64/libcert_parse.wpa_s.so
-vendor/lib64/libkeystore-engine-wifi-hidl.so
-vendor/lib64/libkeystore-wifi-hidl.so
-vendor/lib64/libpasn.so
-vendor/lib64/libwifi-hal-ctrl.so
-vendor/lib64/libwifi-hal-qcom.so
-vendor/lib64/libwifi-hal.so
+vendor/lib64/libkeystore-engine-wifi-hidl.so;MODULE_SUFFIX=_vendor
+vendor/lib64/libkeystore-wifi-hidl.so;MODULE_SUFFIX=_vendor
+vendor/lib64/libpasn.so;MODULE_SUFFIX=_vendor
+vendor/lib64/libwifi-hal-ctrl.so;MODULE_SUFFIX=_vendor
+vendor/lib64/libwifi-hal-qcom.so;MODULE_SUFFIX=_vendor
+vendor/lib64/libwifi-hal.so;MODULE_SUFFIX=_vendor
 vendor/lib64/vendor.oplus.hardware.wifi.supplicant-V5-ndk.so
-vendor/lib64/vendor.qti.hardware.wifi.supplicant-V1-ndk.so
 vendor/lib64/vendor.qti.hardware.wifi.wifilearner@1.0.so
 vendor/lib64/vendor.qti.hardware.wigig.netperftuner@1.0.so
 
@@ -4112,7 +4014,7 @@ system_ext/etc/init/wfdservice.rc
 system_ext/etc/vintf/manifest/vendor.qti.hardware.sigma_miracast.xml
 system_ext/etc/vintf/manifest/vendor.qti.hardware.sigma_miracast_aidl.xml
 system_ext/lib64/hw/vendor.qti.hardware.sigma_miracast@1.0-impl.so
-system_ext/lib64/libdisplayconfig.system.qti.so
+system_ext/lib64/libdisplayconfig.system.qti.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/libmiracastsystem.so
 system_ext/lib64/libmmosal.so
 system_ext/lib64/libmmrtpdecoder.so
@@ -4133,8 +4035,8 @@ system_ext/lib64/libwfduibcsinkinterface.so
 system_ext/lib64/libwfduibcsrc.so
 system_ext/lib64/libwfduibcsrcinterface.so
 system_ext/lib64/vendor.qti.hardware.sigma_miracast@1.0-halimpl.so
-system_ext/lib64/vendor.qti.hardware.sigma_miracast@1.0.so
-system_ext/lib64/vendor.qti.hardware.wifidisplaysession@1.0.so
+system_ext/lib64/vendor.qti.hardware.sigma_miracast@1.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.qti.hardware.wifidisplaysession@1.0.so;MODULE_SUFFIX=_system_ext
 system_ext/priv-app/WfdService/WfdService.apk
 vendor/bin/wfdhdcphalservice
 vendor/bin/wfdvndservice
@@ -4152,7 +4054,7 @@ vendor/lib64/libmiracast.so
 vendor/lib64/libmmosal_vendor.so
 vendor/lib64/libmmrtpdecoder_vendor.so
 vendor/lib64/libmmrtpencoder_vendor.so
-vendor/lib64/libwfdaac_vendor.so
+vendor/lib64/libwfdaac_vendor.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libwfdcodecv4l2_proprietary.so
 vendor/lib64/libwfdcommonutils_proprietary.so
 vendor/lib64/libwfdconfigutils_proprietary.so
@@ -4202,7 +4104,7 @@ odm/bin/climax
 odm/bin/commcenterd
 odm/bin/cwb_utils_aidl
 odm/bin/displaypanelfeatureTest
-odm/bin/iw
+odm/bin/iw;MODULE_SUFFIX=_odm
 odm/bin/iwpriv
 odm/bin/occe_create
 odm/bin/oldc_vnd
@@ -4464,10 +4366,8 @@ odm/etc/vintf/manifest/vibrator-default.xml
 odm/etc/vintf/manifest/vintf_manifext_aidl_panelchaplin.xml
 odm/etc/vintf/manifest_dsnfc_pn560.xml
 odm/etc/vintf/manifest_empty.xml
-odm/etc/vintf/network_manifest_dsds.xml
-odm/etc/vintf/network_manifest_ssss.xml
-odm/etc/vintf/telephony_manifest_dsds.xml
-odm/etc/vintf/telephony_manifest_ssss.xml
+odm/etc/vintf/telephony_manifest_dsds.xml;SYMLINK=odm/etc/vintf/network_manifest_dsds.xml
+odm/etc/vintf/telephony_manifest_ssss.xml;SYMLINK=odm/etc/vintf/network_manifest_ssss.xml
 odm/etc/wave_lib/F0/WAVE_MMAP.txt
 odm/etc/wave_lib/F0/wave_he_short_f0_162_0.bin
 odm/etc/wave_lib/F0/wave_he_short_f0_162_1.bin
@@ -4946,11 +4846,11 @@ odm/lib/libpn557_fw.so
 odm/lib/libsn100u_fw.so
 odm/lib/libsn220u_fw.so
 odm/lib64/aiframe/cdsp/signed/libQnnHtpV73Skel.so
-odm/lib64/aiframe/cdsp/unsigned/libQnnHtpV73Skel.so
-odm/lib64/aiframe/libQnnHtp.so
-odm/lib64/aiframe/libQnnHtpPrepare.so
-odm/lib64/aiframe/libQnnHtpV73Stub.so
-odm/lib64/aiframe/libQnnSystem.so
+odm/lib64/aiframe/cdsp/unsigned/libQnnHtpV73Skel.so;MODULE_SUFFIX=_unsigned
+odm/lib64/aiframe/libQnnHtp.so;MODULE_SUFFIX=_aiframe
+odm/lib64/aiframe/libQnnHtpPrepare.so;MODULE_SUFFIX=_aiframe
+odm/lib64/aiframe/libQnnHtpV73Stub.so;MODULE_SUFFIX=_aiframe
+odm/lib64/aiframe/libQnnSystem.so;MODULE_SUFFIX=_aiframe
 odm/lib64/aiframe/libaiboost_litert.so
 odm/lib64/aiframe/libaiboost_qnn_external_delegate.so
 odm/lib64/aiframe/libqcom_llm.so
@@ -4964,7 +4864,7 @@ odm/lib64/libAlgoProcess.so
 odm/lib64/libAncFilter.so
 odm/lib64/libAncHumVideoBase.so
 odm/lib64/libAncHumanDoubleExposure.so
-odm/lib64/libAncHumanRetain.so
+odm/lib64/libAncHumanRetain.so;MAKE_COPY_RULE_ONLY
 odm/lib64/libAncHumanSegFigureFusion.so
 odm/lib64/libAncSegmentSdk.so
 odm/lib64/libBokehPre.so
@@ -4995,7 +4895,7 @@ odm/lib64/libOPLUSMotionDetection.so
 odm/lib64/libOplusPDCore.so
 odm/lib64/libOplusSecurity.so
 odm/lib64/libOpo_awb.so
-odm/lib64/libPanelChaplin.so
+odm/lib64/libPanelChaplin.so;MODULE_SUFFIX=_odm
 odm/lib64/libPerfectlyClearCruxOpt.so
 odm/lib64/libPlatformValidatorShared.so
 odm/lib64/libPolarrRender.so
@@ -5010,7 +4910,7 @@ odm/lib64/libQnnSaver.so
 odm/lib64/libQnnSystem.so
 odm/lib64/libRedeyeReduce.so
 odm/lib64/libSchedAssistExtImpl_vendor.so
-odm/lib64/libSonyIMX471RmscLibrary.so
+odm/lib64/libSonyIMX471RmscLibrary.so;MODULE_SUFFIX=_odm
 odm/lib64/libSuperTextWrapper.so
 odm/lib64/libUpScale.so
 odm/lib64/libVDBayerHDR.so
@@ -5074,8 +4974,8 @@ odm/lib64/liboprec_audrec_wrapper.so
 odm/lib64/libpdCustomParamParser.so
 odm/lib64/libpngwrapper.so
 odm/lib64/libportrait_repair_qnn.so
-odm/lib64/libpwirisfeature.so
-odm/lib64/libpwirishalwrapper.so
+odm/lib64/libpwirisfeature.so;MODULE_SUFFIX=_odm
+odm/lib64/libpwirishalwrapper.so;MODULE_SUFFIX=_odm
 odm/lib64/libqsee_keybox_ca.so
 odm/lib64/libqsh.utils.so
 odm/lib64/libqti-radio-service.so
@@ -5088,7 +4988,7 @@ odm/lib64/libsdk_sr.so
 odm/lib64/libsdk_sr_ref.so
 odm/lib64/libsecurity_event_dcs.so
 odm/lib64/libsecurity_event_olc_vnd.so
-odm/lib64/libsfplugin_ccodec_utils.so
+odm/lib64/libsfplugin_ccodec_utils.so;MODULE_SUFFIX=_odm
 odm/lib64/libsharebuffer_impl.so
 odm/lib64/libssd_det.so
 odm/lib64/libstblur_api.so
@@ -5112,7 +5012,7 @@ odm/lib64/sr_models.bin
 odm/lib64/sr_ref_models.bin
 odm/lib64/vendor.oplus.hardware.appradio@1.0.so
 odm/lib64/vendor.oplus.hardware.communicationcenter-V1-ndk.so
-odm/lib64/vendor.oplus.hardware.communicationcenter-V2-ndk.so
+odm/lib64/vendor.oplus.hardware.communicationcenter-V2-ndk.so;MODULE_SUFFIX=_odm
 odm/lib64/vendor.oplus.hardware.cryptoeng-V1-ndk.so
 odm/lib64/vendor.oplus.hardware.cryptoeng@1.0.so
 odm/lib64/vendor.oplus.hardware.display.MixLut3D-V1-ndk_platform.so
@@ -5130,7 +5030,7 @@ odm/lib64/vendor.oplus.hardware.subsys-V5-ndk.so
 odm/lib64/vendor.oplus.hardware.subsys_radio-V1-ndk.so
 odm/lib64/vendor.oplus.hardware.transfer-V1-ndk.so
 odm/lib64/vendor.oplus.hardware.transmessage-V1-ndk.so
-odm/lib64/vendor.qti.qegahal-V1-ndk_platform.so
+odm/lib64/vendor.qti.qegahal-V1-ndk_platform.so;MODULE_SUFFIX=_odm
 odm/lib64/vendor.qti.qegahal-impl.so
 odm/vendor/etc/wifi/WCNSS_qcom_cfg.ini
 odm/vendor/etc/wifi/WCNSS_qcom_cfg_cmcc.ini
@@ -5186,7 +5086,7 @@ vendor/app/CACertService/CACertService.apk
 vendor/app/TrustZoneAccessService/TrustZoneAccessService.apk
 vendor/bin/hw/capabilityconfigstoretest
 vendor/bin/hw/pasrknob
-vendor/bin/hw/vendor.qti.hardware.display.demura-service
+vendor/bin/hw/vendor.qti.hardware.display.demura-service;MODULE_SUFFIX=_vendor
 vendor/bin/hw/vendor.qti.hardware.lights.service
 vendor/bin/hw/vendor.qti.psiclient@1.0-service
 vendor/bin/qmi-framework-tests/qmi_test_mt_client_init_instance
@@ -5203,16 +5103,15 @@ vendor/bin/agmplay
 vendor/bin/agmvoiceui
 vendor/bin/ar_util_in_test_example
 vendor/bin/athdiag
-vendor/bin/audioadsprpcd
+vendor/bin/audioadsprpcd;MODULE_SUFFIX=_vendor
 vendor/bin/audiodsd2pcmtest
 vendor/bin/audioflacapp
-vendor/bin/boringssl_self_test64
-vendor/bin/checkpoint_gc
+vendor/bin/checkpoint_gc;MAKE_COPY_RULE_ONLY
 vendor/bin/cnss_cli
 vendor/bin/cnss_diag
-vendor/bin/color_sampling_test
-vendor/bin/color_sampling_tool
-vendor/bin/cplay
+vendor/bin/color_sampling_test;MODULE_SUFFIX=_vendor
+vendor/bin/color_sampling_tool;MODULE_SUFFIX=_vendor
+vendor/bin/cplay;MODULE_SUFFIX=_vendor
 vendor/bin/ctrlapp_dut
 vendor/bin/debug-diag
 vendor/bin/diag-router
@@ -5225,7 +5124,7 @@ vendor/bin/diag_uart_log
 vendor/bin/diagcommd
 vendor/bin/dlsc
 vendor/bin/dppdaemon
-vendor/bin/dumpsys
+vendor/bin/dumpsys;MODULE_SUFFIX=_vendor
 vendor/bin/e_loop
 vendor/bin/edgnss-daemon
 vendor/bin/embmsslServer
@@ -5237,7 +5136,7 @@ vendor/bin/fmfactorytest
 vendor/bin/fmfactorytestserver
 vendor/bin/ftmdaemon
 vendor/bin/get_sleep_info
-vendor/bin/gpu_counter_producer
+vendor/bin/gpu_counter_producer;MODULE_SUFFIX=_vendor
 vendor/bin/hal_proxy_daemon
 vendor/bin/hdcp1prov
 vendor/bin/hdcp2p2prov
@@ -5274,7 +5173,7 @@ vendor/bin/qttestclient
 vendor/bin/qttestservice
 vendor/bin/qwesd
 vendor/bin/rpmbClient
-vendor/bin/sg_write_buffer
+vendor/bin/sg_write_buffer;MODULE_SUFFIX=_vendor
 vendor/bin/shsusrd
 vendor/bin/sigma_dut
 vendor/bin/smcinvoke_example
@@ -5292,7 +5191,7 @@ vendor/bin/tlpd
 vendor/bin/ubwcconvert
 vendor/bin/ubwcp_test64
 vendor/bin/vendor.dpmd
-vendor/bin/vendor.qti.qspa-service
+vendor/bin/vendor.qti.qspa-service;MODULE_SUFFIX=_vendor
 vendor/bin/vendor_cmd_tool
 vendor/bin/vmmgr
 vendor/bin/wdsdaemon
@@ -5307,7 +5206,6 @@ vendor/etc/displayconfig/display_id_4630946614210407555.xml
 vendor/etc/displayconfig/display_id_4630946994637926275.xml
 vendor/etc/displayconfig/display_id_4630947039571902850.xml
 vendor/etc/dpm_vndr/vendor.dpm.conf
-vendor/etc/init/boringssl_self_test.rc
 vendor/etc/init/cas-default.rc
 vendor/etc/init/dcfd.rc
 vendor/etc/init/diagcommd.rc
@@ -5435,10 +5333,6 @@ vendor/etc/SNS_platform_license_for_SM7635.pfm
 vendor/etc/SNS_platform_license_for_SM7675.pfm
 vendor/etc/SNS_platform_license_for_SM8635.pfm
 vendor/etc/batching.conf
-vendor/etc/boringssl_self_test.no_zygote.rc
-vendor/etc/boringssl_self_test.zygote32.rc
-vendor/etc/boringssl_self_test.zygote64.rc
-vendor/etc/boringssl_self_test.zygote64_32.rc
 vendor/etc/card-defs.xml
 vendor/etc/cgroups.json
 vendor/etc/charger_fw_fstab.qti
@@ -5531,7 +5425,6 @@ vendor/lib64/libDcfHalLogger.so
 vendor/lib64/libDcfHalQtiMutex.so
 vendor/lib64/libEvrcSwCodec.so
 vendor/lib64/libFlacSwDec.so
-vendor/lib64/libGLESv2_adreno.so
 vendor/lib64/libGPMTEEC_vendor.so
 vendor/lib64/libGPQeSE.so
 vendor/lib64/libGPreqcancel.so
@@ -5543,35 +5436,33 @@ vendor/lib64/libQcelp13SwCodec.so
 vendor/lib64/libSensorsInterface.so
 vendor/lib64/libTxPwrJni.so
 vendor/lib64/libWlanServiceJni.so
-vendor/lib64/lib_bt_aptx.so
-vendor/lib64/lib_bt_ble.so
-vendor/lib64/lib_bt_bundle.so
+vendor/lib64/lib_bt_aptx.so;MODULE_SUFFIX=_vendor
+vendor/lib64/lib_bt_ble.so;MODULE_SUFFIX=_vendor
+vendor/lib64/lib_bt_bundle.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libadaptlaunch.so
 vendor/lib64/libadm.so
 vendor/lib64/libadreno_app_profiles.so
 vendor/lib64/libadreno_compiler_cl.so
-vendor/lib64/libagm_compress_plugin.so
-vendor/lib64/libagm_mixer_plugin.so
-vendor/lib64/libagm_pcm_plugin.so
+vendor/lib64/libagm_compress_plugin.so;MODULE_SUFFIX=_vendor
+vendor/lib64/libagm_mixer_plugin.so;MODULE_SUFFIX=_vendor
+vendor/lib64/libagm_pcm_plugin.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libagmmixer.so
 vendor/lib64/libaidenoiser.so
 vendor/lib64/libaidenoiserv2.so
-vendor/lib64/libandroid_runtime_lazy.so
 vendor/lib64/libaodoptfeature.so
 vendor/lib64/libapengine.so
 vendor/lib64/libappclassifier.so
-vendor/lib64/libaudiochargerlistener.so
+vendor/lib64/libaudiochargerlistener.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libaudiofeaturestats.so
 vendor/lib64/libbacklight-calib.so
 vendor/lib64/libbase64.so
 vendor/lib64/libbatching.so
-vendor/lib64/libbatterylistener.so
-vendor/lib64/libbinderdebug.so
+vendor/lib64/libbatterylistener.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libbitmlengine.so
 vendor/lib64/libbt-hidlclient.so
 vendor/lib64/libbtnv.so
 vendor/lib64/libcacertclient.so
-vendor/lib64/libcamera2ndk_vendor.so
+vendor/lib64/libcamera2ndk_vendor.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libcamerapostproc.so
 vendor/lib64/libcapiv2svacnnvendor.so
 vendor/lib64/libcapiv2svarnnvendor.so
@@ -5586,7 +5477,7 @@ vendor/lib64/libcneoplookup.so
 vendor/lib64/libcneqmiutils.so
 vendor/lib64/libcolor-default.so
 vendor/lib64/libcpion.so
-vendor/lib64/libcustomva_intf.so
+vendor/lib64/libcustomva_intf.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libcv_common.so
 vendor/lib64/libdiagjni.so
 vendor/lib64/libdigital-dimming.so
@@ -5605,8 +5496,8 @@ vendor/lib64/libengineplugin.so
 vendor/lib64/libesesbprovision.so
 vendor/lib64/libfastcrc.so
 vendor/lib64/libfeutils.so
-vendor/lib64/libfilefinder.so
-vendor/lib64/libfmpal.so
+vendor/lib64/libfilefinder.so;MODULE_SUFFIX=_vendor
+vendor/lib64/libfmpal.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libgame_enhance.so
 vendor/lib64/libgamepoweroptfeature.so
 vendor/lib64/libgdtap.so
@@ -5624,9 +5515,9 @@ vendor/lib64/libhdr_tm.so
 vendor/lib64/libhdrdynamic.so
 vendor/lib64/libhdrdynamicootf.so
 vendor/lib64/libhdrvivid.so
-vendor/lib64/libhfp_pal.so
+vendor/lib64/libhfp_pal.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libhme.so
-vendor/lib64/libhotword_intf.so
+vendor/lib64/libhotword_intf.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libiccprofile.so
 vendor/lib64/libipebpsstriping.so
 vendor/lib64/libipebpsstriping170.so
@@ -5684,7 +5575,7 @@ vendor/lib64/liboemaids_vendor.so
 vendor/lib64/liboffscreenpoweroptfeature.so
 vendor/lib64/libopestriping.so
 vendor/lib64/libops.so
-vendor/lib64/libpalclient.so
+vendor/lib64/libpalclient.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libperfioctl.so
 vendor/lib64/libpnc_cl_program.bin
 vendor/lib64/libpolygon.so
@@ -5693,9 +5584,7 @@ vendor/lib64/libpowercore.so
 vendor/lib64/libprefapps.so
 vendor/lib64/libprekill.so
 vendor/lib64/libprocomp.so
-vendor/lib64/libpsi.so
 vendor/lib64/libpsmoptfeature.so
-vendor/lib64/libq3dtools_adreno.so
 vendor/lib64/libqapesdk.so
 vendor/lib64/libqc2audio_hwaudiocodec.so
 vendor/lib64/libqc2audio_swaudiocodec.so
@@ -5725,7 +5614,7 @@ vendor/lib64/libqdcm-json-mode-parser.so
 vendor/lib64/libqdcm-mode-parser.so
 vendor/lib64/libqdp.so
 vendor/lib64/libqdpr.so
-vendor/lib64/libqdutils.so
+vendor/lib64/libqdutils.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libqesdk2_0.so
 vendor/lib64/libqesdk_manager.so
 vendor/lib64/libqesdoem_query_sys.so
@@ -5760,7 +5649,7 @@ vendor/lib64/librpmb.so
 vendor/lib64/libsdm-colormgr-algo.so
 vendor/lib64/libsdsprpc.so
 vendor/lib64/libsfeShiftExtrapolation.so
-vendor/lib64/libsgutils2.so
+vendor/lib64/libsgutils2.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libsi.so
 vendor/lib64/libsilkyscrolls.so
 vendor/lib64/libskewknob.so
@@ -5768,7 +5657,7 @@ vendor/lib64/libslimclient.so
 vendor/lib64/libsmemlog.so
 vendor/lib64/libsnapdragoncolor-manager.so
 vendor/lib64/libsnapdragoncolor-qdcm.so
-vendor/lib64/libsndcardparser.so
+vendor/lib64/libsndcardparser.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libsns_api.so
 vendor/lib64/libsns_device_mode_stub.so
 vendor/lib64/libsns_dynamic_loader_stub.so
@@ -5802,8 +5691,7 @@ vendor/lib64/libvideoml.so
 vendor/lib64/libvideooptfeature.so
 vendor/lib64/libvideotxr.so
 vendor/lib64/libvideoutils.so
-vendor/lib64/libvndfwk_detect_jni.qti.so
-vendor/lib64/libvndfwk_detect_jni.qti_vendor.so
+vendor/lib64/libvndfwk_detect_jni.qti_vendor.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libvui_dmgr.so
 vendor/lib64/libvui_dmgr_client.so
 vendor/lib64/libwms.so
@@ -5816,6 +5704,37 @@ vendor/lib64/vendor.libdpmtcm.so
 vendor/lib64/vendor.libmwqemiptablemgr.so
 vendor/lib64/vendor.oplus.hardware.performance-V1-ndk_platform.so
 vendor/lib64/vendor.oplus.hardware.stability.oplus_project-V1-ndk.so
-vendor/lib64/vendor.qti.hardware.camera.aon-V1-ndk.so
-vendor/lib64/vendor.qti.hardware.qspa-V1-ndk.so
 vendor/lib64/vendor.qti.qegahal-V1-ndk_platform.so
+
+# Dependencies of listed blobs that aospdtgen missed (present in stock)
+vendor/lib64/hw/android.hardware.bluetooth.audio-impl-qti.so
+vendor/lib64/hw/android.hardware.bluetooth@1.0-impl-qti.so
+vendor/lib64/hw/android.hardware.bluetooth@1.1-impl-qti.so
+vendor/lib64/hw/android.hardware.gnss-aidl-impl-qti.so
+odm/lib64/libc++_shared.so
+odm/lib64/libstdc++.so;MODULE_SUFFIX=_odm
+vendor/lib64/libkeymaster_messages.so;MODULE_SUFFIX=_vendor
+
+# Stock interface libs whose source copies sit in namespaces vendor/oneplus/prado cannot see
+vendor/lib64/vendor.qti.hardware.AGMIPC@1.0.so;MODULE_SUFFIX=_vendor
+vendor/lib64/vendor.qti.hardware.display.color-V1-ndk.so;MODULE_SUFFIX=_vendor
+vendor/lib64/vendor.qti.hardware.display.composer3-V1-ndk.so;MODULE_SUFFIX=_vendor
+vendor/lib64/vendor.qti.hardware.display.config-V1-ndk.so;MODULE_SUFFIX=_vendor
+vendor/lib64/vendor.qti.hardware.display.config-V10-ndk.so;MODULE_SUFFIX=_vendor
+vendor/lib64/vendor.qti.hardware.display.config-V11-ndk.so;MODULE_SUFFIX=_vendor
+vendor/lib64/vendor.qti.hardware.display.config-V2-ndk.so;MODULE_SUFFIX=_vendor
+vendor/lib64/vendor.qti.hardware.display.config-V3-ndk.so;MODULE_SUFFIX=_vendor
+vendor/lib64/vendor.qti.hardware.display.config-V4-ndk.so;MODULE_SUFFIX=_vendor
+vendor/lib64/vendor.qti.hardware.display.config-V5-ndk.so;MODULE_SUFFIX=_vendor
+vendor/lib64/vendor.qti.hardware.display.config-V6-ndk.so;MODULE_SUFFIX=_vendor
+vendor/lib64/vendor.qti.hardware.display.config-V7-ndk.so;MODULE_SUFFIX=_vendor
+vendor/lib64/vendor.qti.hardware.display.config-V8-ndk.so;MODULE_SUFFIX=_vendor
+vendor/lib64/vendor.qti.hardware.display.config-V9-ndk.so;MODULE_SUFFIX=_vendor
+vendor/lib64/vendor.qti.hardware.display.demura-V1-ndk.so;MODULE_SUFFIX=_vendor
+vendor/lib64/vendor.qti.hardware.display.postproc-V1-ndk.so;MODULE_SUFFIX=_vendor
+vendor/lib64/vendor.qti.hardware.pal@1.0.so;MODULE_SUFFIX=_vendor
+vendor/lib64/libcld80211.so;MODULE_SUFFIX=_vendor
+vendor/lib64/libbluetooth_audio_session_aidl.so;MODULE_SUFFIX=_vendor
+vendor/lib64/android.hardware.graphics.allocator-V1-ndk.so;MODULE_SUFFIX=_vendor
+vendor/lib64/libsensorndkbridge.so;MODULE_SUFFIX=_vendor
+vendor/lib64/android.hardware.sensors-V2-ndk.so;MODULE_SUFFIX=_vendor

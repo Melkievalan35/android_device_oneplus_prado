@@ -51,7 +51,6 @@ Read `arb_avb_report.txt` before touching any `BOARD_AVB_*` line. Rollback indic
 
 ## Open items
 
-* Lines marked `VERIFY AFTER repo sync` in `BoardConfig.mk`: the `volcano` platform mapping and the sepolicy_vndr variant.
 * `BOARD_SUPER_PARTITION_SIZE` is derived. Confirm with `fastboot getvar partition-size:super`.
 * UDFPS X/Y/R and whether NFC hardware exists on CPH2805: read them from the phone.
 * `my_*` partitions were removed from the fstab. Check in Phase 3 whether any odm or vendor blob reads `/my_product` paths.

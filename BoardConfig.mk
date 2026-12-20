@@ -54,9 +54,8 @@ TARGET_NO_BOOTLOADER := true
 # Platform
 TARGET_BOARD_PLATFORM := volcano
 BOARD_USES_QCOM_HARDWARE := true
-# VERIFY AFTER repo sync: volcano is the SM7635 member of the pineapple (SM8650)
-# CAF family. Check that hardware/qcom-caf knows `volcano`; if not, map it the
-# way the synced tree expects (e.g. QCOM_BOARD_PLATFORMS += volcano).
+# volcano is native in lineage-24.0: hardware/qcom-caf/common lists it in
+# QCOM_BOARD_PLATFORMS and UM_6_1_FAMILY, so QCOM_HARDWARE_VARIANT := sm8650.
 
 # ---------------------------------------------------------------------------
 # Kernel — prebuilt stock GKI 6.1.157-android14-11 from ColorOS 17
@@ -217,9 +216,7 @@ BOARD_AVB_VBMETA_VENDOR_ROLLBACK_INDEX_LOCATION := 5
 # ---------------------------------------------------------------------------
 # SELinux
 # ---------------------------------------------------------------------------
-# VERIFY AFTER repo sync: pick the sepolicy_vndr variant the synced tree has for
-# the pineapple family (e.g. device/qcom/sepolicy_vndr/sm8650/SEPolicy.mk).
-include device/qcom/sepolicy_vndr/SEPolicy.mk
+include device/qcom/sepolicy_vndr/sm8650/SEPolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 
 # ---------------------------------------------------------------------------

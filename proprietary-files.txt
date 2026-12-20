@@ -107,8 +107,8 @@ odm/vendor/firmware/antdtx.b08
 odm/vendor/firmware/antdtx.mdt
 
 # Audio
-lib64/vendor.oplus.hardware.binaural_record-V1-ndk.so
-lib64/vendor.oplus.hardware.virtual_device.audio-V1-ndk.so
+system/lib64/vendor.oplus.hardware.binaural_record-V1-ndk.so
+system/lib64/vendor.oplus.hardware.virtual_device.audio-V1-ndk.so
 odm/lib64/hw/audio.virtual.default.so
 odm/lib64/vendor.oplus.hardware.virtual_device.audio-V1-ndk.so
 odm/lib64/vendor.oplus.hardware.virtual_device.audio-impl.so
@@ -175,7 +175,7 @@ vendor/lib64/soundfx/libvolumelistener.so
 vendor/lib64/libvibratorutils.so
 
 # Audio configs
-etc/audio_effects.xml
+system/etc/audio_effects.xml
 odm/etc/audio/audiox_param/HP_COMMON.bin
 odm/etc/audio/audiox_param/HP_GAME1.bin
 odm/etc/audio/audiox_param/HP_GAME2.bin
@@ -357,7 +357,7 @@ vendor/lib64/libsoc_helper.so
 vendor/lib64/vendor.qti.hardware.bttpi-V3-ndk.so
 
 # Bluetooth (A2DP)
-lib64/vendor.qti.hardware.bluetooth.audio-V1-ndk.so
+system/lib64/vendor.qti.hardware.bluetooth.audio-V1-ndk.so
 system_ext/lib64/com.qualcomm.qti.bluetooth_audio@1.0.so
 system_ext/lib64/vendor.qti.hardware.btconfigstore@1.0.so
 system_ext/lib64/vendor.qti.hardware.btconfigstore@2.0.so
@@ -383,9 +383,9 @@ vendor/lib64/vendor.qti.hardware.btconfigstore@1.0.so
 vendor/lib64/vendor.qti.hardware.btconfigstore@2.0.so
 
 # Camera
-lib64/vendor.oplus.hardware.cammidasservice-V1-ndk.so
-lib64/vendor.oplus.hardware.cammidasservice@1.0.so
-lib64/vendor.oplus.hardware.virtual_device.camera.manager-V1-ndk.so
+system/lib64/vendor.oplus.hardware.cammidasservice-V1-ndk.so
+system/lib64/vendor.oplus.hardware.cammidasservice@1.0.so
+system/lib64/vendor.oplus.hardware.virtual_device.camera.manager-V1-ndk.so
 odm/bin/hw/vendor.oplus.hardware.cammidasservice-V1-service
 odm/bin/hw/virtualcameraprovider
 odm/etc/init/vendor.oplus.hardware.cammidasservice-V1-service.rc
@@ -1354,7 +1354,6 @@ odm/etc/camera/fdc_cl.cache
 odm/etc/camera/fdc_lite_cl.cache
 odm/etc/camera/fwk_config.json
 odm/etc/camera/gasryuv_1.2_wp.model
-odm/etc/camera/license_release_fdc.lic
 odm/etc/camera/media_profiles.xml
 odm/etc/camera/model_fdc.data
 odm/etc/camera/model_prado_sm7635.bin
@@ -1409,7 +1408,7 @@ vendor/lib64/libfastcvdsp_stub.so
 vendor/lib64/libfastcvopt.so
 
 # CNE
-lib64/vendor.qti.hardware.data.connectionaidl-V1-ndk.so
+system/lib64/vendor.qti.hardware.data.connectionaidl-V1-ndk.so
 system_ext/lib64/com.quicinc.cne.api@1.0.so
 system_ext/lib64/com.quicinc.cne.api@1.1.so
 system_ext/lib64/com.quicinc.cne.constants@1.0.so
@@ -1550,8 +1549,8 @@ vendor/lib64/vendor.qti.hardware.capabilityconfigstore@1.0.so
 system_ext/lib64/vendor.qti.hardware.cvp@1.0.so
 
 # Display
-lib64/vendor.oplus.hardware.displaycolorfeature-V1-ndk.so
-lib64/vendor.oplus.hardware.displaypanelfeature-V1-ndk.so
+system/lib64/vendor.oplus.hardware.displaycolorfeature-V1-ndk.so
+system/lib64/vendor.oplus.hardware.displaypanelfeature-V1-ndk.so
 odm/bin/hw/vendor.oplus.hardware.displaypanelfeature-service
 odm/etc/init/vendor.oplus.hardware.displaypanelfeature-service.rc
 odm/lib64/libdpaservice.so
@@ -1697,10 +1696,10 @@ vendor/lib64/vendor.qti.hardware.display.postproc-V1-ndk.so
 vendor/lib64/vendor.qti.hardware.qdutils_disp@1.0.so
 
 # Display (Pixelworks)
-lib64/vendor.pixelworks.hardware.display-V1-ndk.so
-lib64/vendor.pixelworks.hardware.display@1.2.so
-lib64/vendor.pixelworks.hardware.feature-V1-ndk.so
-lib64/vendor.pixelworks.hardware.feature@1.1.so
+system/lib64/vendor.pixelworks.hardware.display-V1-ndk.so
+system/lib64/vendor.pixelworks.hardware.display@1.2.so
+system/lib64/vendor.pixelworks.hardware.feature-V1-ndk.so
+system/lib64/vendor.pixelworks.hardware.feature@1.1.so
 odm/lib64/vendor.pixelworks.hardware.display@1.0.so
 odm/lib64/vendor.pixelworks.hardware.display@1.1.so
 odm/lib64/vendor.pixelworks.hardware.display@1.2.so
@@ -1790,7 +1789,7 @@ vendor/gpu/kbc/unified_kbcs_64.bin
 vendor/gpu/kbc/unified_ksqs.bin
 
 # DPM
-lib64/vendor.qti.diaghal-V1-ndk.so
+system/lib64/vendor.qti.diaghal-V1-ndk.so
 system_ext/bin/dpmd
 system_ext/etc/dpm/dpm.conf
 system_ext/etc/init/dpmd.rc
@@ -1876,7 +1875,7 @@ system_ext/lib64/vendor.qti.hardware.fingerprint@1.0.so
 vendor/lib64/vendor.qti.hardware.fingerprint@1.0.so
 
 # FM
-lib64/vendor.qti.hardware.fm-V1-ndk.so
+system/lib64/vendor.qti.hardware.fm-V1-ndk.so
 system_ext/lib64/vendor.qti.hardware.fm@1.0.so
 vendor/lib64/hw/vendor.qti.hardware.fm@1.0-impl.so
 vendor/lib64/libqmi.so
@@ -1889,7 +1888,7 @@ vendor/lib64/hw/libqtigatekeeper.so
 vendor/lib64/libkeymasterdeviceutils.so
 
 # GNSS
-lib64/vendor.qti.gnss-V8-cpp.so
+system/lib64/vendor.qti.gnss-V8-cpp.so
 vendor/bin/hw/android.hardware.gnss-aidl-service-qti
 vendor/bin/loc_launcher
 vendor/bin/lowi-server
@@ -1989,17 +1988,17 @@ vendor/lib64/libqtikeymaster4.so
 vendor/lib64/hw/local_time.default.so
 
 # Media
-etc/seccomp_policy/mediacodec.policy
-lib64/graphicbuffersource-aidl-ndk.so
-lib64/libaconfig_storage_read_api_cc.so
-lib64/libmedia_codeclist.so
-lib64/libmedia_codeclist_capabilities.so
-lib64/libstagefright_aidl_bufferpool2.so
-lib64/libstagefright_bufferpool@2.0.1.so
-lib64/libstagefright_codecbase.so
-lib64/libstagefright_framecapture_utils.so
-lib64/libstagefright_graphicbuffersource_aidl.so
-lib64/libstagefright_surface_utils.so
+system/etc/seccomp_policy/mediacodec.policy
+system/lib64/graphicbuffersource-aidl-ndk.so
+system/lib64/libaconfig_storage_read_api_cc.so
+system/lib64/libmedia_codeclist.so
+system/lib64/libmedia_codeclist_capabilities.so
+system/lib64/libstagefright_aidl_bufferpool2.so
+system/lib64/libstagefright_bufferpool@2.0.1.so
+system/lib64/libstagefright_codecbase.so
+system/lib64/libstagefright_framecapture_utils.so
+system/lib64/libstagefright_graphicbuffersource_aidl.so
+system/lib64/libstagefright_surface_utils.so
 system_ext/lib64/vendor.qti.hardware.vpp-V1-ndk.so
 system_ext/lib64/vendor.qti.hardware.vpp@1.1.so
 vendor/bin/hw/vendor.qti.media.c2@1.0-service
@@ -2025,7 +2024,7 @@ vendor/lib64/vendor.qti.hardware.vpp@1.1.so
 vendor/lib64/vendor.qti.hardware.vpp@1.2.so
 
 # Media (Dolby)
-etc/dolby_vision.cfg
+system/etc/dolby_vision.cfg
 system_ext/lib64/libdolbyproxyandroid.so
 system_ext/lib64/libdolbyui.so
 vendor/etc/dolby_vision.cfg
@@ -2056,7 +2055,7 @@ vendor/etc/media_profiles_volcano_v0.xml
 vendor/etc/media_profiles_volcano_v1.xml
 
 # NFC
-lib64/vendor.oplus.hardware.nfcExtns-V1-ndk.so
+system/lib64/vendor.oplus.hardware.nfcExtns-V1-ndk.so
 odm/bin/hw/android.hardware.nfc-service.nxp
 odm/bin/hw/vendor.oplus.hardware.nfcExtns-service
 odm/bin/hw/vendor.oplus.hardware.nfc_aidl-service
@@ -2072,7 +2071,7 @@ odm/lib64/vendor.oplus.hardware.nfcExtns-V1-ndk.so
 odm/lib64/vendor.oplus.hardware.nfc_aidl-V2-ndk.so
 
 # NFC configs
-etc/libnfc-nci.conf
+system/etc/libnfc-nci.conf
 odm/etc/nfc/pnscr/libnfc-nxp-pnscr.conf
 odm/etc/nfc/pnscr/sn100u_bootup.pnscr
 odm/etc/nfc/pnscr/sn100u_ese_disableIso.pnscr

@@ -1,0 +1,174 @@
+# AVB / ARB report — CPH2805_17.0.0.101(EX01)  (generated 2026-12-20)
+=== vbmeta.img ===
+Header Block:             256 bytes
+Algorithm:                SHA256_RSA4096
+Rollback Index:           0
+Flags:                    0
+Rollback Index Location:  0
+    Chain Partition descriptor:
+      Partition Name:          boot
+      Rollback Index Location: 4
+      Flags:                   0
+    Chain Partition descriptor:
+      Partition Name:          dtbo
+      Rollback Index Location: 3
+      Flags:                   0
+    Chain Partition descriptor:
+      Partition Name:          recovery
+      Rollback Index Location: 1
+      Flags:                   0
+    Chain Partition descriptor:
+      Partition Name:          vbmeta_system
+      Rollback Index Location: 2
+      Flags:                   0
+    Chain Partition descriptor:
+      Partition Name:          vbmeta_vendor
+      Rollback Index Location: 5
+      Flags:                   0
+    Prop: com.android.build.boot.os_version -> '14'
+    Prop: com.android.build.boot.security_patch -> '2026-11-01'
+    Prop: com.android.build.boot.security_patch -> '2026-11-01'
+    Prop: com.android.build.init_boot.os_version -> '17'
+    Prop: com.android.build.init_boot.security_patch -> '2026-11-01'
+    Prop: com.android.build.system_dlkm.os_version -> '14'
+    Prop: com.android.build.vendor_dlkm.os_version -> '14'
+      Image Size:            2891776 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        init_boot
+      Flags:                 0
+      Image Size:            28790784 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        vendor_boot
+      Flags:                 0
+      Image Size:            12156928 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        system_dlkm
+      Flags:                 0
+      Image Size:            111607808 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        vendor_dlkm
+      Flags:                 0
+=== vbmeta_system.img ===
+Header Block:             256 bytes
+Algorithm:                SHA256_RSA2048
+Rollback Index:           1793491200
+Flags:                    0
+Rollback Index Location:  0
+    Prop: com.android.build.system.os_version -> '14'
+    Prop: com.android.build.system.security_patch -> '2026-11-01'
+    Prop: com.android.build.system.security_patch -> '2026-11-01'
+    Prop: com.android.build.system_ext.os_version -> '14'
+    Prop: com.android.build.system_ext.security_patch -> '2026-11-01'
+    Prop: com.android.build.product.os_version -> '14'
+    Prop: com.android.build.product.security_patch -> '2026-11-01'
+    Prop: com.android.build.product.security_patch -> '2026-11-01'
+    Prop: com.android.build.oplus_custom_images.os_version -> '11'
+    Prop: com.android.build.oplus_custom_images.security_patch -> '2020-10-05'
+    Prop: com.android.build.oplus_custom_images.os_version -> '11'
+    Prop: com.android.build.oplus_custom_images.security_patch -> '2020-10-05'
+    Prop: com.android.build.oplus_custom_images.os_version -> '11'
+    Prop: com.android.build.oplus_custom_images.security_patch -> '2020-10-05'
+      Image Size:            154955776 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        product
+      Flags:                 0
+      Image Size:            801992704 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        system
+      Flags:                 0
+      Image Size:            933531648 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        system_ext
+      Flags:                 0
+=== vbmeta_vendor.img ===
+Header Block:             256 bytes
+Algorithm:                SHA256_RSA2048
+Rollback Index:           1793491200
+Flags:                    0
+Rollback Index Location:  0
+    Prop: com.android.build.vendor.os_version -> '14'
+    Prop: com.android.build.vendor.security_patch -> '2026-11-01'
+    Prop: com.android.build.vendor.security_patch -> '2026-11-01'
+    Prop: com.android.build.oplus_custom_images.os_version -> '11'
+    Prop: com.android.build.oplus_custom_images.security_patch -> '2020-10-05'
+      Image Size:            458637312 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        vendor
+      Flags:                 0
+=== boot.img ===
+Header Block:             256 bytes
+Algorithm:                SHA256_RSA4096
+Rollback Index:           0
+Flags:                    0
+Rollback Index Location:  0
+      Image Size:            35905536 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        boot
+      Flags:                 0
+    Prop: com.android.build.boot.os_version -> '14'
+    Prop: com.android.build.boot.security_patch -> '2026-11-01'
+    Prop: com.android.build.boot.security_patch -> '2026-11-01'
+=== init_boot.img ===
+Header Block:             256 bytes
+Algorithm:                NONE
+Rollback Index:           0
+Flags:                    0
+Rollback Index Location:  0
+      Image Size:            2891776 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        init_boot
+      Flags:                 0
+    Prop: com.android.build.init_boot.os_version -> '17'
+    Prop: com.android.build.init_boot.security_patch -> '2026-11-01'
+=== vendor_boot.img ===
+Header Block:             256 bytes
+Algorithm:                NONE
+Rollback Index:           0
+Flags:                    0
+Rollback Index Location:  0
+      Image Size:            28790784 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        vendor_boot
+      Flags:                 0
+=== dtbo.img ===
+Header Block:             256 bytes
+Algorithm:                SHA256_RSA4096
+Rollback Index:           0
+Flags:                    0
+Rollback Index Location:  0
+      Image Size:            3008112 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        dtbo
+      Flags:                 0
+=== recovery.img ===
+Header Block:             256 bytes
+Algorithm:                SHA256_RSA4096
+Rollback Index:           1
+Flags:                    0
+Rollback Index Location:  0
+      Image Size:            31121408 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        recovery
+      Flags:                 0
+=== vendor_dlkm.img ===
+Header Block:             256 bytes
+Algorithm:                NONE
+Rollback Index:           0
+Flags:                    0
+Rollback Index Location:  0
+      Image Size:            111607808 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        vendor_dlkm
+      Flags:                 0
+    Prop: com.android.build.vendor_dlkm.os_version -> '14'
+=== system_dlkm.img ===
+Header Block:             256 bytes
+Algorithm:                NONE
+Rollback Index:           0
+Flags:                    0
+Rollback Index Location:  0
+      Image Size:            12156928 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        system_dlkm
+      Flags:                 0
+    Prop: com.android.build.system_dlkm.os_version -> '14'

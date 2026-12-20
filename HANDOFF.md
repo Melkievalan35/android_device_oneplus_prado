@@ -1,0 +1,352 @@
+# HANDOFF — LineageOS 24.0 for OnePlus Nord CE6 (prado)
+
+Everything needed to continue this port on a new server, if the current one
+(ServerHive) is lost. Read this first, then `CLAUDE.md` (the rules), then
+`docs/firmware/inventory.md` (the facts).
+
+Last updated: 2026-12-20.
+
+---
+
+## 1. Status in one paragraph
+
+Phases 1–3 of the master plan are done (firmware unpacked and audited, device
+tree written, LineageOS 24.0 synced, blobs extracted into the vendor repo).
+**Phase 4 is in progress: the boot images do not build yet.** The build gets
+through Soong analysis of most modules; the last work moved 163 Qualcomm HAL
+files from stock blobs to CAF source builds (the LineageOS way) because stock
+copies and source modules were fighting over the same install paths. Nothing has
+ever been flashed to the phone. SELinux is permissive in `BoardConfig.mk`
+(bring-up only; must be removed in Phase 7).
+
+See section 8 for the exact build round the last session reached.
+
+---
+
+## 2. Device facts (verified from firmware)
+
+| Item | Value |
+| :--- | :--- |
+| Phone | OnePlus Nord CE6, model CPH2805 (India) |
+| Codename | `prado` (tree paths, lunch target `lineage_prado`) |
+| `ro.product.device` | `OP6505L1` (kept for DeviceName and OTA assert) |
+| SoC | Snapdragon 7s Gen 4 (per owner). Firmware platform `volcano`. Stock DTBs cover Volcano (SoC ID 636) and Volcano6 (SoC ID 640); read `/sys/devices/soc0/soc_id` on the phone to know which. Do not write "SM7635": that was an unverified guess and was withdrawn. |
+| Wi-Fi | QCA6750, `qca_cld3` driver |
+| Base firmware | `CPH2805_17.0.0.101(EX01)`, ColorOS 17, Android 17 (SDK 37), patch 2026-11-01 |
+| Fingerprint | `OnePlus/CPH2805IN/OP6505L1:17/CP2A.260605.016/...` |
+| Vendor | frozen at Android 14 (`ro.board.api_level=34`), 64-bit only |
+| Kernel | GKI 6.1.157-android14-11, prebuilt |
+| Boot | header v4: `boot` = kernel, `init_boot` = ramdisk, `vendor_boot` = DTB + cmdline, `recovery` separate |
+| Partitions | Virtual A/B, VABC lz4, super group `qti_dynamic_partitions` = 15908995072 |
+
+### AVB (must match stock; never lower a rollback index)
+
+| Chain | Location | Rollback index |
+| :--- | :---: | ---: |
+| recovery | 1 | 1 |
+| vbmeta_system | 2 | 1793491200 |
+| dtbo | 3 | 0 |
+| boot | 4 | 0 |
+| vbmeta_vendor | 5 | 1793491200 |
+
+---
+
+## 3. Hard safety rules (anti-rollback)
+
+Copied from `CLAUDE.md`; they apply on every server.
+
+* Only these may ever be in `AB_OTA_PARTITIONS`, a `firmware-update/` folder, or a
+  flash command: boot, init_boot, vendor_boot, recovery, dtbo, vbmeta*, system,
+  system_ext, product, vendor, odm, vendor_dlkm, system_dlkm.
+* **Never** package or flash: xbl, xbl_config, xbl_ramdump, abl, tz, hyp, aop,
+  aop_config, devcfg, keymaster, qupfw, uefi, uefisecapp, imagefv, shrm, cpucp,
+  cpucp_dtb, featenabler, oplus_sec, oplusstanvbk, engineering_cdt, splash,
+  modem, bluetooth, dsp. Doing so can hard-brick the phone through anti-rollback.
+* Blobs, VINTF, kernel, DTB, DTBO: only from `CPH2805_17.0.0.101(EX01)`.
+* Never downgrade the phone's firmware.
+* Never flash anything without the owner's explicit go-ahead.
+* `odm/etc/camera/license_release_fdc.lic` (SenseTime) must never be committed
+  or pushed (LineageOS prohibited-file policy, DMCA risk).
+
+---
+
+## 4. Where everything lives
+
+### GitHub (all private, owner `Melkievalan35`)
+
+| Repo | Checkout path | What |
+| :--- | :--- | :--- |
+| `android_device_oneplus_prado` | `device/oneplus/prado` | device tree, this file, docs |
+| `android_kernel_oneplus_prado` | `device/oneplus/prado-kernel` | stock prebuilt kernel, DTBs, DTBO, modules |
+| `android_vendor_oneplus_prado` | `vendor/oneplus/prado` | generated blobs (uses **Git LFS** for 3 files) |
+
+Note the kernel repo is checked out at `device/oneplus/prado-kernel`, **not**
+`kernel/oneplus/prado`: Lineage's `kernel.mk` treats `kernel/<vendor>/<device>`
+as kernel *source* and fails with "NO KERNEL CONFIG".
+
+The local manifest for all three is `docs/prado.xml`.
+
+### Not on GitHub (would be lost with the server)
+
+| Thing | Size | How to get it back |
+| :--- | :--- | :--- |
+| Stock OTA `nordce6.zip` | 7,881,339,654 bytes | Download the same full OTA for CPH2805 `17.0.0.101(EX01)` (India) again. Check it: `sha256 69b0854314713828b7cdb04e7a7087c18df8447bd98ea2af662556d965b0a260`. A different build is **not** acceptable. |
+| `firmware_dump/` (raw images + extracted tree) | ~30 GB | Regenerate from the zip (section 6). |
+| LineageOS source | ~110 GB | Re-sync (section 5). |
+| Build logs `~/android/logs/` | small | Not needed; history is summarised in section 8. |
+| aospdtgen draft `aospdtgen_out/` | small | Not needed; the tree replaced it. |
+
+The firmware facts files (`inventory.md`, `arb_avb_report.txt`,
+`payload_manifest.txt`) are copied into `docs/firmware/` of this repo, so they
+survive. If the paths in `CLAUDE.md` say `~/android/firmware_dump/...`, the
+copies in `docs/firmware/` are identical as of this handoff.
+
+### Privacy note
+
+`oneplus_nord_ce6_device_tree_master_plan.md` in this repo contains the old
+server's SSH host, user name and key path. Keep the repos private, or delete
+that file / strip those lines before making anything public.
+
+---
+
+## 5. Rebuilding the workspace on a new server
+
+Assumes Linux x86-64, ~250 GB free (source 110 GB + out/ + firmware dump),
+Python 3.10+, git, git-lfs, tmux, and no sudo. The old server used
+`~/android` as the root; keep that layout so every path in the docs still works.
+
+### 5.1 Tools (no sudo)
+
+```bash
+mkdir -p ~/android/{tools,logs,stock_fw,firmware_dump} ~/.local/bin
+cd ~/android/tools
+```
+
+```bash
+git clone --depth 1 https://android.googlesource.com/platform/system/tools/mkbootimg mkbootimg
+```
+
+```bash
+git clone --depth 1 https://android.googlesource.com/platform/external/avb avb
+```
+
+```bash
+git clone --depth 1 https://android.googlesource.com/platform/system/libufdt libufdt
+```
+
+payload-dumper-go: download the latest `linux_amd64` release tarball from
+https://github.com/ssut/payload-dumper-go/releases into `~/android/tools/pdg/`
+and extract it there. Then put wrappers on PATH:
+
+```bash
+cd ~/.local/bin && ln -sf ~/android/tools/pdg/payload-dumper-go . && printf '#!/bin/sh\nexec python3 %s "$@"\n' ~/android/tools/mkbootimg/unpack_bootimg.py > unpack_bootimg && printf '#!/bin/sh\nexec python3 %s "$@"\n' ~/android/tools/avb/avbtool.py > avbtool && chmod +x unpack_bootimg avbtool
+```
+
+Also needed and usually preinstalled: `fsck.erofs` (erofs-utils), `debugfs`
+(e2fsprogs), `dtc`, `unzip`. If one is missing, use
+`apt download <pkg>` + `dpkg-deb -x <pkg>.deb ~/.local/`.
+
+aospdtgen (only needed to redo the first draft; normally **not** needed):
+`python3 -m venv ~/android/tools/venv && ~/android/tools/venv/bin/pip install aospdtgen` (was 1.2.1).
+
+The `repo` tool: the old server had `/usr/bin/repo` and also a shell function
+named `repo` that added `--force-sync --prune`. Always call the real binary as
+`command repo`.
+
+### 5.2 LineageOS 24.0 source
+
+```bash
+mkdir -p ~/android/rom && cd ~/android/rom && command repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs --depth=1 --no-clone-bundle
+```
+
+```bash
+mkdir -p ~/android/rom/.repo/local_manifests && curl -fsSL -H "Authorization: token $(gh auth token)" https://raw.githubusercontent.com/Melkievalan35/android_device_oneplus_prado/main/docs/prado.xml -o ~/android/rom/.repo/local_manifests/prado.xml
+```
+
+(Or clone the device repo anywhere and copy `docs/prado.xml` there. The repos
+are private, so git needs GitHub credentials: `gh auth login` then
+`gh auth setup-git`.)
+
+```bash
+cd ~/android/rom && command repo sync -c -j8 --no-tags --no-clone-bundle --optimized-fetch --retry-fetches=3 2>&1 | tee ~/android/logs/repo_sync.log
+```
+
+Old server: 1,241 projects, 110 GB, all finished with no errors. Then check the
+three prado repos came down, and that the vendor repo's LFS files are real
+(not pointer files):
+
+```bash
+cd ~/android/rom/vendor/oneplus/prado && git lfs pull && git lfs ls-files
+```
+
+The three LFS files are `odm/lib64/sr_models.bin` (453 MB),
+`libarcsoft_turbo_hdr_raw.so` and `libsdk_sr.so`. GitHub's free LFS bandwidth
+is small: avoid repeated fresh clones of the vendor repo.
+
+### 5.3 Build environment notes from the old server
+
+* The old server set `USE_RBE=1` (remote build cache on `localhost:8081`, with
+  local fallback) and `CCACHE_DISABLE=1` globally. A new server will not have
+  this; that is fine. If builds fail with RBE errors, `unset USE_RBE`.
+* The old server had 4 CPUs; a full ROM build there would be very slow. Prefer a
+  machine with 16+ cores and 64 GB+ RAM.
+
+---
+
+## 6. Regenerating the firmware dump (needed for `extract-files.py`)
+
+Put the verified zip at `~/android/stock_fw/nordce6.zip`, then:
+
+```bash
+cd ~/android && payload-dumper-go -c 4 -o firmware_dump/raw_imgs stock_fw/nordce6.zip 2>&1 | tee logs/payload_dump.log
+```
+
+48 images come out. Extract the filesystems (EROFS for the main ones, ext4 for
+the two dlkm partitions):
+
+```bash
+cd ~/android/firmware_dump && mkdir -p extracted && for p in system system_ext product vendor odm my_product my_stock my_region my_manifest my_heytap my_engineering my_carrier my_bigball; do fsck.erofs --no-preserve --extract=extracted/$p raw_imgs/$p.img; done
+```
+
+```bash
+cd ~/android/firmware_dump && for p in vendor_dlkm system_dlkm; do mkdir -p extracted/$p && debugfs -R "rdump / extracted/$p" raw_imgs/$p.img; done
+```
+
+```bash
+cd ~/android/firmware_dump && for b in boot init_boot vendor_boot recovery; do unpack_bootimg --boot_img raw_imgs/$b.img --out extracted/$b > extracted/$b.info.txt; done
+```
+
+`extract-files.py` is then run against `~/android/firmware_dump/extracted`.
+**Important:** on its first run, extract-utils rearranges the dump in place:
+the system root moves to `extracted/system_root/` and `extracted/system/`
+becomes the old `system/system/`. That is expected.
+
+(DTB/DTBO splitting is only needed for audits; the kernel repo already holds
+the split files. `mkdtboimg.py dump` from libufdt splits the DTBO; the DTB in
+`vendor_boot/dtb` is 8 concatenated FDTs split on the `d00dfeed` magic.)
+
+---
+
+## 7. How to build (Phase 4 target)
+
+```bash
+cd ~/android/rom/device/oneplus/prado && ./extract-files.py ~/android/firmware_dump/extracted 2>&1 | tee ~/android/logs/extract_vendor.log
+```
+
+```bash
+cd ~/android/rom && source build/envsetup.sh && lunch lineage_prado-cp2a-userdebug && mka bootimage initbootimage vendorbootimage dtboimage recoveryimage 2>&1 | tee ~/android/logs/build_NN.log
+```
+
+Run long builds inside `tmux` so a dropped SSH session does not kill them.
+
+Re-run `extract-files.py` after **every** change to `proprietary-files.txt`,
+`duplicate-libs.json` or `extract-files.py`, and commit the vendor repo together
+with the device repo (the vendor repo commit message names the device commit it
+was generated from).
+
+---
+
+## 8. Phase 4 history and current state
+
+### What the tree does that is not obvious
+
+* **`duplicate-libs.json`**: some stock libraries exist in more than one
+  partition (vendor, odm, system_ext) with different contents. Each copy gets a
+  partition-suffixed module name (`_vendor`, `_odm`, `_system_ext`) and
+  `extract-files.py` rewrites each blob's dependencies to the copy in its own
+  partition (`lib_fixup_same_partition`).
+* **`vendor-from-source.txt`**: `<lib>.vendor` names of libraries the stock
+  blobs need that are built from AOSP source; `device.mk` adds them to
+  `PRODUCT_PACKAGES`.
+* **`MODULE_SUFFIX`** in `proprietary-files.txt` renames a stock module whose
+  name collides with a source module while keeping the installed file name.
+  Works for libs and binaries only, not etc/xml.
+* **Blob patches** (`blob_fixups` in `extract-files.py`):
+  * `odm/lib64/libAlgoProcess.so`: needs graphics.common V4 → patched to V7.
+  * `system_ext/lib64/libmiracastsystem.so`: audio.common.types V2 → V5.
+  Both are needed because Soong forbids one module from depending on two
+  versions of the same AIDL interface.
+* **Stock VINTF fragments** must not go in `PRODUCT_COPY_FILES` (build error);
+  use `;EXTRACT_ONLY` and merge via `DEVICE_MANIFEST_FILE` if ever needed again.
+* `BOARD_INIT_BOOT_HEADER_VERSION := 4` and `TARGET_KERNEL_VERSION := 6.1` are
+  required by this build system.
+* `BOARD_API_LEVEL` must **not** be set in `device.mk` on Android 17 (the
+  release config owns it). `BOARD_SHIPPING_API_LEVEL := 34` stays.
+
+### The big decision (2026-12-20): Qualcomm HALs from source
+
+Build round 45 failed because 163 stock files and CAF/AOSP source modules both
+wrote the same install path. Soong writes install rules for every module in
+`hardware/qcom-caf/sm8650` etc. whether or not it is used, so keeping both is
+impossible; `BUILD_BROKEN_DUP_RULES` was rejected because which file wins would
+depend on rule order. Decision (owner: "do which is best and less risk"):
+**build those from source, the way LineageOS supports Qualcomm devices.**
+
+Reference used: the official LineageOS `android_device_fairphone_FP6`
+(branch `lineage-24.0`), which is also `volcano` with the same QCA6750 Wi-Fi.
+Only platform-level settings were taken from it; everything phone-specific
+still comes from prado's firmware.
+
+What changed in that step:
+
+* Dropped from `proprietary-files.txt`: the 162 clashing files still listed, 31
+  matching stock `.rc` / VINTF / config files (display, Wi-Fi, IPACM, thermal,
+  ClearKey, CAS, QSPA, adsprpc, sensors), stock `checkpoint_gc`, and (round 47)
+  the stock sound-trigger HAL. 266 stale `duplicate-libs.json` mappings
+  removed; all 129 that remain point at existing modules.
+* `device.mk`: inherits `hardware/qcom-caf/common/common.mk` (vendor linker
+  config, `/vendor/rfs` symlinks) and adds source audio, display, DRM, IPACM,
+  QSPA, sensors multihal, thermal and Wi-Fi packages.
+* `BoardConfig.mk`: FP6's audio feature flags and Wi-Fi settings (`qcwcn`,
+  NL80211, `qca_cld3`, `/dev/wlan` ON/OFF).
+* The display boot script is now CAF's (handles SoC IDs 636 and 640); the old
+  `init.qti.display_boot.prado.sh` copy was deleted.
+* Still stock on purpose: audio service (its `.rc` has OnePlus additions),
+  `libagmmixer` (no source module here), Bluetooth audio HAL, GPS stack,
+  media/OMX codecs, display colour stack, camera, all OnePlus-only blobs.
+
+Risk accepted: source HALs lose OnePlus-specific tweaks; whether audio,
+display, Wi-Fi and thermal behave can only be checked on the phone (Phase 6).
+
+### Build rounds
+
+* Rounds 1–45: dependency, namespace, AIDL-version and packaging fixes (each
+  is visible in the device repo's commit history and above).
+* Round 46: failed — `sound_trigger.primary.volcano` found both in stock blobs
+  and `vendor/qcom/opensource/audio-hal/st-hal-ar-legacy`. Fixed by building it
+  from source.
+* Round 47 (latest): failed in Soong with 2 errors. Stock `libwfddisplayconfig`
+  (Wi-Fi Display) now depends on `libdisplayconfig.system.qti` and
+  `vendor.qti.hardware.display.config-V16-ndk`, whose stock copies were dropped;
+  the source versions live in Soong namespaces the vendor module cannot see
+  (`vendor/qcom/opensource/commonsys/display` and
+  `vendor/qcom/opensource/commonsys-intf/display`).
+  **Next fix to try:** add those two namespaces to `namespace_imports` in
+  `extract-files.py` (and check FP6 for how it handles Wi-Fi Display), then
+  re-extract and build round 48.
+
+---
+
+## 9. Next steps, in order
+
+1. Get `mka bootimage initbootimage vendorbootimage dtboimage recoveryimage`
+   to pass. Fix the first fatal error each round, re-extract, rebuild.
+2. Before calling Phase 4 done, check what the build would install:
+   * no init service name defined twice across all installed `.rc` files
+     (a stock `.rc` plus a source `.rc` for the same service builds fine but
+     breaks boot);
+   * the merged VINTF manifest has no duplicate HAL instances and passes
+     `checkvintf`.
+3. Verify the images against stock: header versions, sizes, kernel / DTB /
+   DTBO byte-identical, cmdline and bootconfig, AVB chain locations and
+   rollback indices from section 2.
+4. Commit device + vendor repos and push.
+5. Only with the owner's go-ahead: test on the phone (Phase 5/6). Read on the
+   phone first: `/sys/devices/soc0/soc_id`, `fastboot getvar
+   partition-size:super` (the super size in `BoardConfig.mk` is derived),
+   UDFPS position, whether NFC hardware exists.
+6. Phase 7: SELinux enforcing (remove `androidboot.selinux=permissive`).
+
+---
+
+Latest build: round 47 — failed (2 namespace errors, see section 8). Log was `~/android/logs/build_47.log` on the old server.

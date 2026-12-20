@@ -54,6 +54,32 @@ TARGET_NO_BOOTLOADER := true
 # Platform
 TARGET_BOARD_PLATFORM := volcano
 BOARD_USES_QCOM_HARDWARE := true
+
+# Audio (CAF sm8650 audio HAL, as on LineageOS FP6 / volcano)
+AUDIO_FEATURE_ENABLED_DLKM := true
+AUDIO_FEATURE_ENABLED_GEF_SUPPORT := true
+AUDIO_FEATURE_ENABLED_INSTANCE_ID := true
+AUDIO_FEATURE_ENABLED_AGM_HIDL := true
+AUDIO_FEATURE_ENABLED_PAL_HIDL := true
+AUDIO_FEATURE_ENABLED_PROXY_DEVICE := true
+BOARD_SUPPORTS_OPENSOURCE_STHAL := true
+TARGET_USES_QCOM_MM_AUDIO := true
+
+# Wi-Fi: QCA6750, qca_cld3 driver (stock qca_cld3_qca6750.ko, vendor/etc/wifi/qca6750)
+BOARD_WLAN_DEVICE := qcwcn
+BOARD_HOSTAPD_DRIVER := NL80211
+BOARD_HOSTAPD_PRIVATE_LIB := lib_driver_cmd_$(BOARD_WLAN_DEVICE)
+BOARD_WPA_SUPPLICANT_DRIVER := NL80211
+BOARD_WPA_SUPPLICANT_PRIVATE_LIB := lib_driver_cmd_$(BOARD_WLAN_DEVICE)
+WIFI_HAL_INTERFACE_COMBINATIONS := {{{STA}, 1}, {{AP}, 1}}, {{{STA}, 1}, {{P2P, NAN}, 1}}, {{{AP}, 2}}, {{{STA}, 2}}
+WIFI_DRIVER_BUILT := qca_cld3
+WIFI_DRIVER_DEFAULT := qca_cld3
+WIFI_DRIVER_STATE_CTRL_PARAM := "/dev/wlan"
+WIFI_DRIVER_STATE_OFF := "OFF"
+WIFI_DRIVER_STATE_ON := "ON"
+WIFI_FEATURE_HOSTAPD_11AX := true
+WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
+WPA_SUPPLICANT_VERSION := VER_0_8_X
 # volcano is native in lineage-24.0: hardware/qcom-caf/common lists it in
 # QCOM_BOARD_PLATFORMS and UM_6_1_FAMILY, so QCOM_HARDWARE_VARIANT := sm8650.
 
@@ -228,17 +254,6 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 # ---------------------------------------------------------------------------
 DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/manifest.xml
 
-# Stock VINTF fragments whose file names match AOSP/CAF module names. They are
-# EXTRACT_ONLY in proprietary-files.txt and merged into the vendor manifest here
-# (the build refuses VINTF files in PRODUCT_COPY_FILES).
-DEVICE_MANIFEST_FILE += \
-    vendor/oneplus/prado/proprietary/vendor/etc/vintf/manifest/android.hardware.cas-service.xml \
-    vendor/oneplus/prado/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.display.composer-service.xml \
-    vendor/oneplus/prado/proprietary/vendor/etc/vintf/manifest/android.hardware.drm-service.clearkey.xml \
-    vendor/oneplus/prado/proprietary/vendor/etc/vintf/manifest/android.hardware.sensors-multihal.xml \
-    vendor/oneplus/prado/proprietary/vendor/etc/vintf/manifest/android.hardware.wifi-service.xml \
-    vendor/oneplus/prado/proprietary/vendor/etc/vintf/manifest/android.hardware.wifi.hostapd.xml \
-    vendor/oneplus/prado/proprietary/vendor/etc/vintf/manifest/android.hardware.wifi.supplicant.xml
 
 # Proprietary files
 include vendor/oneplus/prado/BoardConfigVendor.mk

@@ -124,14 +124,6 @@ sh_binary {
     vendor: true,
 }
 
-// Stock volcano version; renamed so it doesn't clash with the
-// pineapple-tuned copy in hardware/qcom-caf/sm8650/display.
-sh_binary {
-    name: "init.qti.display_boot.prado.sh",
-    filename: "init.qti.display_boot.sh",
-    src: "bin/init.qti.display_boot.sh",
-    vendor: true,
-}
 
 sh_binary {
     name: "init.qti.kernel.debug-ftrace.sh",

@@ -4,7 +4,8 @@ Codename: **prado** (OnePlus project name; tree, kernel and vendor paths, lunch 
 
 Base firmware: **CPH2805_17.0.0.101(EX01)** (India, ColorOS 17 / Android 17, vendor frozen at Android 14).
 Full plan: `oneplus_nord_ce6_device_tree_master_plan.md` (this folder).
-Facts: `~/android/firmware_dump/inventory.md` and `~/android/firmware_dump/arb_avb_report.txt`.
+Facts: `~/android/firmware_dump/inventory.md` and `~/android/firmware_dump/arb_avb_report.txt` (copies in `docs/firmware/`).
+Status, history and how to rebuild the workspace on a new server: `HANDOFF.md`.
 **Where those files disagree with the plan, the firmware wins.** The corrections are listed at the top of `inventory.md`.
 
 ## Anti-rollback (non-negotiable)
@@ -47,6 +48,7 @@ Read `arb_avb_report.txt` before touching any `BOARD_AVB_*` line. Rollback indic
 * extract-utils rearranged the dump in place: the system root is now `extracted/system_root/` and `extracted/system/` is the old `system/system/`.
 * System entries in `proprietary-files.txt` must start with `system/`.
 * `odm/etc/camera/license_release_fdc.lic` (SenseTime) is deliberately left out under LineageOS's prohibited-file policy, because of DMCA risk. Camera face-distortion correction (libFDClite) is expected to be off. Never push it to GitHub.
+* Qualcomm HALs that exist in CAF/AOSP source (display, audio HAL libs, Wi-Fi, thermal, IPACM, DRM, QSPA, sensors multihal, sound trigger) are built from source; their stock files, `.rc` and VINTF are not extracted. See `HANDOFF.md` section 8.
 * The camera blobs are kept whole, because the stock HAL preloads them (`[Preloadso]` in `odm/etc/camera/CameraOemConfiguration.config`).
 
 ## Open items

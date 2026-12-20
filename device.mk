@@ -20,6 +20,9 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
 # Emulated storage
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 
+# Qualcomm common definitions (vendor linker config, /vendor/rfs symlinks)
+$(call inherit-product, hardware/qcom-caf/common/common.mk)
+
 # API levels — vendor is frozen at Android 14 (GRF: ro.board.api_level=34),
 # the device launched with Android 16 (odm ro.product.first_api_level=36).
 BOARD_SHIPPING_API_LEVEL := 34
@@ -103,7 +106,6 @@ PRODUCT_PACKAGES += \
     init.qcom.sensors.sh \
     init.qcom.sh \
     init.qcom.usb.sh \
-    init.qti.display_boot.prado.sh \
     init.qti.kernel.debug-ftrace.sh \
     init.qti.kernel.debug-volcano.sh \
     init.qti.kernel.debug.sh \
@@ -135,6 +137,86 @@ PRODUCT_COPY_FILES += \
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
+
+# ---------------------------------------------------------------------------
+# Qualcomm HALs built from CAF source (hardware/qcom-caf/sm8650 etc.), as on
+# LineageOS for volcano. The stock copies of these are not extracted.
+# ---------------------------------------------------------------------------
+
+# Audio: stock android.hardware.audio.service_64 and Bluetooth audio HAL stay
+# stock; the HAL libraries below (incl. the sound trigger HAL) are source.
+PRODUCT_PACKAGES += \
+    android.hardware.audio@7.1-impl \
+    android.hardware.audio.effect@7.0-impl \
+    android.hardware.soundtrigger@2.3-impl \
+    audio.bluetooth.default \
+    audio.primary.volcano \
+    audio.r_submix.default \
+    audio.usb.default \
+    audioadsprpcd \
+    sound_trigger.primary.volcano
+
+PRODUCT_PACKAGES += \
+    lib_bt_aptx \
+    lib_bt_ble \
+    lib_bt_bundle \
+    libagm_compress_plugin \
+    libagm_mixer_plugin \
+    libagm_pcm_plugin \
+    libbatterylistener \
+    libcustomva_intf \
+    libfmpal \
+    libhfp_pal \
+    libhotword_intf \
+    libqcompostprocbundle \
+    libqcomvisualizer \
+    libqcomvoiceprocessing \
+    libvolumelistener
+
+# Display
+PRODUCT_PACKAGES += \
+    android.hardware.graphics.mapper@4.0-impl-qti-display \
+    vendor.qti.hardware.display.allocator-service \
+    vendor.qti.hardware.display.composer-service \
+    vendor.qti.hardware.display.demura-service
+
+PRODUCT_PACKAGES += \
+    init.qti.display_boot.rc \
+    init.qti.display_boot.sh
+
+# DRM
+PRODUCT_PACKAGES += \
+    android.hardware.drm-service.clearkey
+
+# IPACM
+PRODUCT_PACKAGES += \
+    ipacm \
+    IPACM_cfg.xml \
+    IPACM_Filter_cfg.xml
+
+# QSPA
+PRODUCT_PACKAGES += \
+    vendor.qti.qspa-service \
+    qspa_vendor.rc
+
+# Sensors (stock sub-HALs are loaded by the source multihal)
+PRODUCT_PACKAGES += \
+    android.hardware.sensors-service.multihal \
+    sensors.dynamic_sensor_hal
+
+# Thermal
+PRODUCT_PACKAGES += \
+    android.hardware.thermal-service.qti
+
+# Wi-Fi (stock overlays and WCNSS_qcom_cfg.ini stay stock)
+PRODUCT_PACKAGES += \
+    android.hardware.wifi-service \
+    hostapd \
+    hostapd_cli \
+    libwifi-hal-qcom \
+    wpa_cli \
+    wpa_supplicant \
+    wpa_supplicant.conf
 
 # Stock vendor blobs replaced by their source builds (the source module and the
 # blob would install the same /vendor file). Listed in vendor-from-source.txt.

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Put this file in .repo/local_manifests/prado.xml of a LineageOS 24.0 checkout. -->
+<manifest>
+  <remote name="prado" fetch="https://github.com/Melkievalan35" />
+
+  <project name="android_device_oneplus_prado" path="device/oneplus/prado" remote="prado" revision="main" />
+  <project name="android_kernel_oneplus_prado" path="device/oneplus/prado-kernel" remote="prado" revision="main" />
+  <project name="android_vendor_oneplus_prado" path="vendor/oneplus/prado" remote="prado" revision="main" />
+</manifest>

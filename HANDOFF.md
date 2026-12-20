@@ -315,15 +315,21 @@ display, Wi-Fi and thermal behave can only be checked on the phone (Phase 6).
 * Round 46: failed — `sound_trigger.primary.volcano` found both in stock blobs
   and `vendor/qcom/opensource/audio-hal/st-hal-ar-legacy`. Fixed by building it
   from source.
-* Round 47 (latest): failed in Soong with 2 errors. Stock `libwfddisplayconfig`
-  (Wi-Fi Display) now depends on `libdisplayconfig.system.qti` and
-  `vendor.qti.hardware.display.config-V16-ndk`, whose stock copies were dropped;
-  the source versions live in Soong namespaces the vendor module cannot see
-  (`vendor/qcom/opensource/commonsys/display` and
-  `vendor/qcom/opensource/commonsys-intf/display`).
-  **Next fix to try:** add those two namespaces to `namespace_imports` in
-  `extract-files.py` (and check FP6 for how it handles Wi-Fi Display), then
-  re-extract and build round 48.
+* Round 47: failed in Soong with 2 errors. Stock `libwfddisplayconfig`
+  (Wi-Fi Display) depends on `libdisplayconfig.system.qti` and
+  `vendor.qti.hardware.display.config-V16-ndk`, whose stock copies were
+  dropped; the source versions live in Soong namespaces the vendor modules
+  could not see. Fixed by giving `extract-files.py` the same
+  `namespace_imports` as the official FP6 tree: `hardware/qcom-caf/sm8650`,
+  `hardware/qcom-caf/wlan`, `vendor/qcom/opensource/commonsys/display`,
+  `vendor/qcom/opensource/commonsys-intf/display`,
+  `vendor/qcom/opensource/dataservices`.
+* Round 48 (latest): both round 47 errors gone. New single Soong error of the
+  same kind: stock `vendor/bin/cnss_diag` depends on `libwifi-hal-ctrl`, which
+  exists only in source namespaces (`hardware/qcom-caf/wlan/qcwcn` among
+  others). **Next fix to try:** add `'hardware/qcom-caf/wlan/qcwcn'` to
+  `namespace_imports` in `extract-files.py` (that namespace is already in
+  `PRODUCT_SOONG_NAMESPACES`), re-extract, build round 49.
 
 ---
 
@@ -349,4 +355,4 @@ display, Wi-Fi and thermal behave can only be checked on the phone (Phase 6).
 
 ---
 
-Latest build: round 47 — failed (2 namespace errors, see section 8). Log was `~/android/logs/build_47.log` on the old server.
+Latest build: round 48 — failed (1 namespace error, `cnss_diag` → `libwifi-hal-ctrl`; see section 8). Log was `~/android/logs/build_48.log` on the old server.

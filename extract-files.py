@@ -21,8 +21,16 @@ from extract_utils.main import (
     ExtractUtilsModule,
 )
 
+# Soong namespaces the generated vendor modules may link against: the
+# Qualcomm source HALs and interfaces (same list as the official LineageOS
+# volcano tree, Fairphone FP6).
 namespace_imports = [
     'device/oneplus/prado',
+    'hardware/qcom-caf/sm8650',
+    'hardware/qcom-caf/wlan',
+    'vendor/qcom/opensource/commonsys/display',
+    'vendor/qcom/opensource/commonsys-intf/display',
+    'vendor/qcom/opensource/dataservices',
 ]
 
 # Some stock libraries ship in more than one partition (e.g. system_ext and

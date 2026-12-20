@@ -1,0 +1,6 @@
+<!--
+    Device-level VINTF additions. The stock vendor HAL fragments
+    (vendor/etc/vintf/manifest/*.xml) are shipped with the blobs in Phase 3.
+-->
+<manifest version="1.0" type="device" target-level="8">
+</manifest>

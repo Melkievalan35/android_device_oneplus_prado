@@ -10,9 +10,9 @@ Last updated: 2026-12-22.
 
 ## 1. Status in one paragraph
 
-Phases 1–3 of the master plan are done. **Phase 4: the five boot images build**
-(`bootimage initbootimage vendorbootimage dtboimage recoveryimage`, round 55).
-A full ROM has not been built (`vendorimage` fails, see section 8). Nothing has ever been flashed to the phone.
+Phases 1–3 of the master plan are done. **Phase 4 is done: `mka bacon` builds a
+full OTA zip** (round 82, test keys), and the output checks against stock pass
+(section 8). Nothing has ever been flashed to the phone.
 SELinux is permissive in `BoardConfig.mk` (bring-up only; remove in Phase 7).
 
 ---
@@ -78,7 +78,9 @@ Note the kernel repo is checked out at `device/oneplus/prado-kernel`, **not**
 `kernel/oneplus/prado`: Lineage's `kernel.mk` treats `kernel/<vendor>/<device>`
 as kernel *source* and fails with "NO KERNEL CONFIG".
 
-The local manifest for all three is `docs/prado.xml`.
+The local manifest for all three is `docs/prado.xml`. It also pulls
+`hardware/oplus` and two OnePlusOSS repos (about 2 GB, shallow) into
+`kernel/oneplus/`, used only for kernel headers.
 
 ### Not on GitHub (would be lost with the server)
 
@@ -433,8 +435,7 @@ kernel uses 4K pages). `touch/` copies the upstream rc and xml: re-sync them
 with upstream. VERIFY ON DEVICE: supported gestures; high touch polling rate is
 off.
 
-**Open: `vendorimage` fails** (round 64): `ar_osal_shmem_db.c`:
-`'linux/msm_audio.h' file not found` (CAF audio kernel headers).
+The round 64 `vendorimage` failure (`linux/msm_audio.h` not found) is fixed; see below.
 
 ---
 
@@ -445,7 +446,7 @@ off.
   platform recovery, APEX and zygote variants.
 * `/my_product` paths and the system_dlkm count (60 is right): see the
   2026-12-22 offline notes above.
-* Still open from there: some shipped `.rc` files start programs we don't ship.
+* Programs that shipped `.rc` files start but we didn't ship: resolved, see below.
 
 ---
 
@@ -510,15 +511,40 @@ Dropped, program not in stock either: `wfdservice` (32-bit), `dcfd.rc`,
 Left alone: AOSP's own scripts that name 32-bit self-tests, `adbd` (in an APEX)
 and `traced_relay`.
 
+### Full ROM (round 82) and checks against stock
+
+Also fixed after the images built:
+
+* The stock stability APEX needs its SELinux types declared
+  (`sepolicy/vendor/`): the Bluetooth HAL calls `IOplusProject`. Stock also lets
+  that service use sysfs, the oplusreserve block device, tee, theia and
+  shutdown_detect; not added, so expect denials to sort out in Phase 7.
+* The engineer APEX is dropped: no shipped blob uses it.
+* The two `network_manifest_*.xml` links are relative `install_symlink`s
+  (`Android.bp`); absolute links break OTA packaging.
+
+| Check | Result |
+| :--- | :--- |
+| Dynamic partitions | 3,830,841,344 of 15,908,995,072 bytes in `qti_dynamic_partitions` |
+| Fixed-size images | boot, init_boot, vendor_boot, recovery, dtbo equal the stock image sizes |
+| `vbmeta*` images | 65,536 bytes; stock images are 12,288 / 4,096. VERIFY ON DEVICE that the partitions are at least 64 KiB |
+| OTA contents | 16 partitions, all OS or kernel; no firmware files |
+| AVB | chain locations and all rollback indices equal stock |
+| AVB flags | `vbmeta` has flags 3 (verification off, bring-up); stock has 0 |
+| VINTF | `check-vintf-all`: COMPATIBLE |
+| Kernel, DTB, DTBO payload | byte-identical to the stock prebuilts |
+
 ## 9. Next steps, in order
 
-1. Get `vendorimage odmimage` to build (msm_audio.h first).
-2. Full ROM build.
-3. Only with the owner's go-ahead: test on the phone (Phase 5/6). Read first:
-   `/sys/devices/soc0/soc_id`, `fastboot getvar partition-size:super`, UDFPS
-   position, whether NFC hardware exists.
-4. Phase 7: SELinux enforcing (remove `androidboot.selinux=permissive`).
+1. Only with the owner's go-ahead: test on the phone (Phase 5/6). Read first:
+   `/sys/devices/soc0/soc_id`, `fastboot getvar partition-size:super`, the
+   `vbmeta*` partition sizes, UDFPS position, whether NFC hardware exists.
+2. On the phone, check first: audio (kernel headers come from OnePlus's Android
+   16 source), camera and face unlock (several ELF checks are off), Bluetooth,
+   Wi-Fi Display.
+3. Phase 7: SELinux enforcing (remove `androidboot.selinux=permissive`), and
+   drop `--flags 3`.
 
 ---
 
-Latest build: round 58. Boot images and check-vintf-all pass. Tasks 1-7 done; next: `vendorimage`.
+Latest build: round 82, `mka bacon` passes.

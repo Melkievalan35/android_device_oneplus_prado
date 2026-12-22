@@ -7,4 +7,13 @@
   <project name="android_kernel_oneplus_prado" path="device/oneplus/prado-kernel" remote="prado" revision="main" />
   <project name="android_vendor_oneplus_prado" path="vendor/oneplus/prado" remote="prado" revision="main" />
   <project name="LineageOS/android_hardware_oplus" path="hardware/oplus" remote="github" revision="lineage-24.0" />
+
+  <!-- OnePlus's published source, used only to generate kernel UAPI headers.
+       The shipped kernel, DTB and DTBO stay the stock prebuilts. -->
+  <remote name="oneplusoss" fetch="https://github.com/OnePlusOSS" />
+  <project name="android_kernel_oneplus_sm7635" path="kernel/oneplus/sm7635" remote="oneplusoss" revision="oneplus/sm7635_b_16.0.0_nord_ce6" clone-depth="1" >
+    <!-- Keep Soong and make from reading the build files in both trees. -->
+    <linkfile src="Makefile" dest="kernel/oneplus/.find-ignore" />
+  </project>
+  <project name="android_kernel_modules_and_devicetree_oneplus_sm7635" path="kernel/oneplus/sm7635-modules" remote="oneplusoss" revision="oneplus/sm7635_b_16.0.0_nord_ce6" clone-depth="1" />
 </manifest>

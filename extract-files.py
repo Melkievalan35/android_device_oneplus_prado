@@ -209,6 +209,54 @@ blob_fixups: blob_fixups_user_type = {
         'android.hardware.graphics.allocator-V1-ndk.so',
         'android.hardware.graphics.allocator-V2-ndk.so',
     ),
+    # Stock takes these from its Android 14 VNDK; LineageOS's shims supply the
+    # symbols that the current libraries no longer export.
+    (
+        'vendor/bin/qcc-vendor',
+        'vendor/bin/qms',
+        'vendor/bin/xtra-daemon',
+        'vendor/lib64/libcne.so',
+        'vendor/lib64/libqcc_sdk.so',
+        'vendor/lib64/libqms_client.so',
+    ): blob_fixup().add_needed('libbinder_shim.so'),
+    'vendor/lib64/vendor.libdpmframework.so': blob_fixup()
+    .add_needed('libbinder_shim.so')
+    .add_needed('libhidlbase_shim.so'),
+    (
+        'odm/lib64/vendor.oplus.hardware.virtual_device.camera.manager@1.0-impl.so',
+        'vendor/lib64/libcwb_qcom_aidl.so',
+    ): blob_fixup().add_needed('libui_shim.so'),
+    'vendor/lib64/libqcodec2_core.so': blob_fixup().add_needed('libcodec2_shim.so'),
+    'odm/bin/hw/vendor-oplus-hardware-performance-V1-service': blob_fixup()
+    .add_needed('libprocessgroup_shim.so'),
+    # Stock's TensorFlow Lite has the XNNPack delegate that libVoiceSdk needs and
+    # the source build does not, so it ships beside the source one.
+    'vendor/lib64/libtensorflowlite_c_stock.so': blob_fixup().fix_soname(),
+    'vendor/lib64/libVoiceSdk.so': blob_fixup().replace_needed(
+        'libtensorflowlite_c.so',
+        'libtensorflowlite_c_stock.so',
+    ),
+    # Stock init skips these bad lines at run time, but the build's
+    # host_init_verifier rejects the file. Remove only what init ignores.
+    (
+        'odm/etc/init/init.network.rc',
+        'odm/etc/init/occe_create.rc',
+    ): blob_fixup().regex_replace(r'(?ms)^[ \t]*/\*.*?\*/[ \t\r]*$\n?', ''),
+    # The shell "if" is not init syntax, and its body is for another SoC (SM6450).
+    'odm/etc/init/vendor.oplus.hardware.cryptoeng@1.0-service_FDE.rc': blob_fixup()
+    .regex_replace(r'(?ms)^[ \t]+if \[.*?^[ \t]+fi[ \t]*$\n?', ''),
+    # HIDL names unknown to the verifier; only used to start these on demand.
+    (
+        'odm/etc/init/virtualcameraprovider.rc',
+        'vendor/etc/init/vendor.qti.hardware.wifi.wifilearner@1.0-service.rc',
+    ): blob_fixup().regex_replace(r'(?m)^[ \t]+interface [^ \n]+@\d\.\d::.*\n', ''),
+    # Services without "user" already run as root; say so.
+    'odm/etc/init/vendor-oplus-hardware-transfer@1.0-service.rc': blob_fixup()
+    .regex_replace(r'(?m)^(service .*)$', r'\1\n    user root'),
+    'vendor/etc/init/nicmd.rc': blob_fixup()
+    .regex_replace(r'(?m)^(service .*)$', r'\1\n    user root'),
+    'vendor/etc/init/vendor.dpmd.rc': blob_fixup()
+    .regex_replace(r'(?m)^(service .*)$', r'\1\n    user root'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(

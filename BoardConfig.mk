@@ -113,7 +113,19 @@ BOARD_INIT_BOOT_HEADER_VERSION := 4
 BOARD_MKBOOTIMG_INIT_ARGS += --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
 
 TARGET_KERNEL_VERSION := 6.1
+
+TARGET_FS_CONFIG_GEN := $(DEVICE_PATH)/configs/config.fs
+
+# Stock ships ELF-format data under lib64 (odm/lib64/sr_models.bin,
+# sr_ref_models.bin, libAncHumanRetain.so). They are copied unchanged.
+BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 TARGET_PREBUILT_KERNEL := $(KERNEL_PREBUILT_DIR)/Image
+
+# The HALs need kernel UAPI headers. TARGET_KERNEL_SOURCE only generates them
+# (see kernel-headers/Makefile); the stock Image above is what ships.
+TARGET_KERNEL_SOURCE := $(DEVICE_PATH)/kernel-headers
+TARGET_KERNEL_CONFIG := gki_defconfig
+TARGET_FORCE_PREBUILT_KERNEL := true
 
 # DTB: header v4 puts it in vendor_boot (never in the GKI boot.img).
 # dtbs/00..07.dtb concatenate byte-for-byte to the stock vendor_boot DTB.

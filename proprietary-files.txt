@@ -389,10 +389,10 @@ odm/lib64/libarcsoft_hdr_couple_api.so
 odm/lib64/libarcsoft_hdr_denoise_api.so
 odm/lib64/libarcsoft_high_dynamic_range.so
 odm/lib64/libarcsoft_high_dynamic_range_couple.so
-odm/lib64/libarcsoft_high_dynamic_range_v4.so
+odm/lib64/libarcsoft_high_dynamic_range_v4.so;DISABLE_CHECKELF
 odm/lib64/libarcsoft_lensstaindetection.so
-odm/lib64/libarcsoft_long_exposure_capture.so
-odm/lib64/libarcsoft_long_exposure_preview.so
+odm/lib64/libarcsoft_long_exposure_capture.so;DISABLE_CHECKELF
+odm/lib64/libarcsoft_long_exposure_preview.so;DISABLE_CHECKELF
 odm/lib64/libarcsoft_low_light_hdr.so
 odm/lib64/libarcsoft_merge_hdr_denoise_api.so
 odm/lib64/libarcsoft_portrait_super_night_raw.so
@@ -413,7 +413,7 @@ odm/lib64/libarcsoft_turbo_hdr_raw.so
 odm/lib64/libarcsoft_turbo_hdr_raw_front.so
 odm/lib64/libarcsoft_turbo_raw.so
 odm/lib64/libarcsoft_ultra_high_dynamic_range.so
-odm/lib64/libarcsoft_videoautozoom.so
+odm/lib64/libarcsoft_videoautozoom.so;DISABLE_CHECKELF
 odm/lib64/libextensionlayer.so
 odm/lib64/libhwconfigurationutil.so;MODULE_SUFFIX=_odm
 odm/lib64/libmpbase.so
@@ -1689,11 +1689,11 @@ vendor/etc/seccomp_policy/vendor.qti.hardware.dsp.policy
 vendor/lib64/vendor.qti.hardware.dsp@1.0.so
 
 # Face
-odm/bin/hw/vendor.oplus.hardware.biometrics.face@1.0-service_uff
+odm/bin/hw/vendor.oplus.hardware.biometrics.face@1.0-service_uff;DISABLE_CHECKELF
 odm/etc/init/vendor.oplus.hardware.biometrics.face@1.0-service.rc
 odm/lib64/libolc_vnd.so;MODULE_SUFFIX=_odm
 odm/lib64/liboplus-uah-client.so
-odm/lib64/libstfaceunlockocl_uff.so
+odm/lib64/libstfaceunlockocl_uff.so;DISABLE_CHECKELF
 odm/lib64/vendor.oplus.hardware.commondcs-V1-ndk.so
 odm/lib64/vendor.oplus.hardware.olc2-V3-ndk.so;MODULE_SUFFIX=_odm
 odm/lib64/vendor.oplus.hardware.performance-V1-ndk.so
@@ -2555,7 +2555,7 @@ system_ext/lib64/com.qualcomm.qti.uceservice@2.0.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/com.qualcomm.qti.uceservice@2.1.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/com.qualcomm.qti.uceservice@2.2.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/com.qualcomm.qti.uceservice@2.3.so;MODULE_SUFFIX=_system_ext
-system_ext/lib64/lib-imsvideocodec.so
+system_ext/lib64/lib-imsvideocodec.so;DISABLE_CHECKELF
 system_ext/lib64/lib-imsvt.so
 system_ext/lib64/lib-imsvtextutils.so
 system_ext/lib64/lib-imsvtutils.so
@@ -3882,7 +3882,7 @@ system_ext/lib64/libmmosal.so
 system_ext/lib64/libmmrtpdecoder.so
 system_ext/lib64/libmmrtpencoder.so
 system_ext/lib64/libsigmautils.so
-system_ext/lib64/libwfdclient.so
+system_ext/lib64/libwfdclient.so;DISABLE_CHECKELF
 system_ext/lib64/libwfdcommonutils.so
 system_ext/lib64/libwfdconfigutils.so
 system_ext/lib64/libwfddisplayconfig.so
@@ -4270,7 +4270,6 @@ odm/etc/charge.cfg
 odm/etc/com.oplus.nfc_feature_pn560.xml
 odm/etc/custom_power.cfg
 odm/etc/default.cfg
-odm/etc/feature_empty.xml
 odm/etc/fingerprint.json
 odm/etc/flags.prop
 odm/etc/ftm_mixer_paths.xml
@@ -4698,8 +4697,8 @@ odm/firmware/ringtone_Sun_glittering_RTP_236_166Hz.bin
 odm/firmware/ringtone_Sun_glittering_RTP_236_174Hz.bin
 odm/firmware/ringtone_Sun_glittering_RTP_236_178Hz.bin
 odm/lib/libDeVIS.so
-odm/lib/libEIS.so
-odm/lib/libOGLManager.so
+odm/lib/libEIS.so;DISABLE_CHECKELF
+odm/lib/libOGLManager.so;DISABLE_CHECKELF
 odm/lib/libhyperlapse.so
 odm/lib/libmsnativefilter.so
 odm/lib/libpn553_fw.so
@@ -4713,7 +4712,7 @@ odm/lib64/aiframe/libQnnHtpPrepare.so;MODULE_SUFFIX=_aiframe
 odm/lib64/aiframe/libQnnHtpV73Stub.so;MODULE_SUFFIX=_aiframe
 odm/lib64/aiframe/libQnnSystem.so;MODULE_SUFFIX=_aiframe
 odm/lib64/aiframe/libaiboost_litert.so
-odm/lib64/aiframe/libaiboost_qnn_external_delegate.so
+odm/lib64/aiframe/libaiboost_qnn_external_delegate.so;DISABLE_CHECKELF
 odm/lib64/aiframe/libqcom_llm.so
 odm/lib64/aiframe/libtransformer_lite.so
 odm/lib64/jcos_nq_client.so
@@ -4726,7 +4725,7 @@ odm/lib64/libAncFilter.so
 odm/lib64/libAncHumVideoBase.so
 odm/lib64/libAncHumanDoubleExposure.so
 odm/lib64/libAncHumanRetain.so;MAKE_COPY_RULE_ONLY
-odm/lib64/libAncHumanSegFigureFusion.so
+odm/lib64/libAncHumanSegFigureFusion.so;DISABLE_CHECKELF
 odm/lib64/libAncSegmentSdk.so
 odm/lib64/libBokehPre.so
 odm/lib64/libCOppLceTonemapAPI.so
@@ -4734,7 +4733,7 @@ odm/lib64/libCS.so
 odm/lib64/libCaptureBokeh.so
 odm/lib64/libDeVIS.so
 odm/lib64/libDocRectification.so
-odm/lib64/libEIS.so
+odm/lib64/libEIS.so;DISABLE_CHECKELF
 odm/lib64/libFDClite.so
 odm/lib64/libFaceBeautyCap.so
 odm/lib64/libFaceBeautyJni.so
@@ -4742,14 +4741,14 @@ odm/lib64/libFaceBeautyPre.so
 odm/lib64/libFaceDistortionCorrection.so
 odm/lib64/libFilterWrapper.so
 odm/lib64/libHDRDetection.so
-odm/lib64/libImageWarpMask.so
+odm/lib64/libImageWarpMask.so;DISABLE_CHECKELF
 odm/lib64/libMetaSDK.so
 odm/lib64/libODNN.so
-odm/lib64/libOGLManager.so
+odm/lib64/libOGLManager.so;DISABLE_CHECKELF
 odm/lib64/libOPAlgoCamAIBeautyBodyDetection.so
-odm/lib64/libOPAlgoCamAiBeautyFaceRetouchCn.so
-odm/lib64/libOPAlgoCamAiUnifySkin.so
-odm/lib64/libOPAlgoCamFaceBeautyCap.so
+odm/lib64/libOPAlgoCamAiBeautyFaceRetouchCn.so;DISABLE_CHECKELF
+odm/lib64/libOPAlgoCamAiUnifySkin.so;DISABLE_CHECKELF
+odm/lib64/libOPAlgoCamFaceBeautyCap.so;DISABLE_CHECKELF
 odm/lib64/libOPAlgoCamGroupClassifier.so
 odm/lib64/libOPAlgoCamSinglePortrait.so
 odm/lib64/libOPLUSMotionDetection.so
@@ -4795,7 +4794,7 @@ odm/lib64/libaiseg.so
 odm/lib64/libalCFR.so
 odm/lib64/libalog.so
 odm/lib64/libalogencrypt.so
-odm/lib64/libancbase_rt_fusion.so
+odm/lib64/libancbase_rt_fusion.so;DISABLE_CHECKELF
 odm/lib64/libancbase_segment.so
 odm/lib64/libapsexif.so
 odm/lib64/libapsjpeg.so
@@ -4991,7 +4990,6 @@ vendor/bin/fmfactorytestserver
 vendor/bin/ftmdaemon
 vendor/bin/get_sleep_info
 vendor/bin/gpu_counter_producer;MODULE_SUFFIX=_vendor
-vendor/bin/hal_proxy_daemon
 vendor/bin/hdcp1prov
 vendor/bin/hdcp2p2prov
 vendor/bin/ims-dataservice-daemon
@@ -5028,7 +5026,6 @@ vendor/bin/qttestservice
 vendor/bin/qwesd
 vendor/bin/rpmbClient
 vendor/bin/shsusrd
-vendor/bin/sigma_dut
 vendor/bin/smcinvoke_example
 vendor/bin/smcinvoke_skeleton
 vendor/bin/smcinvoke_skeleton_cpp
@@ -5465,6 +5462,7 @@ vendor/lib64/libril-qc-radioconfig.so
 vendor/lib64/librpmb.so
 vendor/lib64/libsdm-colormgr-algo.so
 vendor/lib64/libsdsprpc.so
+vendor/lib64/libtensorflowlite_c.so:vendor/lib64/libtensorflowlite_c_stock.so
 vendor/lib64/libsfeShiftExtrapolation.so
 vendor/lib64/libsi.so
 vendor/lib64/libsilkyscrolls.so

@@ -10,9 +10,11 @@ VENDOR_DLKM_DIR="/vendor_dlkm/lib/modules"
 
 MODPROBE="/vendor/bin/modprobe"
 
+# The build installs these modules directly in lib/modules; stock uses a
+# lib/modules/<kernel version> folder, so the paths here differ from stock.
 for dir in ${SYSTEM_DLKM_DIR} ;
 do
-	if [ ! -e ${dir}/*/modules.load ]; then
+	if [ ! -e ${dir}/modules.load ]; then
 		continue
 	fi
 	if [ -e ${VENDOR_DLKM_DIR}/system_dlkm.modules.blocklist ] && grep -q blocklist ${VENDOR_DLKM_DIR}/system_dlkm.modules.blocklist; then
@@ -23,15 +25,15 @@ do
 	fi
 	# Filter out modules in blocklist - we would see unnecessary errors otherwise
 	# disable kernel origin zram or zsmalloc module and using hybridzram instead.
-	load_modules=$(cat ${dir}/*/modules.load | grep -w -v ${blocklist_expr}  -e "zram" -e "zsmalloc")
+	load_modules=$(cat ${dir}/modules.load | grep -w -v ${blocklist_expr}  -e "zram" -e "zsmalloc")
 	first_module=$(echo ${load_modules} | cut -d " " -f1)
 	other_modules=$(echo ${load_modules} | cut -d " " -f2-)
-	if ! ${MODPROBE} -b -s -d ${dir}/*/ -a ${first_module} > /dev/null ; then
+	if ! ${MODPROBE} -b -s -d ${dir} -a ${first_module} > /dev/null ; then
 		continue
 	fi
 	# load modules individually in case one of them fails to init
 	for module in ${other_modules}; do
-		( ${MODPROBE} -b -s -d ${dir}/*/ -a ${module} > /dev/null ) &
+		( ${MODPROBE} -b -s -d ${dir} -a ${module} > /dev/null ) &
 	done
 
 	wait

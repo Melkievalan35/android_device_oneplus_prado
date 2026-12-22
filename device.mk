@@ -287,3 +287,7 @@ PRODUCT_PACKAGES += $(strip $(shell cat $(LOCAL_PATH)/vendor-from-source.txt))
 
 # Proprietary files
 $(call inherit-product, vendor/oneplus/prado/prado-vendor.mk)
+
+# Stock declares hardware_keystore version 300.
+PRODUCT_PACKAGES += \
+    android.hardware.hardware_keystore_V3.xml

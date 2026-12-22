@@ -10,16 +10,10 @@ Last updated: 2026-12-22.
 
 ## 1. Status in one paragraph
 
-Phases 1–3 of the master plan are done (firmware unpacked and audited, device
-tree written, LineageOS 24.0 synced, blobs extracted into the vendor repo).
-**Phase 4 is in progress: the boot images do not build yet.** The build gets
-through Soong analysis of most modules; the last work moved 163 Qualcomm HAL
-files from stock blobs to CAF source builds (the LineageOS way) because stock
-copies and source modules were fighting over the same install paths. Nothing has
-ever been flashed to the phone. SELinux is permissive in `BoardConfig.mk`
-(bring-up only; must be removed in Phase 7).
-
-See section 8 for the exact build round the last session reached.
+Phases 1–3 of the master plan are done. **Phase 4: the five boot images build**
+(`bootimage initbootimage vendorbootimage dtboimage recoveryimage`, round 55).
+A full ROM has not been built. Nothing has ever been flashed to the phone.
+SELinux is permissive in `BoardConfig.mk` (bring-up only; remove in Phase 7).
 
 ---
 
@@ -378,28 +372,43 @@ These changes are committed but **untested in a build**:
 
 Not started: tasks 4 (VINTF), 5 (overlays, configs) and 6 (touch).
 
+### 2026-12-22: rounds 49-55, boot images pass
+
+Fixed, one per round: graphics.allocator V1 blobs patched to V2
+(`extract-files.py`); stock files clashing with source install rules dropped
+(4 VINTF fragments, audio_effects.xml, sensors and vndservicemanager rc, mkshrc,
+charger images, linker.config.pb); Bluetooth audio v3 and power v4 declarations
+moved to `manifest.xml`; hardware_keystore 300 taken from AOSP's V3 xml; two
+madvise sysprops removed from `system.prop`.
+
+Checked against stock: kernel, DTB and the DTBO payload byte-identical, header
+versions and cmdline equal, rollback indices equal. `libwifi-hal-ctrl` is
+installed. OS version/patch level in image headers are the build's (17, 2026-12).
+Images are signed with test keys.
+
+Open: stock sets `dalvik.vm.madvise.{odex,vdex}file.size=0`; the platform value
+(104857600) now applies.
+
+### Build notes
+
+* Run the build from a clean shell (`bash --noprofile --norc`): a shell that
+  wraps `grep` breaks `lunch`. Unset `USE_RBE` if there is no RBE service.
+* If `repo sync` is interrupted, a project can be left half checked out:
+  `git -C <project> reset --hard HEAD`, then `command repo sync -l`.
+
 ---
 
 ## 9. Next steps, in order
 
-1. Get `mka bootimage initbootimage vendorbootimage dtboimage recoveryimage`
-   to pass. Fix the first fatal error each round, re-extract, rebuild.
-2. Before calling Phase 4 done, check what the build would install:
-   * no init service name defined twice across all installed `.rc` files
-     (a stock `.rc` plus a source `.rc` for the same service builds fine but
-     breaks boot);
-   * the merged VINTF manifest has no duplicate HAL instances and passes
-     `checkvintf`.
-3. Verify the images against stock: header versions, sizes, kernel / DTB /
-   DTBO byte-identical, cmdline and bootconfig, AVB chain locations and
-   rollback indices from section 2.
-4. Commit device + vendor repos and push.
-5. Only with the owner's go-ahead: test on the phone (Phase 5/6). Read on the
-   phone first: `/sys/devices/soc0/soc_id`, `fastboot getvar
-   partition-size:super` (the super size in `BoardConfig.mk` is derived),
-   UDFPS position, whether NFC hardware exists.
-6. Phase 7: SELinux enforcing (remove `androidboot.selinux=permissive`).
+1. Tasks 4 (VINTF, checkvintf), 5 (overlays, configs), 6 (touch; add
+   `hardware/oplus` to the local manifest).
+2. Full ROM build. Check installed `.rc` files (source and stock) for duplicate
+   service names.
+3. Only with the owner's go-ahead: test on the phone (Phase 5/6). Read first:
+   `/sys/devices/soc0/soc_id`, `fastboot getvar partition-size:super`, UDFPS
+   position, whether NFC hardware exists.
+4. Phase 7: SELinux enforcing (remove `androidboot.selinux=permissive`).
 
 ---
 
-Latest build: round 48, failed on the old server. Next: get the googlesource cookie, sync, re-extract, run round 49.
+Latest build: round 55, all five boot images pass. Next: task 4.

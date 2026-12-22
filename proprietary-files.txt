@@ -134,7 +134,6 @@ vendor/lib64/soundfx/libquasar.so
 vendor/lib64/soundfx/libshoebox.so
 
 # Audio configs
-system/etc/audio_effects.xml
 odm/etc/audio/audiox_param/HP_COMMON.bin
 odm/etc/audio/audiox_param/HP_GAME1.bin
 odm/etc/audio/audiox_param/HP_GAME2.bin
@@ -2659,7 +2658,6 @@ vendor/lib64/vendor.qti.esepowermanager@1.0.so
 
 # Security
 vendor/bin/hw/android.hardware.security.keymint-service-qti
-vendor/etc/permissions/android.hardware.hardware_keystore.xml
 vendor/etc/init/android.hardware.security.keymint-service-qti.rc
 vendor/etc/vintf/manifest/android.hardware.security.keymint-service-qti.xml
 vendor/lib64/libqtikeymint.so
@@ -2671,7 +2669,6 @@ odm/lib64/vendor.oplus.hardware.oplusSensor-V1-ndk.so
 vendor/bin/hw/vendor.qti.hardware.sensorscalibrate-service
 vendor/bin/sensors.qti
 vendor/bin/sscrpcd
-vendor/etc/init/android.hardware.sensors-service-multihal.rc
 vendor/etc/init/vendor.qti.hardware.sensorscalibrate-service.rc
 vendor/etc/vintf/manifest/vendor.qti.hardware.sensorscalibrate.xml
 vendor/lib64/libcwb_client_vendor.so
@@ -5101,7 +5098,6 @@ vendor/etc/init/vendor.qti.smp2p.rc
 vendor/etc/init/vendor.sensors.qti.rc
 vendor/etc/init/vendor.sensors.sscrpcd.rc
 vendor/etc/init/vmmgr.rc
-vendor/etc/init/vndservicemanager.rc
 vendor/etc/lm/prekill/prekill_2GB.data
 vendor/etc/lm/prekill/prekill_4GB.data
 vendor/etc/lm/prekill/prekill_6GB.data
@@ -5122,8 +5118,6 @@ vendor/etc/models/acd/environment.eai
 vendor/etc/models/acd/event.eai
 vendor/etc/models/acd/music.eai
 vendor/etc/models/acd/speech.eai
-vendor/etc/res/images/default/charger/battery_fail.png
-vendor/etc/res/images/default/charger/battery_scale.png
 vendor/etc/seccomp_policy/c2audio.vendor.base-arm.policy
 vendor/etc/seccomp_policy/c2audio.vendor.base-arm64.policy
 vendor/etc/seccomp_policy/c2audio.vendor.ext-arm.policy
@@ -5149,7 +5143,6 @@ vendor/etc/ssg/ta_config.json
 vendor/etc/ssg/tz_whitelist.json
 vendor/etc/vintf/manifest/ImsRtpService-aidl.xml
 vendor/etc/vintf/manifest/atfwd-saidl.xml
-vendor/etc/vintf/manifest/bluetooth_audio.xml
 vendor/etc/vintf/manifest/bttpi-saidl.xml
 vendor/etc/vintf/manifest/c2_manifest_vendor_audio.xml
 vendor/etc/vintf/manifest/datafactoryservice-saidl.xml
@@ -5157,16 +5150,13 @@ vendor/etc/vintf/manifest/deviceinfo-saidl.xml
 vendor/etc/vintf/manifest/dpm-saidl.xml
 vendor/etc/vintf/manifest/imsdcservice-saidl.xml
 vendor/etc/vintf/manifest/manifest_identity_credential.xml
-vendor/etc/vintf/manifest/manifest_non_qmaa.xml
 vendor/etc/vintf/manifest/manifest_non_qmaa_extn.xml
 vendor/etc/vintf/manifest/mwqem-saidl.xml
-vendor/etc/vintf/manifest/power.xml
 vendor/etc/vintf/manifest/qms-saidl.xml
 vendor/etc/vintf/manifest/vendor.qti.camera.offlinecamera-impl.xml
 vendor/etc/vintf/manifest/vendor.qti.camera.postproc-impl.xml
 vendor/etc/vintf/manifest/vendor.qti.diag.hal.service.xml
 vendor/etc/vintf/manifest/vendor.qti.hardware.lights.service.xml
-vendor/etc/vintf/manifest/vendor.qti.hardware.tetheroffload.service.xml
 vendor/etc/vintf/manifest_volcano.xml
 vendor/etc/2024-08-20_platform_RSA_SM7635_license_6bba4e2e-1118-4182-a4f9-b5d14460d8f9.pfm
 vendor/etc/2024-11-05_platform_RSA_SM6650_license_aecd1db6-677b-4bf3-8948-7992b7cdfb3e.pfm
@@ -5197,10 +5187,8 @@ vendor/etc/gnss_antenna_info.conf
 vendor/etc/gpfspath_oem_config.xml
 vendor/etc/hal_uuid_map_config.xml
 vendor/etc/init.qti.fm.sh
-vendor/etc/linker.config.pb
 vendor/etc/mem_logger_config.xml
 vendor/etc/microphone_characteristics.xml
-vendor/etc/mkshrc
 vendor/etc/oplus_Widevine_licenses.pfm
 vendor/etc/oplus_avb.pubkey
 vendor/etc/public.libraries.txt

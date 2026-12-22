@@ -1,0 +1,26 @@
+/*
+ * SPDX-FileCopyrightText: 2025 The LineageOS Project
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+// VERIFY ON DEVICE: the stock dump does not list the gestures this panel
+// supports; this is the common hardware/oplus set.
+
+#pragma once
+
+#include "TouchscreenGesture.h"
+
+namespace aidl {
+namespace vendor {
+namespace lineage {
+namespace touch {
+
+const int TouchscreenGesture::kSupportedGestures = makeBitField(
+        kGestureUpVee, kGestureDownVee, kGestureLeftVee, kGestureRightVee, kGestureCircle,
+        kGestureDoubleSwipe, kGestureLeftToRight, kGestureRightToLeft, kGestureUpToDown,
+        kGestureDownToUp, kGestureM, kGestureW, kGestureSingleTap, kGestureS);
+
+}  // namespace touch
+}  // namespace lineage
+}  // namespace vendor
+}  // namespace aidl

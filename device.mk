@@ -27,6 +27,8 @@ $(call inherit-product, hardware/qcom-caf/common/common.mk)
 # the device launched with Android 16 (odm ro.product.first_api_level=36).
 BOARD_SHIPPING_API_LEVEL := 34
 PRODUCT_SHIPPING_API_LEVEL := 36
+# The stock kernel uses 4K pages and many stock blobs are only 4K-aligned.
+PRODUCT_CHECK_PREBUILT_MAX_PAGE_SIZE := false
 
 # A/B
 AB_OTA_POSTINSTALL_CONFIG += \
@@ -305,3 +307,12 @@ PRODUCT_PACKAGES += \
 
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
+
+# Touch: talk to the stock OplusTouch HAL. High touch polling rate stays off
+# until checked on the phone.
+# Do not add hardware/oplus to PRODUCT_SOONG_NAMESPACES: its AIDL libraries clash
+# with the stock ones. touch/Android.bp installs the HAL from there.
+$(call soong_config_set,OPLUS_LINEAGE_TOUCH_HAL,INCLUDE_DIR,$(LOCAL_PATH)/touch)
+$(call soong_config_set_bool,OPLUS_LINEAGE_TOUCH_HAL,USE_OPLUSTOUCH,true)
+$(call soong_config_set_bool,OPLUS_LINEAGE_TOUCH_HAL,ENABLE_HTPR,false)
+PRODUCT_PACKAGES += vendor.lineage.touch-service.oplus

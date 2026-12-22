@@ -423,10 +423,24 @@ UDFPS X/Y/R are not in the dump, so `config_udfps_sensor_props` is unset.
 
 ---
 
+### Task 6: touch, done (round 65)
+
+`touch/` installs `vendor.lineage.touch-service.oplus` as a prebuilt from the
+`hardware/oplus` build, without exporting that namespace (37 of its AIDL libs
+clash with stock ones with different hashes). It uses the stock `touch-V2-ndk`.
+`PRODUCT_CHECK_PREBUILT_MAX_PAGE_SIZE := false` (stock blobs are 4K-aligned,
+kernel uses 4K pages). `touch/` copies the upstream rc and xml: re-sync them
+with upstream. VERIFY ON DEVICE: supported gestures; high touch polling rate is
+off.
+
+**Open: `vendorimage` fails** (round 64): `ar_osal_shmem_db.c`:
+`'linux/msm_audio.h' file not found` (CAF audio kernel headers).
+
+---
+
 ## 9. Next steps, in order
 
-1. Task 6 (touch; add
-   `hardware/oplus` to the local manifest).
+1. Get `vendorimage odmimage` to build (msm_audio.h first).
 2. Full ROM build. Check installed `.rc` files (source and stock) for duplicate
    service names.
 3. Only with the owner's go-ahead: test on the phone (Phase 5/6). Read first:
@@ -436,4 +450,4 @@ UDFPS X/Y/R are not in the dump, so `config_udfps_sensor_props` is unset.
 
 ---
 
-Latest build: round 58. Boot images and check-vintf-all pass. Next: task 6.
+Latest build: round 58. Boot images and check-vintf-all pass. Next: task 7.

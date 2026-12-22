@@ -1,0 +1,29 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Installs the touch HAL built in hardware/oplus. That namespace is not in
+// PRODUCT_SOONG_NAMESPACES because its reverse-engineered AIDL libraries share
+// names with the stock ones. At runtime the HAL uses the stock touch-V2-ndk
+// (same methods and vtable order as the hardware/oplus interface).
+cc_prebuilt_binary {
+    name: "vendor.lineage.touch-service.oplus",
+    vendor: true,
+    relative_install_path: "hw",
+    srcs: ["//hardware/oplus:vendor.lineage.touch-service.oplus"],
+    init_rc: ["vendor.lineage.touch-service.oplus.rc"],
+    vintf_fragments: ["vendor.lineage.touch-service.oplus-tg.xml"],
+    shared_libs: [
+        "libbase",
+        "liblog",
+        "libbinder_ndk",
+        "libutils",
+        "libc++",
+        "libc",
+        "libm",
+        "libdl",
+        "vendor.lineage.touch-V1-ndk",
+        "vendor.oplus.hardware.touch-V2-ndk",
+    ],
+}

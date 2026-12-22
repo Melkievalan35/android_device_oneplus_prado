@@ -4969,7 +4969,6 @@ vendor/bin/athdiag
 vendor/bin/audiodsd2pcmtest
 vendor/bin/audioflacapp
 vendor/bin/cnss_cli
-vendor/bin/cnss_diag
 vendor/bin/ctrlapp_dut
 vendor/bin/debug-diag
 vendor/bin/diag-router

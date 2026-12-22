@@ -118,22 +118,12 @@ ro.hardware.vulkan=[TBD - adreno]
 
 ---
 
-## 3. ServerHive SSH & Claude Code Workspace Setup
+## 3. Build Server & Claude Code Workspace Setup
 
-### 3.1 SSH Multiplexing (`~/.ssh/config`)
-```sshconfig
-Host serverhive
-    HostName waffle.serverhive.in
-    User flying554
-    IdentityFile ~/.ssh/id_ed25519
-    ControlMaster auto
-    ControlPath ~/.ssh/sockets/%r@%h-%p
-    ControlPersist 600
-    ServerAliveInterval 60
-    ServerAliveCountMax 5
-```
+### 3.1 Server access
+Server access details are kept out of this public repository.
 
-### 3.2 Directory Layout on ServerHive
+### 3.2 Directory Layout
 ```text
 ~/android/
 ├── firmware_dump/                  # Extracted ColorOS 17 partitions + inventory.md + arb_avb_report.txt
@@ -147,7 +137,6 @@ Host serverhive
 
 ### 3.3 Launch Claude Code in `tmux`
 ```bash
-ssh serverhive
 tmux new -s ce6-dt
 mkdir -p ~/android/rom/device/oneplus/OP6505L1 ~/android/firmware_dump ~/android/logs
 cd ~/android/rom/device/oneplus/OP6505L1

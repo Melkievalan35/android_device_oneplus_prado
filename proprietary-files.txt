@@ -2343,12 +2343,7 @@ vendor/etc/pwr/PowerFeatureConfig.xml
 vendor/etc/pwr/VideoPowerOptFeature.xml
 
 # QCC
-system_ext/etc/init/vendor.qti.hardware.qccsyshal@1.2-service.rc
 system_ext/lib64/libqcc_file_agent_sys.so
-system_ext/lib64/vendor.qti.hardware.qccsyshal@1.0.so;MODULE_SUFFIX=_system_ext
-system_ext/lib64/vendor.qti.hardware.qccsyshal@1.1.so;MODULE_SUFFIX=_system_ext
-system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2-halimpl.so
-system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/vendor.qti.hardware.qccvndhal@1.0.so
 system_ext/lib64/vendor.qti.qccvndhal_aidl-V1-ndk.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/vendor.qti.qccvndhal_aidl-V2-ndk.so
@@ -2396,7 +2391,6 @@ odm/lib64/vendor.oplus.hardware.esim-V1-ndk.so
 odm/lib64/vendor.oplus.hardware.radio@1.0.so
 product/lib64/vendor.qti.hardware.radio.qcrilhook@1.0.so;MODULE_SUFFIX=_product
 system_ext/app/QtiTelephonyService/QtiTelephonyService.apk
-system_ext/etc/init/datafree.rc
 system_ext/lib64/vendor.qti.hardware.embmssl@1.0.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/vendor.qti.hardware.embmssl@1.1.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/vendor.qti.hardware.embmsslaidl-V2-ndk.so
@@ -3874,6 +3868,11 @@ vendor/etc/wifi/wpa_supplicant_overlay.conf
 
 # Wi-Fi Display
 system_ext/etc/init/wfdservice.rc
+system_ext/bin/wfdservice64
+system_ext/lib64/libwfdservice.so
+system_ext/lib64/libwfdavenhancements.so
+system_ext/lib64/libwfdmmsrc_system.so
+system_ext/lib64/vendor.qti.hardware.wifidisplaysession_aidl-V2-ndk.so
 system_ext/lib64/libmmosal.so
 system_ext/lib64/libmmrtpdecoder.so
 system_ext/lib64/libmmrtpencoder.so
@@ -4040,8 +4039,8 @@ odm/etc/init/init.network.rc
 odm/etc/init/init.omcf.rc
 odm/etc/init/init.oplus.bt.rc
 odm/etc/init/init.oplus.mm.rc
+odm/bin/init.oplus.mm-vnd.sh
 odm/etc/init/init.oplus.sensor.rc
-odm/etc/init/init.oplus.storage.io_metrics.rc
 odm/etc/init/init.oppo.reserve.rc
 odm/etc/init/init.touchDaemon.rc
 odm/etc/init/init.vendor.oplus.connectivity.rc
@@ -4052,6 +4051,7 @@ odm/etc/init/nfc-service-nxp.rc
 odm/etc/init/occe_create.rc
 odm/etc/init/oplus_kohashprocess_vendor.rc
 odm/etc/init/oplus_performance.rc
+odm/bin/oplus_performance.sh
 odm/etc/init/subsys_daemon.rc
 odm/etc/init/vendor-oplus-hardware-misc-V1-service.rc
 odm/etc/init/vendor-oplus-hardware-performance-V1-service.rc
@@ -5048,7 +5048,6 @@ vendor/etc/displayconfig/display_id_4630946614210407555.xml
 vendor/etc/displayconfig/display_id_4630946994637926275.xml
 vendor/etc/displayconfig/display_id_4630947039571902850.xml
 vendor/etc/dpm_vndr/vendor.dpm.conf
-vendor/etc/init/dcfd.rc
 vendor/etc/init/diagcommd.rc
 vendor/etc/init/dlsc.rc
 vendor/etc/init/feature_enabler_client.rc
@@ -5057,7 +5056,6 @@ vendor/etc/init/imsdaemon.rc
 vendor/etc/init/init.embmssl_server.rc
 vendor/etc/init/init.qccvendor.rc
 vendor/etc/init/init.qlm-service.rc
-vendor/etc/init/init.qti.fm.rc
 vendor/etc/init/init.qti.media.rc
 vendor/etc/init/init.qti.qcv.rc
 vendor/etc/init/init.vendor.sensors.rc
@@ -5076,7 +5074,6 @@ vendor/etc/init/qwesd.rc
 vendor/etc/init/shsusrd.rc
 vendor/etc/init/tlpd.rc
 vendor/etc/init/vendor.dpmd.rc
-vendor/etc/init/vendor.qsap.location.rc
 vendor/etc/init/vendor.qsap.qapeservice.rc
 vendor/etc/init/vendor.qsap.sensors.rc
 vendor/etc/init/vendor.qti.diag.rc
@@ -5174,7 +5171,6 @@ vendor/etc/ftm_test_config_volcano-qrd-wsa883x_sku1-snd-card
 vendor/etc/gnss_antenna_info.conf
 vendor/etc/gpfspath_oem_config.xml
 vendor/etc/hal_uuid_map_config.xml
-vendor/etc/init.qti.fm.sh
 vendor/etc/mem_logger_config.xml
 vendor/etc/microphone_characteristics.xml
 vendor/etc/oplus_Widevine_licenses.pfm

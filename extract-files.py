@@ -19,6 +19,7 @@ from extract_utils.main import (
     ExtractUtils,
     ExtractUtilsModule,
 )
+from init_rc import remove_services
 
 # Soong namespaces the generated vendor modules may link against: the
 # Qualcomm source HALs and interfaces (same list as the official LineageOS
@@ -52,6 +53,19 @@ lib_fixups: lib_fixups_user_type = {
     tuple(DUPLICATE_LIBS): lib_fixup_same_partition,
 }
 
+def drop_services(*names):
+    """Remove the named init services, the start/stop lines that name them and
+    any action left without commands."""
+
+    def impl(ctx, file, file_path, *args, **kwargs):
+        with open(file_path, encoding='utf-8', errors='replace') as f:
+            lines = f.read().replace('\r\n', '\n').split('\n')
+        with open(file_path, 'w', encoding='utf-8') as f:
+            f.write(remove_services(lines, names))
+
+    return blob_fixup().call(impl)
+
+
 blob_fixups: blob_fixups_user_type = {
     # Stock gets graphics.common-V4-ndk from the Android 14 VNDK APEX, which this
     # build does not ship. The interface only defines types and V7 is a superset,
@@ -59,6 +73,12 @@ blob_fixups: blob_fixups_user_type = {
     'odm/lib64/libAlgoProcess.so': blob_fixup().replace_needed(
         'android.hardware.graphics.common-V4-ndk.so',
         'android.hardware.graphics.common-V7-ndk.so',
+    ),
+    # Same for the system side: the build allows only one version of the audio
+    # types per module and V5 is a superset of V4.
+    'system_ext/lib64/libwfdservice.so': blob_fixup().replace_needed(
+        'android.media.audio.common.types-V4-cpp.so',
+        'android.media.audio.common.types-V5-cpp.so',
     ),
     # Source libraries link graphics.allocator V2 (a superset of V1) and the build
     # allows only one version per module, so move every V1 user to V2.
@@ -246,6 +266,28 @@ blob_fixups: blob_fixups_user_type = {
     .regex_replace(r'(?m)^(service .*)$', r'\1\n    user root'),
     'vendor/etc/init/vendor.dpmd.rc': blob_fixup()
     .regex_replace(r'(?m)^(service .*)$', r'\1\n    user root'),
+    # Services whose program is not shipped: factory, debug and telemetry
+    # tools, a reload script for another Wi-Fi chip, and 32-bit wfdservice,
+    # which stock does not have either. See HANDOFF.md.
+    'system_ext/etc/init/wfdservice.rc': drop_services('wfdservice'),
+    'odm/etc/init/init.omcf.rc': drop_services(
+        'omcf-system-sh', 'omcf-radio-sh', 'omcf-root-sh'
+    ),
+    'odm/etc/init/init.oplus.bt.rc': drop_services(
+        'changessrfileperm', 'qti-hsuart-debug'
+    ),
+    'odm/etc/init/subsys_daemon.rc': drop_services('copyDcsOlog', 'subsys-sh'),
+    'odm/etc/init/vendor_engineermode.rc': drop_services(
+        'startDiagSocket', 'stopDiagSocket'
+    ).regex_replace(r'(?m)^.*engineer_vendor_shell\.sh.*\n', ''),
+    'odm/etc/init/init.vendor.oplus.connectivity.rc': drop_services(
+        'wifiDriverReload', 'triggerwifidump', 'clearWifiDumpFile',
+        'rusWifiPreBootCheck', 'rusWifiObjsPreUpgrade', 'pciSpeedNormal',
+        'pciSpeedHigh', 'enablebtclog', 'disablebtclog', 'enablefixrate',
+        'disablefixrate', 'wifiFixedTxpower', 'disableRAControlInULLMode',
+        'enableRAControlInULLMode', 'setBeamSwitchGPIOHigh',
+        'setBeamSwitchGPIOLow',
+    ),
 }  # fmt: skip
 
 module = ExtractUtilsModule(

@@ -31,8 +31,6 @@
 #=============================================================================
 import /vendor/etc/init/hw/init.qti.kernel.test.rc
 
-on early-init && property:ro.vendor.qti.load_dlkm.service=native
-    start load_dlkm
 
 on early-init && property:ro.vendor.qti.load_dlkm.service=""
     exec_start gki.modprobe
@@ -185,11 +183,6 @@ on property:vendor.pasr.enabled=false
 on charger
     start kernel-post-boot
 
-service vendor.msm_irqbalance /vendor/bin/msm_irqbalance -f /system/vendor/etc/msm_irqbalance.conf
-    class core
-    user root
-    group root
-    disabled
 
 service gki.modprobe /vendor/bin/system_dlkm_modprobe.sh
     class main
@@ -209,14 +202,6 @@ service vendor.modprobe /vendor/bin/vendor_modprobe.sh
     seclabel u:r:vendor_modprobe:s0
     oneshot
 
-service load_dlkm /vendor/bin/load_dlkm
-    class main
-    user root
-    group root system
-    disabled
-    stdio_to_kmsg
-    seclabel u:r:vendor_modprobe:s0
-    oneshot
 
 service vendor-early_eth /vendor/bin/sh /vendor/bin/early_eth.sh
     user net_admin

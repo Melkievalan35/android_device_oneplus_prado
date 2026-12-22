@@ -219,15 +219,6 @@
  "vendor.qti.hardware.mwqemadapter@1.0": {
   "system_ext": "vendor.qti.hardware.mwqemadapter@1.0_system_ext"
  },
- "vendor.qti.hardware.qccsyshal@1.0": {
-  "system_ext": "vendor.qti.hardware.qccsyshal@1.0_system_ext"
- },
- "vendor.qti.hardware.qccsyshal@1.1": {
-  "system_ext": "vendor.qti.hardware.qccsyshal@1.1_system_ext"
- },
- "vendor.qti.hardware.qccsyshal@1.2": {
-  "system_ext": "vendor.qti.hardware.qccsyshal@1.2_system_ext"
- },
  "vendor.qti.hardware.qdutils_disp@1.0": {
   "system_ext": "vendor.qti.hardware.qdutils_disp@1.0_system_ext"
  },

@@ -449,6 +449,67 @@ off.
 
 ---
 
+### 2026-12-22 (night): all images build
+
+`vendorimage` and `odmimage` (round 74), then `system`, `system_ext` and
+`product` images (round 76), build.
+
+* **Kernel headers.** The CAF HALs need kernel UAPI headers. `kernel-headers/`
+  is a shim set as `TARGET_KERNEL_SOURCE`: it runs `headers_install` on
+  OnePlus's published Nord CE6 kernel and adds the techpack headers from their
+  modules repo (both in `docs/prado.xml`, branch
+  `oneplus/sm7635_b_16.0.0_nord_ce6`, kernel 6.1.141). The shipped `Image`, DTBs
+  and DTBO are still the stock prebuilts. A `.find-ignore` link keeps the build
+  system out of both trees. Whether these Android 16 headers match the stock 17
+  modules can only be checked on the phone (audio ioctls first).
+* **LineageOS shims** (`libbinder_shim`, `libui_shim`, ...) are added to the
+  blobs that need symbols dropped since the Android 14 VNDK.
+* Stock `libtensorflowlite_c.so` ships as `libtensorflowlite_c_stock.so`, for
+  `libVoiceSdk` (the source build lacks XNNPack).
+* `configs/config.fs`: stock vendor user IDs.
+* `;DISABLE_CHECKELF`: blobs whose SONAME differs from the file name, or that
+  want symbol versions only stock libraries carry. A check that is off hides
+  real breakage: look at these first if a camera or face feature crashes.
+* `BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES`: three ELF data files.
+* Dropped: `sigma_dut`, `hal_proxy_daemon` (Wi-Fi test tools nothing starts),
+  the Sigma Miracast harness (`libsigmautils` needs OnePlus libgui additions),
+  empty `feature_empty.xml`.
+
+### Init scripts that started missing programs
+
+`init_rc.py` removes services; `extract-files.py` uses it on stock scripts.
+
+Shipped from stock:
+
+| Program | Why |
+| :--- | :--- |
+| `wfdservice64` + 4 libs | Wi-Fi Display; `WfdService.apk` is shipped. VERIFY ON DEVICE |
+| `oplus_performance.sh` | sets the Dalvik heap properties the same rc applies |
+| `init.oplus.mm-vnd.sh` | read-ahead and memory tuning at boot |
+
+Service or script dropped (program exists in stock):
+
+| Program | Evidence |
+| :--- | :--- |
+| `datafree` | deletes app oat files; its trigger property is for the ColorOS framework |
+| `qccsyshal@1.2-service` (+ its libs) | Qualcomm cloud telemetry |
+| `init.omcf_chown_*.sh` | no shipped vendor binary sets `persist.vendor.radio.omcf_premission` |
+| `init.oplus.storage.io_metrics.sh` | exits unless the build is an OnePlus `PRE_` build |
+| `init.qti.hsuart.debug.sh` | Bluetooth UART tracing |
+| `init.subsys.sh`, `cmd.subsys.sh` | modem log housekeeping and upload |
+| `init.vendor.wifi.autochmod.sh` | OnePlus remote Wi-Fi updates, debug dumps and factory knobs |
+| `wlan_ko_insmod.sh` | reloads `qca_cld3_kiwi_v2`; this phone has a QCA6750 |
+| `engineer_vendor_shell.sh` | factory engineering mode |
+
+Dropped, program not in stock either: `wfdservice` (32-bit), `dcfd.rc`,
+`vendor.qsap.location.rc`, `init.qti.fm.rc` (and `init.qti.fm.sh`), and in
+`rootdir/` the services for `dhcpcd`, `ptt_socket_app`, `msm_irqbalance`,
+`LKCore`, `fan_service`, `load_dlkm`, `hbtp_daemon`, `iop`, `nqnfcinfo`,
+`qmiproxy`, `wifi_ftmd` and the other absent QTI reference programs.
+
+Left alone: AOSP's own scripts that name 32-bit self-tests, `adbd` (in an APEX)
+and `traced_relay`.
+
 ## 9. Next steps, in order
 
 1. Get `vendorimage odmimage` to build (msm_audio.h first).

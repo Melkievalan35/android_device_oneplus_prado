@@ -1,0 +1,1 @@
+genfscon proc /oplusVersion u:object_r:oplus_project_proc:s0

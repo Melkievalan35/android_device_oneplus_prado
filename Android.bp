@@ -6,3 +6,19 @@
 soong_namespace {
     imports: ["vendor/oneplus/prado"],
 }
+
+// Relative, as in stock: OTA packaging follows these links on the build host.
+install_symlink {
+    name: "prado_network_manifest_dsds",
+    device_specific: true,
+    installed_location: "etc/vintf/network_manifest_dsds.xml",
+    symlink_target: "telephony_manifest_dsds.xml",
+}
+
+// Relative, as in stock: OTA packaging follows these links on the build host.
+install_symlink {
+    name: "prado_network_manifest_ssss",
+    device_specific: true,
+    installed_location: "etc/vintf/network_manifest_ssss.xml",
+    symlink_target: "telephony_manifest_ssss.xml",
+}

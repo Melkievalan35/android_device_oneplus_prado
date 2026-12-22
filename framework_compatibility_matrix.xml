@@ -72,13 +72,6 @@
         </interface>
     </hal>
     <hal format="aidl">
-        <name>vendor.oplus.hardware.engineer</name>
-        <interface>
-            <name>IEngineer</name>
-            <instance>default</instance>
-        </interface>
-    </hal>
-    <hal format="aidl">
         <name>vendor.oplus.hardware.esim</name>
         <interface>
             <name>IOplusEsim</name>

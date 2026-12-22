@@ -4220,8 +4220,8 @@ odm/etc/vintf/manifest/vibrator-default.xml
 odm/etc/vintf/manifest/vintf_manifext_aidl_panelchaplin.xml
 odm/etc/vintf/manifest_dsnfc_pn560.xml
 odm/etc/vintf/manifest_empty.xml
-odm/etc/vintf/telephony_manifest_dsds.xml;SYMLINK=odm/etc/vintf/network_manifest_dsds.xml
-odm/etc/vintf/telephony_manifest_ssss.xml;SYMLINK=odm/etc/vintf/network_manifest_ssss.xml
+odm/etc/vintf/telephony_manifest_dsds.xml
+odm/etc/vintf/telephony_manifest_ssss.xml
 odm/etc/wave_lib/F0/WAVE_MMAP.txt
 odm/etc/wave_lib/F0/wave_he_short_f0_162_0.bin
 odm/etc/wave_lib/F0/wave_he_short_f0_162_1.bin
@@ -4869,7 +4869,6 @@ odm/lib64/vendor.oplus.hardware.communicationcenter-V2-ndk.so;MODULE_SUFFIX=_odm
 odm/lib64/vendor.oplus.hardware.cryptoeng-V1-ndk.so
 odm/lib64/vendor.oplus.hardware.cryptoeng@1.0.so
 odm/lib64/vendor.oplus.hardware.display.MixLut3D-V1-ndk_platform.so
-odm/lib64/vendor.oplus.hardware.engineer-V1-ndk.so
 odm/lib64/vendor.oplus.hardware.gameopt-V1-ndk.so
 odm/lib64/vendor.oplus.hardware.location_aidl-V3-ndk.so
 odm/lib64/vendor.oplus.hardware.misc-V1-ndk.so
@@ -4933,7 +4932,6 @@ odm/init.oplus.fingerprints.rc
 odm/init.oplus.seccommon.rc
 odm/vendor.oplus.hardware.cwb-timestamp
 odm/vendor.oplus.hardware.displaypanelfeature-timestamp
-vendor/apex/vendor.oplus.hardware.engineer.aidl.apex
 vendor/apex/vendor.oplus.hardware.stability.aidl.apex
 vendor/app/CACertService/CACertService.apk
 vendor/app/TrustZoneAccessService/TrustZoneAccessService.apk

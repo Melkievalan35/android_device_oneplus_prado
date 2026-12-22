@@ -297,9 +297,6 @@
  "vendor.qti.hardware.radio.qtiradio@2.6": {
   "system_ext": "vendor.qti.hardware.radio.qtiradio@2.6_system_ext"
  },
- "vendor.qti.hardware.sigma_miracast@1.0": {
-  "system_ext": "vendor.qti.hardware.sigma_miracast@1.0_system_ext"
- },
  "vendor.qti.hardware.slmadapter@1.0": {
   "system_ext": "vendor.qti.hardware.slmadapter@1.0_system_ext"
  },

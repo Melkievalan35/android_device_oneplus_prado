@@ -65,10 +65,6 @@ PRODUCT_PACKAGES += \
     android.hardware.health-service.qti \
     android.hardware.health-service.qti_recovery
 
-# Wi-Fi Display: stock libmiracastsystem needs libmdnssd on /system
-PRODUCT_PACKAGES += \
-    libmdnssd
-
 # Display
 TARGET_SCREEN_HEIGHT := 2772
 TARGET_SCREEN_WIDTH := 1272

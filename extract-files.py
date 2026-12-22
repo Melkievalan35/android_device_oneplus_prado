@@ -12,7 +12,6 @@ from extract_utils.fixups_blob import (
     blob_fixups_user_type,
 )
 from extract_utils.fixups_lib import (
-    lib_fixup_remove,
     lib_fixups,
     lib_fixups_user_type,
 )
@@ -51,10 +50,6 @@ def lib_fixup_same_partition(lib: str, partition: str, *args, **kwargs):
 lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
     tuple(DUPLICATE_LIBS): lib_fixup_same_partition,
-    # Build-metadata only: libmdnssd is not visible outside external/mdnsresponder.
-    # The stock libmiracastsystem still loads /system/lib64/libmdnssd.so at runtime
-    # (installed via device.mk).
-    'libmdnssd': lib_fixup_remove,
 }
 
 blob_fixups: blob_fixups_user_type = {
@@ -64,12 +59,6 @@ blob_fixups: blob_fixups_user_type = {
     'odm/lib64/libAlgoProcess.so': blob_fixup().replace_needed(
         'android.hardware.graphics.common-V4-ndk.so',
         'android.hardware.graphics.common-V7-ndk.so',
-    ),
-    # Same for the system side: Lineage's libaudiofoundation uses the V5 audio
-    # types (a superset of V2) and the build allows only one version per module.
-    'system_ext/lib64/libmiracastsystem.so': blob_fixup().replace_needed(
-        'android.media.audio.common.types-V2-cpp.so',
-        'android.media.audio.common.types-V5-cpp.so',
     ),
     # Source libraries link graphics.allocator V2 (a superset of V1) and the build
     # allows only one version per module, so move every V1 user to V2.

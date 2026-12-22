@@ -251,6 +251,13 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey
 
+# HIDL: the stock blobs still use it, but the platform only adds these packages
+# by default up to shipping API level 34.
+PRODUCT_PACKAGES += \
+    android.hidl.allocator@1.0-service \
+    android.hidl.memory@1.0-impl \
+    hwservicemanager
+
 # IPACM
 PRODUCT_PACKAGES += \
     ipacm \
@@ -270,6 +277,10 @@ PRODUCT_PACKAGES += \
 # Thermal
 PRODUCT_PACKAGES += \
     android.hardware.thermal-service.qti
+
+# USB (stock: AIDL android.hardware.usb-service.qti)
+PRODUCT_PACKAGES += \
+    android.hardware.usb-service.qti
 
 # Wi-Fi (stock overlays and WCNSS_qcom_cfg.ini stay stock)
 PRODUCT_PACKAGES += \

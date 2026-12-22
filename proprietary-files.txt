@@ -1818,7 +1818,6 @@ vendor/lib64/libqtikeymaster4.so
 # Local time
 
 # Media
-system/lib64/graphicbuffersource-aidl-ndk.so
 system_ext/lib64/vendor.qti.hardware.vpp-V1-ndk.so
 system_ext/lib64/vendor.qti.hardware.vpp@1.1.so;MODULE_SUFFIX=_system_ext
 vendor/bin/hw/vendor.qti.media.c2@1.0-service
@@ -5157,7 +5156,6 @@ vendor/etc/vintf/manifest/vendor.qti.camera.offlinecamera-impl.xml
 vendor/etc/vintf/manifest/vendor.qti.camera.postproc-impl.xml
 vendor/etc/vintf/manifest/vendor.qti.diag.hal.service.xml
 vendor/etc/vintf/manifest/vendor.qti.hardware.lights.service.xml
-vendor/etc/vintf/manifest_volcano.xml
 vendor/etc/2024-08-20_platform_RSA_SM7635_license_6bba4e2e-1118-4182-a4f9-b5d14460d8f9.pfm
 vendor/etc/2024-11-05_platform_RSA_SM6650_license_aecd1db6-677b-4bf3-8948-7992b7cdfb3e.pfm
 vendor/etc/O_STX_platform_license.pfm

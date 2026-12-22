@@ -253,6 +253,14 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 # VINTF — stock vendor fragments come from the blobs (Phase 3)
 # ---------------------------------------------------------------------------
 DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/manifest.xml
+DEVICE_MATRIX_FILE := $(DEVICE_PATH)/device_compatibility_matrix.xml
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
+    $(DEVICE_PATH)/framework_compatibility_matrix.xml \
+    hardware/qcom-caf/common/vendor_framework_compatibility_matrix.xml
+
+# Radio HALs. Stock picks the dual or single SIM file through a /proc link made
+# by oplus_mdmfeature.ko, which defaults to dsds (as does vendor/build.prop).
+ODM_MANIFEST_FILES := vendor/oneplus/prado/proprietary/odm/etc/vintf/telephony_manifest_dsds.xml
 
 
 # Proprietary files

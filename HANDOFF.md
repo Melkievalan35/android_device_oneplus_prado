@@ -398,9 +398,25 @@ Open: stock sets `dalvik.vm.madvise.{odex,vdex}file.size=0`; the platform value
 
 ---
 
+### Task 4: VINTF, done (`check-vintf-all` COMPATIBLE, round 57)
+
+Stock `manifest_volcano.xml` merged into `manifest.xml` (as a blob it would have
+replaced ours on the phone, SKU `volcano`); ODM manifest is stock
+`telephony_manifest_dsds.xml`; framework matrix entries copied from stock;
+device matrix is stock's without vndk/system-sdk 34; hwservicemanager, HIDL
+allocator and source USB HAL added. Stock `graphicbuffersource-aidl-ndk.so`
+dropped (it overrode the AOSP module).
+
+Open: NFC manifest not declared (VERIFY ON DEVICE; if present add stock
+`manifest_dsnfc_pn560.xml` to the ODM manifests and `vendor.nxp.nxpnfc_aidl` to
+the matrix). `android.hardware.cas` (no service shipped) and
+`vendor.qti.hardware.wifi.supplicant` are declared by stock and not by us.
+
+---
+
 ## 9. Next steps, in order
 
-1. Tasks 4 (VINTF, checkvintf), 5 (overlays, configs), 6 (touch; add
+1. Tasks 5 (overlays, configs), 6 (touch; add
    `hardware/oplus` to the local manifest).
 2. Full ROM build. Check installed `.rc` files (source and stock) for duplicate
    service names.
@@ -411,4 +427,4 @@ Open: stock sets `dalvik.vm.madvise.{odex,vdex}file.size=0`; the platform value
 
 ---
 
-Latest build: round 55, all five boot images pass. Next: task 4.
+Latest build: round 58. Boot images and check-vintf-all pass. Next: task 5.

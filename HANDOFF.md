@@ -12,7 +12,7 @@ Last updated: 2026-12-22.
 
 Phases 1–3 of the master plan are done. **Phase 4: the five boot images build**
 (`bootimage initbootimage vendorbootimage dtboimage recoveryimage`, round 55).
-A full ROM has not been built. Nothing has ever been flashed to the phone.
+A full ROM has not been built (`vendorimage` fails, see section 8). Nothing has ever been flashed to the phone.
 SELinux is permissive in `BoardConfig.mk` (bring-up only; remove in Phase 7).
 
 ---
@@ -438,11 +438,21 @@ off.
 
 ---
 
+### Task 7: checks, done
+
+* Init service names: checked every `.rc` input of system, system_ext, product,
+  vendor and odm images (ninja graph). No real duplicates; the only repeats are
+  platform recovery, APEX and zygote variants.
+* `/my_product` paths and the system_dlkm count (60 is right): see the
+  2026-12-22 offline notes above.
+* Still open from there: some shipped `.rc` files start programs we don't ship.
+
+---
+
 ## 9. Next steps, in order
 
 1. Get `vendorimage odmimage` to build (msm_audio.h first).
-2. Full ROM build. Check installed `.rc` files (source and stock) for duplicate
-   service names.
+2. Full ROM build.
 3. Only with the owner's go-ahead: test on the phone (Phase 5/6). Read first:
    `/sys/devices/soc0/soc_id`, `fastboot getvar partition-size:super`, UDFPS
    position, whether NFC hardware exists.
@@ -450,4 +460,4 @@ off.
 
 ---
 
-Latest build: round 58. Boot images and check-vintf-all pass. Next: task 7.
+Latest build: round 58. Boot images and check-vintf-all pass. Tasks 1-7 done; next: `vendorimage`.

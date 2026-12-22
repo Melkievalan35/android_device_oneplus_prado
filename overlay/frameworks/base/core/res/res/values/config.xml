@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 The LineageOS Project
+    SPDX-License-Identifier: Apache-2.0
+
+    Values from stock CPH2805 17.0.0.101(EX01) overlays:
+    my_product/overlay/android_framework_res_overlay.display.product.25861.apk,
+    product/overlay/FrameworksResCommon_Sys.apk and
+    vendor/overlay/FrameworksResTarget_Vendor.apk.
+-->
+<resources>
+    <string name="config_mainBuiltInDisplayCutout" translatable="false">M -39,0 L -39,141 L 39,141 L 39,0 Z</string>
+    <string name="config_mainBuiltInDisplayCutoutRectApproximation" translatable="false">@string/config_mainBuiltInDisplayCutout</string>
+
+    <dimen name="rounded_corner_radius">169px</dimen>
+    <dimen name="rounded_corner_content_padding">0dp</dimen>
+    <dimen name="status_bar_height_portrait">40dp</dimen>
+    <dimen name="status_bar_height_landscape">40dp</dimen>
+
+    <bool name="config_automatic_brightness_available">true</bool>
+    <integer-array name="config_autoBrightnessLevels">
+        <item>10</item>
+        <item>30</item>
+        <item>60</item>
+        <item>100</item>
+        <item>150</item>
+        <item>210</item>
+        <item>255</item>
+    </integer-array>
+    <integer-array name="config_autoBrightnessLcdBacklightValues">
+        <item>10</item>
+        <item>20</item>
+        <item>40</item>
+        <item>70</item>
+        <item>110</item>
+        <item>160</item>
+        <item>200</item>
+        <item>255</item>
+    </integer-array>
+
+    <integer name="config_screenBrightnessDoze">17</integer>
+    <bool name="config_dozeAfterScreenOff">true</bool>
+    <bool name="config_dozeAlwaysOnDisplayAvailable">true</bool>
+    <bool name="config_dozeAlwaysOnEnabled">false</bool>
+    <string name="config_dozeComponent" translatable="false">com.android.systemui/com.android.systemui.doze.DozeService</string>
+</resources>

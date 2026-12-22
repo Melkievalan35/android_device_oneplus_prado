@@ -414,9 +414,18 @@ the matrix). `android.hardware.cas` (no service shipped) and
 
 ---
 
+### Task 5: overlays, done (round 59, RRO builds)
+
+`overlay/` holds cutout, corner radius, status bar, auto brightness, doze and
+power profile from stock. Stock `displayconfig` XMLs already ship.
+VERIFY ON DEVICE: battery capacity (India file says 8000, `odm` says 9000);
+UDFPS X/Y/R are not in the dump, so `config_udfps_sensor_props` is unset.
+
+---
+
 ## 9. Next steps, in order
 
-1. Tasks 5 (overlays, configs), 6 (touch; add
+1. Task 6 (touch; add
    `hardware/oplus` to the local manifest).
 2. Full ROM build. Check installed `.rc` files (source and stock) for duplicate
    service names.
@@ -427,4 +436,4 @@ the matrix). `android.hardware.cas` (no service shipped) and
 
 ---
 
-Latest build: round 58. Boot images and check-vintf-all pass. Next: task 5.
+Latest build: round 58. Boot images and check-vintf-all pass. Next: task 6.

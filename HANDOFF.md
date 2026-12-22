@@ -1,10 +1,10 @@
 # HANDOFF — LineageOS 24.0 for OnePlus Nord CE6 (prado)
 
 Everything needed to continue this port on a new server, if the current one
-(ServerHive) is lost. Read this first, then `CLAUDE.md` (the rules), then
+is lost. Read this first, then `CLAUDE.md` (the rules), then
 `docs/firmware/inventory.md` (the facts).
 
-Last updated: 2026-12-20.
+Last updated: 2026-12-22.
 
 ---
 
@@ -72,7 +72,7 @@ Copied from `CLAUDE.md`; they apply on every server.
 
 ## 4. Where everything lives
 
-### GitHub (all private, owner `Melkievalan35`)
+### GitHub (all PUBLIC, owner `Melkievalan35`)
 
 | Repo | Checkout path | What |
 | :--- | :--- | :--- |
@@ -103,9 +103,10 @@ copies in `docs/firmware/` are identical as of this handoff.
 
 ### Privacy note
 
-`oneplus_nord_ce6_device_tree_master_plan.md` in this repo contains the old
-server's SSH host, user name and key path. Keep the repos private, or delete
-that file / strip those lines before making anything public.
+The repos are public. Never commit server names or addresses, user names, home
+paths, SSH details, tokens, signed links or build logs. Until 2026-12-22 the
+master plan contained an old server's SSH host, user name and key path. The text
+is removed from the current file but **is still in the git history**.
 
 ---
 
@@ -324,12 +325,58 @@ display, Wi-Fi and thermal behave can only be checked on the phone (Phase 6).
   `hardware/qcom-caf/wlan`, `vendor/qcom/opensource/commonsys/display`,
   `vendor/qcom/opensource/commonsys-intf/display`,
   `vendor/qcom/opensource/dataservices`.
-* Round 48 (latest): both round 47 errors gone. New single Soong error of the
-  same kind: stock `vendor/bin/cnss_diag` depends on `libwifi-hal-ctrl`, which
-  exists only in source namespaces (`hardware/qcom-caf/wlan/qcwcn` among
-  others). **Next fix to try:** add `'hardware/qcom-caf/wlan/qcwcn'` to
-  `namespace_imports` in `extract-files.py` (that namespace is already in
-  `PRODUCT_SOONG_NAMESPACES`), re-extract, build round 49.
+* Round 48 (latest, old server): one Soong error. Stock `vendor/bin/cnss_diag`
+  depends on `libwifi-hal-ctrl`, which exists only in source namespaces. Fixed
+  on 2026-12-22 by dropping `cnss_diag` (see below); **round 49 has not run yet**.
+
+### 2026-12-22: new server, offline work (nothing built)
+
+**Blocked:** this server's `repo` is the admin's modified version and refuses to
+sync without a git `http.cookiefile` for android.googlesource.com. The owner has
+to log in there and run the setup script it gives. There is no source tree yet,
+so no extraction and no build has run. The firmware dump is complete, and
+kernel, DTB, DTBO and system_dlkm in the kernel repo match it byte for byte.
+
+These changes are committed but **untested in a build**:
+
+* Task 1 (part): `cnss_diag` dropped. Only debug services in stock
+  `system_ext/etc/init/init.oplus.debug.rc` start it, and we do not ship that
+  file. `lowi-server` opens `/system/vendor/lib64/libwifi-hal-ctrl.so` by path at
+  run time and `libwifi-hal-qcom` links to it: check it is installed.
+* Task 2: prop files moved to `properties/`.
+* Task 3: features declared as in stock vendor and odm. Left out: features stock
+  only has inside XML comments (wifi.aware, wifi.rtt, sensor.barometer,
+  sensor.hifi_sensors), NFC, and `biometrics.face` (stock declares it in
+  my_product and my_stock; decide when face unlock is looked at).
+* Task 7:
+  * Duplicate services `loc_launcher`, `time_daemon` and
+    `vendor.msm_irqbalance` removed from `init.qcom.rc`. No duplicates remain
+    among stock `.rc` files and `rootdir/`; source-built `.rc` files still need
+    the same check after a build.
+  * system_dlkm: 120 is the same 60 modules stored twice (`flatten/` and
+    versioned folder). The kernel repo's 60 are correct.
+  * `system_dlkm_modprobe.sh` looked in `lib/modules/<version>/`, but the build
+    installs modules directly in `lib/modules/`, so none would have loaded.
+    Script changed, and the stock `system_dlkm.modules.blocklist` is now shipped.
+  * Five blobs name `/my_*` paths. `fingerprintpay`, `cryptoeng` and
+    `libifaa_factory` search `/my_product/vendor/firmware`, which does not exist
+    in stock either. `libgps.utils` names `/my_bigball/vendor/etc/gps.conf` and
+    `izat.conf`, also absent in stock. `libdtlm` reads
+    `/my_product/vendor/etc/multimedia_display_trackpoint_config.xml`, which
+    does exist in stock and will be missing here (by its name, display
+    statistics; effect not tested).
+  * Some shipped `.rc` files start programs we do not ship: `datafree`,
+    `qccsyshal@1.2-service`, `wfdservice64`, `oplus_performance.sh`,
+    `init.oplus.storage.io_metrics.sh`, `wlan_ko_insmod.sh` (it reloads the
+    driver for a different Wi-Fi chip). Decide: ship the program or drop the rc.
+* NFC: stock links `odm/etc/permissions/feature_nfc.xml` to
+  `/proc/oplus_nfc/feature`. Reading that file on the phone should show whether
+  this unit has NFC (VERIFY ON DEVICE).
+* Task 6 lead: `hardware/oplus/aidl/touch` takes the device's gesture header
+  through the Soong variable `OPLUS_LINEAGE_TOUCH_HAL.INCLUDE_DIR`.
+  `hardware/oplus` must be added to the local manifest.
+
+Not started: tasks 4 (VINTF), 5 (overlays, configs) and 6 (touch).
 
 ---
 
@@ -355,4 +402,4 @@ display, Wi-Fi and thermal behave can only be checked on the phone (Phase 6).
 
 ---
 
-Latest build: round 48 — failed (1 namespace error, `cnss_diag` → `libwifi-hal-ctrl`; see section 8). Log was `~/android/logs/build_48.log` on the old server.
+Latest build: round 48, failed on the old server. Next: get the googlesource cookie, sync, re-extract, run round 49.

@@ -4,7 +4,7 @@
 **Codename:** `OP6505L1`  
 **SoC / Board:** Qualcomm Snapdragon 7s Gen 4 (`SM7635-AC`) / `volcano`  
 **Target Firmware Base:** ColorOS 17 / Android 17 (`CPH2805_17.0.0.101(EX01)` IN, `CPH2807_17.0.0.101(EX01)` GLO)  
-**Build Host:** ServerHive (Remote Linux Environment via SSH)  
+**Build Host:** remote Linux server  
 **AI Tooling:** Claude Code (End-to-End Single-Agent Workflow)
 
 ---

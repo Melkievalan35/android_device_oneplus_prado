@@ -2659,6 +2659,7 @@ vendor/lib64/vendor.qti.esepowermanager@1.0.so
 
 # Security
 vendor/bin/hw/android.hardware.security.keymint-service-qti
+vendor/etc/permissions/android.hardware.hardware_keystore.xml
 vendor/etc/init/android.hardware.security.keymint-service-qti.rc
 vendor/etc/vintf/manifest/android.hardware.security.keymint-service-qti.xml
 vendor/lib64/libqtikeymint.so

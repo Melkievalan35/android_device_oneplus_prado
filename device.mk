@@ -139,8 +139,13 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.sensor.stepcounter.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/sku_volcano/android.hardware.sensor.stepcounter.xml \
     frameworks/native/data/etc/android.hardware.sensor.stepdetector.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/sku_volcano/android.hardware.sensor.stepdetector.xml
 
-# Hardware features from stock odm/etc/permissions. NFC is not declared: stock
-# links feature_nfc.xml to /proc/oplus_nfc/feature (VERIFY ON DEVICE).
+# Hardware features from stock odm/etc/permissions. The NFC ones come from the
+# kernel driver, which knows whether this unit has the chip (Android.bp). The
+# NFC HAL itself is always declared: a dangling link in the VINTF directory would
+# make libvintf reject the whole device manifest.
+PRODUCT_PACKAGES += \
+    prado_nfc_feature_symlink
+
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.consumerir.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/android.hardware.consumerir.xml \
     frameworks/native/data/etc/android.hardware.sensor.dynamic.head_tracker.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/android.hardware.sensor.dynamic.head_tracker.xml

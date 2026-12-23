@@ -4221,7 +4221,7 @@ odm/etc/vintf/manifest/vendor.oplus.hardware.urcc-service.xml
 odm/etc/vintf/manifest/vendor.qti.qegahal-service.xml
 odm/etc/vintf/manifest/vibrator-default.xml
 odm/etc/vintf/manifest/vintf_manifext_aidl_panelchaplin.xml
-odm/etc/vintf/manifest_dsnfc_pn560.xml
+odm/etc/vintf/manifest_dsnfc_pn560.xml:odm/etc/vintf/manifest/manifest_nfc.xml
 odm/etc/vintf/manifest_empty.xml
 odm/etc/vintf/telephony_manifest_dsds.xml
 odm/etc/vintf/telephony_manifest_ssss.xml

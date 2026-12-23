@@ -23,6 +23,15 @@ install_symlink {
     symlink_target: "telephony_manifest_ssss.xml",
 }
 
+// NFC features, as in stock: the oplus_nfc driver points this at the feature
+// list for the chip it finds (PN560 or none on the export models).
+install_symlink {
+    name: "prado_nfc_feature_symlink",
+    device_specific: true,
+    installed_location: "etc/permissions/feature_nfc.xml",
+    symlink_target: "/proc/oplus_nfc/feature",
+}
+
 // Firmware links of the qca_cld3 driver, as in stock.
 install_symlink {
     name: "prado_wlan_cfg_symlink",

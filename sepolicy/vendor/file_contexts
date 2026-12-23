@@ -9,6 +9,10 @@
 /odm/bin/hw/android\.hardware\.power\.stats-impl\.oplus            u:object_r:hal_power_stats_default_exec:s0
 /odm/bin/hw/vendor\.oplus\.hardware\.vibrator-service              u:object_r:hal_vibrator_default_exec:s0
 /odm/bin/init\.oplus\.wifi\.sh                                     u:object_r:vendor_wcnss_service_exec:s0
+/odm/bin/iw                                                        u:object_r:vendor_wcnss_service_exec:s0
+/odm/bin/iwpriv                                                    u:object_r:vendor_wcnss_service_exec:s0
+/odm/bin/wififtm                                                   u:object_r:vendor_wcnss_service_exec:s0
+/odm/bin/wifisar                                                   u:object_r:vendor_wcnss_service_exec:s0
 
 # OnePlus services (labels as in stock; see oplus_services.te)
 /odm/bin/hw/vendor\.oplus\.hardware\.cryptoeng@1\.0-service        u:object_r:hal_cryptoeng_oplus_exec:s0
@@ -32,4 +36,5 @@
 /odm/bin/oplus_performance\.sh                                     u:object_r:vendor_oplus_performance_shell_exec:s0
 /odm/bin/oplus_sys_daemon                                          u:object_r:engineer_vendor_daemon_exec:s0
 /odm/bin/hw/kpoc_log                                               u:object_r:vendor_kpoc_log_exec:s0
+/odm/bin/wifi_diag                                                 u:object_r:wifi_diag_exec:s0
 /vendor/bin/diagcommd                                              u:object_r:vendor_diagcommd_exec:s0

@@ -94,3 +94,7 @@ init_daemon_domain(vendor_kpoc_log)
 type vendor_diagcommd, domain;
 type vendor_diagcommd_exec, exec_type, vendor_file_type, file_type;
 init_daemon_domain(vendor_diagcommd)
+
+type wifi_diag, domain;
+type wifi_diag_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(wifi_diag)

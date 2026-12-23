@@ -11,7 +11,7 @@ Last updated: 2026-12-23.
 ## 1. Status in one paragraph
 
 Phases 1–3 of the master plan are done. **Phase 4 is done: `mka bacon` builds a
-full OTA zip** (round 93, test keys), and the output checks against stock pass
+full OTA zip** (round 94, test keys), and the output checks against stock pass
 (section 8). Nothing has ever been flashed to the phone.
 SELinux is permissive in `BoardConfig.mk` (bring-up only; remove in Phase 7).
 
@@ -612,7 +612,7 @@ Open:
 * The bootloader's slot fallback, the unlock procedure and a way to update the
   firmware of the other slot are not proven (`FLASHING.md`, VERIFY).
 
-### Third review (2026-12-23, rounds 92 and 93)
+### Third review (2026-12-23, rounds 92 to 94)
 
 Fixed (each its own commit):
 
@@ -627,6 +627,9 @@ Fixed (each its own commit):
 
 A zip in `out/` is a hard link to `lineage_prado-ota.zip`, and the next build rewrites that
 file in place. Copy a build you want to keep out of `out/`.
+
+Set `BUILD_USERNAME=android BUILD_HOSTNAME=localhost` for every build. Without them the
+ROM's properties name the build server.
 
 ---
 
@@ -645,4 +648,4 @@ file in place. Copy a build you want to keep out of `out/`.
 
 ---
 
-Latest build: round 93, `mka bacon` and `check-vintf-all` pass.
+Latest build: round 94, `mka bacon` and `check-vintf-all` pass.

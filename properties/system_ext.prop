@@ -181,3 +181,6 @@ ro.xxversion=V0.5
 storage.feature.tmpstor=true
 sys.oplus.cvt.manager=1
 
+# Image type. The stock HALs (fingerprint, camera, thermal) read it and take an
+# unset value for a "preversion" test build; stock my_engineering says release.
+ro.oplus.image.my_engineering.type=release

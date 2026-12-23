@@ -61,6 +61,10 @@ TARGET_BOARD_PLATFORM := volcano
 BOARD_API_LEVEL_PROP_OVERRIDE := 34
 BOARD_USES_QCOM_HARDWARE := true
 
+# Radio: stock runs qcrilNrd. AOSP's rild would only restart in a loop, because
+# the library rild.libpath names does not exist (nor does it in stock).
+ENABLE_VENDOR_RIL_SERVICE := true
+
 # Audio (CAF sm8650 audio HAL, as on LineageOS FP6 / volcano)
 AUDIO_FEATURE_ENABLED_DLKM := true
 AUDIO_FEATURE_ENABLED_GEF_SUPPORT := true

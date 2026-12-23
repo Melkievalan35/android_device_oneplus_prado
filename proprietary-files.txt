@@ -3873,6 +3873,7 @@ vendor/etc/wifi/wpa_supplicant_overlay.conf
 # Wi-Fi Display
 system_ext/etc/init/wfdservice.rc
 system_ext/bin/wfdservice64
+system_ext/etc/seccomp_policy/wfdservice64.policy
 system_ext/lib64/libwfdservice.so
 system_ext/lib64/libwfdavenhancements.so
 system_ext/lib64/libwfdmmsrc_system.so

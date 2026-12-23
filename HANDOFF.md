@@ -4,14 +4,14 @@ Everything needed to continue this port on a new server, if the current one
 is lost. Read this first, then `CLAUDE.md` (the rules), then
 `docs/firmware/inventory.md` (the facts).
 
-Last updated: 2026-12-22.
+Last updated: 2026-12-23.
 
 ---
 
 ## 1. Status in one paragraph
 
 Phases 1–3 of the master plan are done. **Phase 4 is done: `mka bacon` builds a
-full OTA zip** (round 82, test keys), and the output checks against stock pass
+full OTA zip** (round 91, test keys), and the output checks against stock pass
 (section 8). Nothing has ever been flashed to the phone.
 SELinux is permissive in `BoardConfig.mk` (bring-up only; remove in Phase 7).
 
@@ -52,6 +52,10 @@ Copied from `CLAUDE.md`; they apply on every server.
 * Only these may ever be in `AB_OTA_PARTITIONS`, a `firmware-update/` folder, or a
   flash command: boot, init_boot, vendor_boot, recovery, dtbo, vbmeta*, system,
   system_ext, product, vendor, odm, vendor_dlkm, system_dlkm.
+* **An OTA or sideload switches the slot but brings no firmware.** The stock
+  `xbl_config` has anti-rollback number 1. If the other slot holds older firmware,
+  starting it can hard-brick the phone. Install as in `FLASHING.md` (current slot,
+  through fastbootd), not by sideload.
 * **Never** package or flash: xbl, xbl_config, xbl_ramdump, abl, tz, hyp, aop,
   aop_config, devcfg, keymaster, qupfw, uefi, uefisecapp, imagefv, shrm, cpucp,
   cpucp_dtb, featenabler, oplus_sec, oplusstanvbk, engineering_cdt, splash,
@@ -568,18 +572,49 @@ safe: libvintf drops the whole device manifest if the target is missing.
 
 Still open:
 
-* Face unlock is off: `android.hardware.biometrics.face` is not declared.
-* `wifisar`, `wifi_diag` and `qlogd` need SELinux labels before enforcing.
-* Not checked: ELFs inside APEXes, Telecom overlay values, the `-qti` and
-  `-oplus` public library lists of system and system_ext,
-  `hwservicemanager.always_sets_disabled`.
+* Items that were open here are settled in the second review below.
 * AVB flags 3 and permissive SELinux are still set (bring-up).
 
 Needs the phone: that it boots at all, every hardware feature, UDFPS position,
 `cat /proc/oplus_nfc/chipset`, super and `vbmeta*` partition sizes, SELinux
 denials.
 
+### Second review (2026-12-23, round 91)
+
+Fixed (each its own commit):
+
+| Severity | Problem | Effect it would have had |
+| :--- | :--- | :--- |
+| Critical | nothing warned that an OTA switches to a slot whose firmware may be older | possible hard brick. `xbl_config_arb_check` now runs after each OTA and stops the switch; limits in `FLASHING.md` section 6 |
+| Critical | `/vendor/firmware_mnt`, `/vendor/dsp`, `/vendor/bt_firmware` missing | mounts fail: no modem, DSP or Bluetooth firmware |
+| High | nine vendor daemons without their stock owner and capabilities | IMS, data, location, sensors daemons lose rights |
+| High | JNI libraries of `ims.apk`, `CneApp`, `WfdService` missing | IMS process crashes in a loop, no VoLTE |
+| Medium | sysfs, proc and `/dev` nodes of the charger and vibrator HALs belong to root (stock sets them in the ColorOS `init.rc`) | those HALs cannot control charging or read calibration |
+| Medium | region properties from `my_region`/`my_product` missing | `rmt_storage` has no SAR region for the modem |
+| Low | `ueventd.reserve.rc` not imported; `iw`, `wififtm`, `wifisar`, `wifi_diag` labels | no access to the reserve partitions; denials when enforcing |
+
+Checked, nothing to fix: 348 ELFs inside APEXes, linker namespaces with the real
+`linkerconfig`, `-qti`/`-oplus` public library lists (none needed),
+`hwservicemanager.always_sets_disabled` (as in stock), Telecom overlay, `qlogd`
+(not shipped, nor in stock), HAL list and vendor/odm configs against stock.
+
+Face unlock stays off. The HAL needs `commondcs` and `osense.client`, services of
+the ColorOS framework that this ROM does not have.
+
+Open:
+
+* Before enforcing: 24 vendor and 153 odm libraries lack the
+  `same_process_hal_file` label, and about 40 odm firmware files and tools have
+  other labels than stock. The new `init.oplus.rc` needs `vendor_init` rules.
+* `odm/etc/camera/singleblur/license_release.license` is an encrypted licence of
+  an unknown vendor and is already in the public vendor repo from an earlier
+  commit. It is not the SenseTime file. The owner should decide if it stays.
+* The bootloader's slot fallback, the unlock procedure and a way to update the
+  firmware of the other slot are not proven (`FLASHING.md`, VERIFY).
+
 ## 9. Next steps, in order
+
+0. Follow `FLASHING.md`. Its section 3 lists the read-only checks.
 
 1. Only with the owner's go-ahead: test on the phone (Phase 5/6). Read first:
    `/sys/devices/soc0/soc_id`, `fastboot getvar partition-size:super`, the
@@ -592,4 +627,4 @@ denials.
 
 ---
 
-Latest build: round 89, `mka bacon` and `check-vintf-all` pass.
+Latest build: round 91, `mka bacon` and `check-vintf-all` pass.

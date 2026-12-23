@@ -153,8 +153,13 @@ BOARD_VENDOR_KERNEL_MODULES := $(wildcard $(KERNEL_PREBUILT_DIR)/vendor_dlkm/*.k
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PREBUILT_DIR)/vendor_dlkm/modules.load))
 BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(KERNEL_PREBUILT_DIR)/vendor_dlkm/modules.blocklist
 
-BOARD_SYSTEM_KERNEL_MODULES := $(wildcard $(KERNEL_PREBUILT_DIR)/system_dlkm/*.ko)
-BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PREBUILT_DIR)/system_dlkm/modules.load))
+# The GKI zram and zsmalloc stay out: stock never loads them (blocklisted in
+# system_dlkm.modules.blocklist), and with them here depmod makes OnePlus's
+# hybridswap_zram depend on the GKI zsmalloc. That one exports the same symbols
+# as oplus_bsp_zsmalloc, so whichever loads second fails and zram can be missing.
+PRADO_UNUSED_GKI_MODULES := zram.ko zsmalloc.ko
+BOARD_SYSTEM_KERNEL_MODULES := $(filter-out $(addprefix %/,$(PRADO_UNUSED_GKI_MODULES)),$(wildcard $(KERNEL_PREBUILT_DIR)/system_dlkm/*.ko))
+BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(filter-out $(PRADO_UNUSED_GKI_MODULES),$(strip $(shell cat $(KERNEL_PREBUILT_DIR)/system_dlkm/modules.load)))
 
 # ---------------------------------------------------------------------------
 # Partitions (sizes from the ColorOS 17 payload manifest)

@@ -323,6 +323,20 @@ DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
 PRODUCT_PACKAGES += \
     WifiResTarget
 
+# Telephony: shared libraries the stock ims, qcrilmsgtunnel and
+# QtiTelephonyService apps require, and stubs for the ColorOS classes that
+# ims.apk calls when it starts.
+PRODUCT_PACKAGES += \
+    ims-ext-common \
+    ims_ext_common.xml \
+    oplus-fwk \
+    qti-telephony-hidl-wrapper \
+    qti_telephony_hidl_wrapper.xml \
+    qti-telephony-utils \
+    qti_telephony_utils.xml
+PRODUCT_BOOT_JARS += \
+    oplus-fwk
+
 # Touch: talk to the stock OplusTouch HAL. High touch polling rate stays off
 # until checked on the phone.
 # Do not add hardware/oplus to PRODUCT_SOONG_NAMESPACES: its AIDL libraries clash

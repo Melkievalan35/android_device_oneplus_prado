@@ -204,6 +204,7 @@ PRODUCT_PACKAGES += \
 # Rootdir — init configs
 PRODUCT_PACKAGES += \
     fstab.qcom \
+    init.oplus.rc \
     init.qcom.rc \
     init.qcom.usb.rc \
     init.qti.kernel.rc \

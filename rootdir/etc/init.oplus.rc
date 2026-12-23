@@ -1,0 +1,114 @@
+# Nodes the stock HALs open as user system. On stock, the ColorOS system
+# init.rc sets their owner; the lines are taken from there, limited to the
+# nodes that the HALs we ship open.
+
+on post-fs-data
+    mkdir /data/vendor/battery 0770 system system
+
+# Before the HALs start in the "boot" trigger
+on early-boot
+    # Charger HAL
+    chown system system /dev/oplus_chg
+    chown system system /proc/charger/charger_factorymode_test
+    chown system system /proc/charger_critical_log
+    chown system system /proc/fastchg_fw_update
+    chown system system /proc/tbatt_pwroff
+    chown system system /proc/wireless/enable_rx
+    chown system system /proc/wireless/enable_tx
+    chown system system /proc/wireless/ftm_mode
+    chown system system /proc/wireless/idt_adc_test
+    chown system system /proc/wireless/rx_version
+    chown system system /proc/wireless/tx_version
+    chown system system /proc/wireless/user_sleep_mode
+    chown system system /sys/class/oplus_chg/battery/bcc_current
+    chown system system /sys/class/oplus_chg/battery/bcc_exception
+    chown system system /sys/class/oplus_chg/battery/bcc_parms
+    chown system system /sys/class/oplus_chg/battery/bms_heat_temp_compensation
+    chown system system /sys/class/oplus_chg/battery/cool_down
+    chown system system /sys/class/oplus_chg/battery/em_mode
+    chown system system /sys/class/oplus_chg/battery/gsm_call_ongoing
+    chown system system /sys/class/oplus_chg/battery/mmi_charging_enable
+    chown system system /sys/class/oplus_chg/battery/parallel_chg_mos_status
+    chown system system /sys/class/oplus_chg/battery/parallel_chg_mos_test
+    chown system system /sys/class/oplus_chg/battery/ship_mode
+    chown system system /sys/class/oplus_chg/battery/short_c_hw_feature
+    chown system system /sys/class/oplus_chg/battery/short_c_hw_status
+    chown system system /sys/class/oplus_chg/battery/short_ic_otp_status
+    chown system system /sys/class/oplus_chg/battery/soc_ajust
+    chown system system /sys/class/oplus_chg/common/bob_status
+    chown system system /sys/class/oplus_chg/common/bob_status_reg
+    chown system system /sys/class/oplus_chg/common/mutual_cmd
+    chown system system /sys/class/oplus_chg/common/super_endurance_mode_count
+    chown system system /sys/class/oplus_chg/common/super_endurance_mode_status
+    chown system system /sys/class/oplus_chg/common/time_zone
+    chown system system /sys/class/oplus_chg/usb/otg_switch
+    chown system system /sys/class/oplus_chg/usb/usb_status
+    chown system system /sys/class/oplus_chg/wireless/real_type
+    chown system system /sys/class/power_supply/battery/cool_down
+    chown system system /sys/class/power_supply/battery/ship_mode
+    chown system system /sys/class/power_supply/battery/short_c_hw_feature
+    chown system system /sys/class/power_supply/battery/short_ic_otp_status
+    chown system system /sys/class/power_supply/usb/otg_switch
+    chown system system /sys/class/power_supply/usb/type
+    chown system system /sys/class/power_supply/wireless/current_now
+    chown system system /sys/class/power_supply/wireless/online
+    chown system system /sys/class/power_supply/wireless/real_type
+    # Vibrator and misc HALs
+    chown system system /proc/vibrator/touch_style
+    chown system system /sys/class/qcom-haptics/lra_cal_cl_t_lra_us
+    chown system system /sys/class/qcom-haptics/lra_cal_rc_clk_cal_count
+    chown system system /sys/class/qcom-haptics/lra_frequency_hz
+
+# Again for nodes that show up late, as on stock
+on property:sys.boot_completed=1
+    # Charger HAL
+    chown system system /dev/oplus_chg
+    chown system system /proc/charger/charger_factorymode_test
+    chown system system /proc/charger_critical_log
+    chown system system /proc/fastchg_fw_update
+    chown system system /proc/tbatt_pwroff
+    chown system system /proc/wireless/enable_rx
+    chown system system /proc/wireless/enable_tx
+    chown system system /proc/wireless/ftm_mode
+    chown system system /proc/wireless/idt_adc_test
+    chown system system /proc/wireless/rx_version
+    chown system system /proc/wireless/tx_version
+    chown system system /proc/wireless/user_sleep_mode
+    chown system system /sys/class/oplus_chg/battery/bcc_current
+    chown system system /sys/class/oplus_chg/battery/bcc_exception
+    chown system system /sys/class/oplus_chg/battery/bcc_parms
+    chown system system /sys/class/oplus_chg/battery/bms_heat_temp_compensation
+    chown system system /sys/class/oplus_chg/battery/cool_down
+    chown system system /sys/class/oplus_chg/battery/em_mode
+    chown system system /sys/class/oplus_chg/battery/gsm_call_ongoing
+    chown system system /sys/class/oplus_chg/battery/mmi_charging_enable
+    chown system system /sys/class/oplus_chg/battery/parallel_chg_mos_status
+    chown system system /sys/class/oplus_chg/battery/parallel_chg_mos_test
+    chown system system /sys/class/oplus_chg/battery/ship_mode
+    chown system system /sys/class/oplus_chg/battery/short_c_hw_feature
+    chown system system /sys/class/oplus_chg/battery/short_c_hw_status
+    chown system system /sys/class/oplus_chg/battery/short_ic_otp_status
+    chown system system /sys/class/oplus_chg/battery/soc_ajust
+    chown system system /sys/class/oplus_chg/common/bob_status
+    chown system system /sys/class/oplus_chg/common/bob_status_reg
+    chown system system /sys/class/oplus_chg/common/mutual_cmd
+    chown system system /sys/class/oplus_chg/common/super_endurance_mode_count
+    chown system system /sys/class/oplus_chg/common/super_endurance_mode_status
+    chown system system /sys/class/oplus_chg/common/time_zone
+    chown system system /sys/class/oplus_chg/usb/otg_switch
+    chown system system /sys/class/oplus_chg/usb/usb_status
+    chown system system /sys/class/oplus_chg/wireless/real_type
+    chown system system /sys/class/power_supply/battery/cool_down
+    chown system system /sys/class/power_supply/battery/ship_mode
+    chown system system /sys/class/power_supply/battery/short_c_hw_feature
+    chown system system /sys/class/power_supply/battery/short_ic_otp_status
+    chown system system /sys/class/power_supply/usb/otg_switch
+    chown system system /sys/class/power_supply/usb/type
+    chown system system /sys/class/power_supply/wireless/current_now
+    chown system system /sys/class/power_supply/wireless/online
+    chown system system /sys/class/power_supply/wireless/real_type
+    # Vibrator and misc HALs
+    chown system system /proc/vibrator/touch_style
+    chown system system /sys/class/qcom-haptics/lra_cal_cl_t_lra_us
+    chown system system /sys/class/qcom-haptics/lra_cal_rc_clk_cal_count
+    chown system system /sys/class/qcom-haptics/lra_frequency_hz

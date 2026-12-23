@@ -205,6 +205,13 @@ sh_binary {
 
 // Init configuration files
 prebuilt_etc {
+    name: "init.oplus.rc",
+    src: "etc/init.oplus.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
     name: "init.qcom.rc",
     src: "etc/init.qcom.rc",
     sub_dir: "init/hw",

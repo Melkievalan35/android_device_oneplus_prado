@@ -43,4 +43,17 @@
     <bool name="config_dozeAlwaysOnDisplayAvailable">true</bool>
     <bool name="config_dozeAlwaysOnEnabled">false</bool>
     <string name="config_dozeComponent" translatable="false">com.android.systemui/com.android.systemui.doze.DozeService</string>
+
+    <!-- odm/overlay and system_ext/overlay framework_res_overlay_Network.apk,
+         product/overlay/FrameworksResCommon_Sys.apk -->
+    <integer name="config_num_physical_slots">2</integer>
+    <integer name="max_allowed_data_mode">2</integer>
+    <bool name="config_telephony5gStandalone">true</bool>
+    <bool name="config_telephony5gNonStandalone">true</bool>
+    <bool name="config_speed_up_audio_on_mt_calls">true</bool>
+    <bool name="config_honor_data_retry_timer_for_emergency_network">true</bool>
+    <bool name="config_enable_iwlan_handover_policy">false</bool>
+    <bool name="config_enhanced_iwlan_handover_check">false</bool>
+    <!-- vendor/overlay/FrameworksResTarget_Vendor.apk -->
+    <bool name="config_useDevInputEventForAudioJack">true</bool>
 </resources>

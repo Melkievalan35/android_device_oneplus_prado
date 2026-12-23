@@ -315,8 +315,13 @@ $(call inherit-product, vendor/oneplus/prado/prado-vendor.mk)
 PRODUCT_PACKAGES += \
     android.hardware.hardware_keystore_V3.xml
 
-# Overlays
+# Overlays: the shared OnePlus ones carry the stock FrameworksResCommon,
+# TelephonyResCommon and WifiResCommon values; overlay/ and WifiResTarget add
+# the phone's own.
+$(call inherit-product, hardware/oplus/overlay/qssi/qssi.mk)
 DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
+PRODUCT_PACKAGES += \
+    WifiResTarget
 
 # Touch: talk to the stock OplusTouch HAL. High touch polling rate stays off
 # until checked on the phone.

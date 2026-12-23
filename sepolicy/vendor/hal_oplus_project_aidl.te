@@ -3,5 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# Names used by the file_contexts inside the stock stability APEX
-typealias hal_oplus_project_aidl_exec alias hal_project_oplus_aidl_exec;
+# Label the stock stability APEX puts on its service. A real type, because
+# apex_sepolicy_tests does not accept aliases. Runs in the shared domain.
+type hal_project_oplus_aidl_exec, exec_type, vendor_file_type, file_type;
+domain_auto_trans(init, hal_project_oplus_aidl_exec, hal_oplus_project_aidl)

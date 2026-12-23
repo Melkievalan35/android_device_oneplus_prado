@@ -167,7 +167,7 @@ fastboot flash vbmeta_vendor vbmeta_vendor.img
 fastboot flash vbmeta vbmeta.img
 ```
 
-[E: the images need 3,831,029,760 bytes in super where the stock ones took 4,292,042,752,
+[E: the images need 3,830,915,072 bytes in super where the stock ones took 4,292,042,752,
 and the partition group has over 5 GB free. Fastbootd needs an unlocked bootloader:
 `system/core/fastboot/device`.]
 

@@ -11,7 +11,7 @@ Last updated: 2026-12-23.
 ## 1. Status in one paragraph
 
 Phases 1–3 of the master plan are done. **Phase 4 is done: `mka bacon` builds a
-full OTA zip** (round 91, test keys), and the output checks against stock pass
+full OTA zip** (round 93, test keys), and the output checks against stock pass
 (section 8). Nothing has ever been flashed to the phone.
 SELinux is permissive in `BoardConfig.mk` (bring-up only; remove in Phase 7).
 
@@ -612,6 +612,24 @@ Open:
 * The bootloader's slot fallback, the unlock procedure and a way to update the
   firmware of the other slot are not proven (`FLASHING.md`, VERIFY).
 
+### Third review (2026-12-23, rounds 92 and 93)
+
+Fixed (each its own commit):
+
+| Severity | Problem | Effect it would have had |
+| :--- | :--- | :--- |
+| High | GKI `zsmalloc` and `zram` in `system_dlkm`: the build's `depmod` made OnePlus's `oplus_bsp_hybridswap_zram` depend on the GKI `zsmalloc`, which exports the same symbols as `oplus_bsp_zsmalloc` | whichever loads second is rejected; zram can be missing. Both GKI modules are now left out, stock never loads them |
+| High | nothing set up swap on zram (stock does it from a ColorOS script in `product`) | no swap at all, apps killed early. `init.prado.zram.sh` now does it with the stock values |
+| Low | `ro.oplus.image.my_engineering.type` unset | fingerprint HAL falls back to "preversion"; thermal and camera read it too |
+| Low | seccomp policy of `wfdservice64` missing | the service aborts when started, no Wi-Fi Display |
+
+`system_dlkm` therefore has 58 modules, stock has 60.
+
+A zip in `out/` is a hard link to `lineage_prado-ota.zip`, and the next build rewrites that
+file in place. Copy a build you want to keep out of `out/`.
+
+---
+
 ## 9. Next steps, in order
 
 0. Follow `FLASHING.md`. Its section 3 lists the read-only checks.
@@ -627,4 +645,4 @@ Open:
 
 ---
 
-Latest build: round 91, `mka bacon` and `check-vintf-all` pass.
+Latest build: round 93, `mka bacon` and `check-vintf-all` pass.

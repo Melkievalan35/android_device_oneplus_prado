@@ -534,6 +534,51 @@ Also fixed after the images built:
 | VINTF | `check-vintf-all`: COMPATIBLE |
 | Kernel, DTB, DTBO payload | byte-identical to the stock prebuilts |
 
+### ROM review against stock (2026-12-23, round 89)
+
+Built output compared with the stock dump, by script. The phone was not used.
+
+Fixed (each its own commit):
+
+| Severity | Problem | Effect it would have had |
+| :--- | :--- | :--- |
+| Critical | no `snapuserd` in `init_boot` | first boot after an OTA fails |
+| Critical | `vndservicemanager` not shipped | composer, camera, audio, codecs cannot register |
+| Critical | `ro.board.api_level` 202604 (stock 34) | init rejects 16 vendor services, `cnss-daemon` included |
+| High | Wi-Fi and display init scripts and Wi-Fi firmware links missing | no Wi-Fi config, no access to display nodes |
+| High | IMS and telephony shared libraries missing | stock IMS apps not installed, no VoLTE |
+| High | framework, telephony and Wi-Fi settings at AOSP defaults | no navigation bar, one SIM, no VoLTE/5G/5 GHz |
+| High | NFC HAL not declared, no NFC features | NFC dead on units that have it |
+| Medium | AOSP `rild` shipped, `libaudiochargerlistener` missing, about 50 services without SELinux label | restart loop, missing PAL listener, blocks enforcing |
+
+Checked, no problem found: OTA partition list (15, read from the payload; the
+16 above is wrong), AVB chains and rollback indices, boot headers, fstab
+encryption flags, dynamic partition size, kernel modules and load lists,
+missing libraries and symbols (non-APEX ELFs), init users and imports, VINTF
+both ways, priv-app permissions, firmware/audio/sensor/camera/codec configs,
+precompiled policy hashes.
+
+The payload's `vbmeta*` are 12,288 / 4,096 bytes as in stock. Only the loose
+`.img` files are 64 KiB, so their size matters only for manual flashing.
+
+NFC: the stock DTBO lets the kernel choose PN560 or no NFC per unit (GPIO 80).
+The HAL is always declared; the feature list is a link to
+`/proc/oplus_nfc/feature`, as in stock. A link in the VINTF directory is not
+safe: libvintf drops the whole device manifest if the target is missing.
+
+Still open:
+
+* Face unlock is off: `android.hardware.biometrics.face` is not declared.
+* `wifisar`, `wifi_diag` and `qlogd` need SELinux labels before enforcing.
+* Not checked: ELFs inside APEXes, Telecom overlay values, the `-qti` and
+  `-oplus` public library lists of system and system_ext,
+  `hwservicemanager.always_sets_disabled`.
+* AVB flags 3 and permissive SELinux are still set (bring-up).
+
+Needs the phone: that it boots at all, every hardware feature, UDFPS position,
+`cat /proc/oplus_nfc/chipset`, super and `vbmeta*` partition sizes, SELinux
+denials.
+
 ## 9. Next steps, in order
 
 1. Only with the owner's go-ahead: test on the phone (Phase 5/6). Read first:
@@ -547,4 +592,4 @@ Also fixed after the images built:
 
 ---
 
-Latest build: round 82, `mka bacon` passes.
+Latest build: round 89, `mka bacon` and `check-vintf-all` pass.

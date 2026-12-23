@@ -1,3 +1,4 @@
+CneApp.libvndfwk_detect_jni.qti_vendor_symlink
 com.dsi.ant@1.0.vendor
 libalsautils.vendor
 libandroid_runtime_lazy.vendor

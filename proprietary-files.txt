@@ -5243,7 +5243,6 @@ vendor/lib64/libAlacSwDec.so
 vendor/lib64/libApeSwDec.so
 vendor/lib64/libCB.so
 vendor/lib64/libCneAppJni.so
-vendor/lib64/libvndfwk_detect_jni.qti_vendor.so;SYMLINK=vendor/app/CneApp/lib/arm64/libvndfwk_detect_jni.qti_vendor.so
 vendor/lib64/libDcfHalFramework.so
 vendor/lib64/libDcfHalLogger.so
 vendor/lib64/libDcfHalQtiMutex.so

@@ -273,6 +273,9 @@ blob_fixups: blob_fixups_user_type = {
     'odm/etc/init/init.omcf.rc': drop_services(
         'omcf-system-sh', 'omcf-radio-sh', 'omcf-root-sh'
     ),
+    'odm/etc/init/hw/init.oplus.wifi.rc': drop_services(
+        'oplus_dump_netcfg', 'WifibdfVersion', 'execute_ipcb_trace', 'bsp_debug'
+    ),
     'odm/etc/init/init.oplus.bt.rc': drop_services(
         'changessrfileperm', 'qti-hsuart-debug'
     ),

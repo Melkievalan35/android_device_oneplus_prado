@@ -3836,6 +3836,8 @@ odm/firmware/aw8697_weather_wind_RTP_333_178Hz.bin
 # Wi-Fi
 odm/bin/hw/vendor.oplus.hardware.wifi-aidl-service
 odm/etc/init/vendor.oplus.hardware.wifi-aidl-service-qcom.rc
+odm/bin/init.oplus.wifi.sh
+odm/etc/init/hw/init.oplus.wifi.rc
 system_ext/lib64/vendor.qti.hardware.wifi.keystore@1.0.so
 system_ext/lib64/vendor.qti.hardware.wigig.netperftuner@1.0.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/vendor.qti.hardware.wigig.supptunnel@1.0.so
@@ -4030,6 +4032,7 @@ odm/etc/gps/sys_gps_lbs_config.xml
 odm/etc/horae/horae_target.conf
 odm/etc/init/commcenterd.rc
 odm/etc/init/esim@1.0-service.rc
+odm/etc/init/hw/init.oplus.display.rc
 odm/etc/init/init.SN100x.nfc.rc
 odm/etc/init/init.camera_debug_ui.rc
 odm/etc/init/init.camera_process.rc

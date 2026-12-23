@@ -299,6 +299,11 @@ PRODUCT_PACKAGES += \
     wpa_supplicant \
     wpa_supplicant.conf
 
+# Links the Wi-Fi driver reads its settings and MAC address through
+PRODUCT_PACKAGES += \
+    prado_wlan_cfg_symlink \
+    prado_wlan_mac_symlink
+
 # Stock vendor blobs replaced by their source builds (the source module and the
 # blob would install the same /vendor file). Listed in vendor-from-source.txt.
 PRODUCT_PACKAGES += $(strip $(shell cat $(LOCAL_PATH)/vendor-from-source.txt))

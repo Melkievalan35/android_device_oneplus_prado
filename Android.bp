@@ -22,3 +22,18 @@ install_symlink {
     installed_location: "etc/vintf/network_manifest_ssss.xml",
     symlink_target: "telephony_manifest_ssss.xml",
 }
+
+// Firmware links of the qca_cld3 driver, as in stock.
+install_symlink {
+    name: "prado_wlan_cfg_symlink",
+    vendor: true,
+    installed_location: "firmware/wlan/qca_cld/qca6750/WCNSS_qcom_cfg.ini",
+    symlink_target: "/vendor/etc/wifi/qca6750/WCNSS_qcom_cfg.ini",
+}
+
+install_symlink {
+    name: "prado_wlan_mac_symlink",
+    vendor: true,
+    installed_location: "firmware/wlan/qca_cld/qca6750/wlan_mac.bin",
+    symlink_target: "/mnt/vendor/persist/qca6750/wlan_mac.bin",
+}

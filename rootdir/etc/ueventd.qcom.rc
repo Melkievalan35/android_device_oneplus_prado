@@ -60,6 +60,7 @@
 
 
 #Import rc file
+import /odm/etc/ueventd.reserve.rc
 import /vendor/etc/ueventd.qcom.userdebug.rc
 
 

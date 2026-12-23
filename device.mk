@@ -260,6 +260,11 @@ PRODUCT_PACKAGES += \
     android.hidl.memory@1.0-impl \
     hwservicemanager
 
+# Same for the vndbinder service manager (shipping API level 29 and older only).
+# Display, camera, audio, codec and modem services register with it, as on stock.
+PRODUCT_PACKAGES += \
+    vndservicemanager
+
 # IPACM
 PRODUCT_PACKAGES += \
     ipacm \

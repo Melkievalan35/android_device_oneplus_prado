@@ -302,3 +302,10 @@ vendor.qc2audio.per_frame.flac.dec.enabled=true
 vendor.qc2audio.suspend.enabled=true
 vendor.wv.oemcrypto.debug.enable_hlos_data_path=true
 
+
+# Region of the CPH2805 (stock sets these in my_region and my_product). rmt_storage passes the
+# SAR region on to the modem.
+ro.vendor.oplus.radio.carrier_detect_mode=1
+ro.vendor.oplus.radio.pdn_already_exist=1
+ro.vendor.oplus.radio.sar_regionmark=IN
+ro.vendor.oplus.regionmark=IN

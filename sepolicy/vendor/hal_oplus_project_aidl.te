@@ -1,0 +1,7 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Names used by the file_contexts inside the stock stability APEX
+typealias hal_oplus_project_aidl_exec alias hal_project_oplus_aidl_exec;

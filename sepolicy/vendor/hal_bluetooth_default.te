@@ -1,2 +1,0 @@
-allow hal_bluetooth_default hal_project_aidl_service:service_manager find;
-binder_call(hal_bluetooth_default, hal_project_oplus_aidl)

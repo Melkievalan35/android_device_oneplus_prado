@@ -1,1 +1,35 @@
-/vendor/bin/hw/vendor\.lineage\.touch-service\.oplus                       u:object_r:hal_lineage_touch_default_exec:s0
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Services that already have a domain
+/odm/bin/hw/android\.hardware\.ir-service                          u:object_r:hal_ir_default_exec:s0
+/odm/bin/hw/android\.hardware\.nfc-service\.nxp                    u:object_r:hal_nfc_default_exec:s0
+/odm/bin/hw/android\.hardware\.power\.stats-impl\.oplus            u:object_r:hal_power_stats_default_exec:s0
+/odm/bin/hw/vendor\.oplus\.hardware\.vibrator-service              u:object_r:hal_vibrator_default_exec:s0
+/odm/bin/init\.oplus\.wifi\.sh                                     u:object_r:vendor_wcnss_service_exec:s0
+
+# OnePlus services (labels as in stock; see oplus_services.te)
+/odm/bin/hw/vendor\.oplus\.hardware\.cryptoeng@1\.0-service        u:object_r:hal_cryptoeng_oplus_exec:s0
+/odm/bin/hw/vendor\.oplus\.hardware\.fido\.fidoca@1\.0-service     u:object_r:hal_fido_oplus_exec:s0
+/odm/bin/hw/vendor\.oplus\.hardware\.fido\.fido2ca@1\.0-service    u:object_r:hal_fido2_oplus_exec:s0
+/odm/bin/hw/vendor\.oplus\.hardware\.gameopt-service               u:object_r:hal_gameopt_oplus_aidl_exec:s0
+/odm/bin/hw/vendor\.oplus\.hardware\.nfcExtns-service              u:object_r:hal_nfcextns_default_exec:s0
+/odm/bin/hw/vendor\.oplus\.hardware\.location_aidl-service         u:object_r:hal_oplus_location_default_exec:s0
+/odm/bin/hw/vendor-oplus-hardware-misc-V1-service                  u:object_r:hal_oplus_misc_aidl_default_exec:s0
+/odm/bin/hw/vendor\.oplus\.hardware\.nfc_aidl-service              u:object_r:hal_oplus_nfc_default_exec:s0
+/odm/bin/hw/vendor\.oplus\.hardware\.olc2-V3-service               u:object_r:hal_oplus_olc_aidl_default_exec:s0
+/odm/bin/hw/vendor-oplus-hardware-power-powermonitor-V1-service    u:object_r:hal_oplus_powermonitor_default_exec:s0
+/odm/bin/hw/vendor\.oplus\.hardware\.riskdetect-V1-service         u:object_r:hal_riskdetect_oplus_exec:s0
+/odm/bin/hw/virtualcameraprovider                                  u:object_r:hal_virtualdevice_camera_exec:s0
+/odm/bin/occe_create                                               u:object_r:occe_create_exec:s0
+/odm/bin/hw/vendor-oplus-hardware-transfer@1\.0-service            u:object_r:oplus_hal_transfer_default_exec:s0
+/odm/bin/oplus_kohashprocess_vendor                                u:object_r:oplus_kohashprocess_vendor_exec:s0
+/odm/bin/hw/vendor\.oplus\.hardware\.wifi-aidl-service             u:object_r:oplus_wifi_aidl_service_exec:s0
+/odm/bin/hw/vendor-oplus-hardware-transmessage-V1-service          u:object_r:transmessage_aidl_exec:s0
+/odm/bin/vendor\.qti\.qegahal-service                              u:object_r:vendor_hal_qegahal_default_exec:s0
+/odm/bin/oplus_performance\.sh                                     u:object_r:vendor_oplus_performance_shell_exec:s0
+/odm/bin/oplus_sys_daemon                                          u:object_r:engineer_vendor_daemon_exec:s0
+/odm/bin/hw/kpoc_log                                               u:object_r:vendor_kpoc_log_exec:s0
+/vendor/bin/diagcommd                                              u:object_r:vendor_diagcommd_exec:s0

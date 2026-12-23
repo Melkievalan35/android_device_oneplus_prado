@@ -1,0 +1,96 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Domains for stock OnePlus services that hardware/oplus/sepolicy does not
+# cover. Without a label and a domain transition init refuses to start them once
+# SELinux is enforcing. Rules for what each service may do come in Phase 7.
+
+type hal_cryptoeng_oplus, domain;
+type hal_cryptoeng_oplus_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_cryptoeng_oplus)
+
+type hal_fido_oplus, domain;
+type hal_fido_oplus_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_fido_oplus)
+
+type hal_fido2_oplus, domain;
+type hal_fido2_oplus_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_fido2_oplus)
+
+type hal_gameopt_oplus_aidl, domain;
+type hal_gameopt_oplus_aidl_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_gameopt_oplus_aidl)
+
+type hal_nfcextns_default, domain;
+type hal_nfcextns_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_nfcextns_default)
+
+type hal_oplus_location_default, domain;
+type hal_oplus_location_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_oplus_location_default)
+
+type hal_oplus_misc_aidl_default, domain;
+type hal_oplus_misc_aidl_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_oplus_misc_aidl_default)
+
+type hal_oplus_nfc_default, domain;
+type hal_oplus_nfc_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_oplus_nfc_default)
+
+type hal_oplus_olc_aidl_default, domain;
+type hal_oplus_olc_aidl_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_oplus_olc_aidl_default)
+
+type hal_oplus_powermonitor_default, domain;
+type hal_oplus_powermonitor_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_oplus_powermonitor_default)
+
+type hal_riskdetect_oplus, domain;
+type hal_riskdetect_oplus_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_riskdetect_oplus)
+
+type hal_virtualdevice_camera, domain;
+type hal_virtualdevice_camera_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_virtualdevice_camera)
+
+type occe_create, domain;
+type occe_create_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(occe_create)
+
+type oplus_hal_transfer_default, domain;
+type oplus_hal_transfer_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(oplus_hal_transfer_default)
+
+type oplus_kohashprocess_vendor, domain;
+type oplus_kohashprocess_vendor_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(oplus_kohashprocess_vendor)
+
+type oplus_wifi_aidl_service, domain;
+type oplus_wifi_aidl_service_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(oplus_wifi_aidl_service)
+
+type transmessage_aidl, domain;
+type transmessage_aidl_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(transmessage_aidl)
+
+type vendor_hal_qegahal_default, domain;
+type vendor_hal_qegahal_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_hal_qegahal_default)
+
+type vendor_oplus_performance_shell, domain;
+type vendor_oplus_performance_shell_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_oplus_performance_shell)
+
+type engineer_vendor_daemon, domain;
+type engineer_vendor_daemon_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(engineer_vendor_daemon)
+
+type vendor_kpoc_log, domain;
+type vendor_kpoc_log_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_kpoc_log)
+
+type vendor_diagcommd, domain;
+type vendor_diagcommd_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_diagcommd)

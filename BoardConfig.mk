@@ -53,6 +53,12 @@ TARGET_NO_BOOTLOADER := true
 
 # Platform
 TARGET_BOARD_PLATFORM := volcano
+
+# The vendor side is stock Android 14 code (stock ro.board.api_level=34). The
+# release default makes ro.vendor.api_level 202504, and init then refuses
+# services without a user line, cnss-daemon (Wi-Fi) among them; the camera
+# service also stops filtering metadata keys that the stock HAL does not know.
+BOARD_API_LEVEL_PROP_OVERRIDE := 34
 BOARD_USES_QCOM_HARDWARE := true
 
 # Audio (CAF sm8650 audio HAL, as on LineageOS FP6 / volcano)

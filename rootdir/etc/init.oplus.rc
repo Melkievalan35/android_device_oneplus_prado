@@ -112,3 +112,15 @@ on property:sys.boot_completed=1
     chown system system /sys/class/qcom-haptics/lra_cal_cl_t_lra_us
     chown system system /sys/class/qcom-haptics/lra_cal_rc_clk_cal_count
     chown system system /sys/class/qcom-haptics/lra_frequency_hz
+
+# Swap on zram, at the same point as on stock
+service prado-zram /vendor/bin/sh /vendor/bin/init.prado.zram.sh
+    class core
+    user root
+    group root
+    disabled
+    oneshot
+    stdio_to_kmsg
+
+on property:sys.boot_completed=1
+    start prado-zram

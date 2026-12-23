@@ -71,6 +71,12 @@ sh_binary {
 }
 
 sh_binary {
+    name: "init.prado.zram.sh",
+    src: "bin/init.prado.zram.sh",
+    vendor: true,
+}
+
+sh_binary {
     name: "init.qcom.class_core.sh",
     src: "bin/init.qcom.class_core.sh",
     vendor: true,

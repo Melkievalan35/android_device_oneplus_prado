@@ -178,6 +178,7 @@ PRODUCT_PACKAGES += \
     init.kernel.post_boot-volcano_default_4_3_1.sh \
     init.kernel.post_boot.sh \
     init.mdm.sh \
+    init.prado.zram.sh \
     init.qcom.class_core.sh \
     init.qcom.coex.sh \
     init.qcom.early_boot.sh \
